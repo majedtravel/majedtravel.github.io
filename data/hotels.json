@@ -14,6 +14,112 @@
  },
  "hotels": [
   {
+   "slug": "delta-karakoy",
+   "name_ar": "دلتا هوتيلز باي ماريوت كراكوي",
+   "name_en": "Delta Hotels by Marriott Istanbul Karaköy",
+   "area_ar": "كراكوي · بي أوغلو",
+   "area_en": "Karaköy · Beyoğlu",
+   "address": "Müeyyetzade Mah. Kemeraltı Cd. No:26, Karaköy, Beyoğlu, 34425 İstanbul",
+   "rating": "9.1",
+   "reviews": "222",
+   "media": "delta-karakoy",
+   "photos": [
+    "../videos/media/delta-karakoy/01.webp",
+    "../videos/media/delta-karakoy/02.webp",
+    "../videos/media/delta-karakoy/03.webp",
+    "../videos/media/delta-karakoy/04.webp",
+    "../videos/media/delta-karakoy/05.webp",
+    "../videos/media/delta-karakoy/06.webp",
+    "../videos/media/delta-karakoy/07.webp",
+    "../videos/media/delta-karakoy/08.webp"
+   ],
+   "desc_ar": "فندق ٥ نجوم جديد في قلب كراكوي، على دقائق من غالاتا وساحة كراكوي ومحطة المترو. غرف من ٢٥ م² بعزل صوتي كامل، ماكينة قهوة وشاشة ٥٥ بوصة، مطعم وبار وصالة رياضية.",
+   "amenities_ar": [
+    "٥ نجوم",
+    "مطعم وبار",
+    "صالة رياضية",
+    "عزل صوتي كامل",
+    "واي فاي مجاني",
+    "خدمة الغرف",
+    "استقبال ٢٤ ساعة",
+    "مواقف"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: خيار مرن بإلغاء مجاني قبل الوصول بيومين والدفع بالفندق، أو سعر غير مسترد. الفطور 25 € اختياري.",
+   "rating_badge": "★ 9.1 بوكينغ",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "سوبيريور كورت يارد — سرير كينغ",
+     "name_en": "Superior, Guest Room, 1 King Bed with Courtyard View",
+     "m2": 25,
+     "cap": 2,
+     "beds": [
+      "سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون 55\""
+     ],
+     "from_night": 153,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "سوبيريور كورت يارد — إشغال فردي",
+     "name_en": "Superior, Guest Room, 1 King Bed with Courtyard View (single occupancy)",
+     "m2": 25,
+     "cap": 1,
+     "beds": [
+      "سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون 55\""
+     ],
+     "from_night": null,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "ديلوكس بإطلالة مدينة — سرير كينغ",
+     "name_en": "Deluxe Guest Room, 1 King Bed, City View",
+     "m2": 30,
+     "cap": 3,
+     "beds": [
+      "سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف"
+     ],
+     "from_night": null,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/delta-hotels-by-marriott-istanbul-karakoy.html"
+  },
+  {
    "slug": "mandala-karakoy",
    "name_ar": "ماندالا كراكوي",
    "name_en": "Mandala Karaköy Hotel",
@@ -39,6 +145,7 @@
    "checkin": "14:00 – 23:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وخيارات مرنة. تأكيد الشروط قبل الدفع.",
+   "rating_badge": null,
    "notes_ar": "الفندق غير معروض للحجز على بوكينغ حالياً — أرسل الطلب ونأكدلك التوفر والسعر.",
    "rooms": [
     {
@@ -158,6 +265,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: غير مسترد مع دفع مسبق، أو مرن مع إلغاء مجاني قبل الوصول بيوم.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -454,6 +562,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة. تأمين مسترد 200 € نقداً عند الوصول.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -642,6 +751,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة. تأمين مسترد 200 € نقداً عند الوصول.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -746,6 +856,7 @@
    "checkin": "من 15:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الشقة: خيارات غير مستردة وأخرى مرنة مع إلغاء مجاني.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -954,6 +1065,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الشقة. تأمين مسترد 200 € نقداً عند الوصول.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -1196,6 +1308,7 @@
    "checkin": "من 15:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الشقة. تأمين مسترد 100 € بالبطاقة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -1354,6 +1467,7 @@
    "checkin": "من 15:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الشقة. تأمين مسترد 100 € بالبطاقة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -1438,6 +1552,7 @@
    "checkin": "من 15:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الشقة. تأمين مسترد 300 € بالبطاقة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -1621,6 +1736,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -1912,6 +2028,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: أسعار غير مستردة وأسعار مرنة مع إلغاء مجاني.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -2082,6 +2199,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: غير مسترد، أو مرن مع إلغاء مجاني قبل الوصول.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -2300,6 +2418,7 @@
    "checkin": "من 15:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة. تأمين مسترد 50 € بالبطاقة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -2762,6 +2881,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -2900,6 +3020,7 @@
    "checkin": "من 15:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {
@@ -3236,6 +3357,7 @@
    "checkin": "من 14:00",
    "checkout": "حتى 12:00",
    "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة مع إلغاء مجاني.",
+   "rating_badge": null,
    "notes_ar": null,
    "rooms": [
     {

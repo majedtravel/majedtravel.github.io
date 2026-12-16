@@ -87,7 +87,7 @@
       if (!ok.length) return;
       rows.push({ h: h, rooms: ok });
     });
-    rows.sort(function (a, b) { return parseFloat(b.h.rating) - parseFloat(a.h.rating); });
+    /* order follows data/hotels.json */
 
     if (p.in && p.out && nights(p.in, p.out)) {
       head.textContent = rows.length ? 'فنادق فيها غرف تناسب ' + (p.ad + p.ch) + ' أشخاص' : 'ما في غرف مطابقة';
@@ -109,7 +109,7 @@
       c.innerHTML =
         '<a class="ph" href="hotel.html?slug=' + h.slug + '&' + (p.in ? 'in=' + p.in + '&out=' + p.out + '&ad=' + p.ad + '&ch=' + p.ch + '&rm=' + p.rm : '') + '">' +
         '<img loading="lazy" src="' + h.photos[0] + '" alt="' + esc(h.name_ar) + '">' +
-        '<span class="rate">★ ' + esc(h.rating) + '</span></a>' +
+        '<span class="rate">' + esc(h.rating_badge || ('★ ' + h.rating)) + '</span></a>' +
         '<div class="body"><h3>' + esc(h.name_ar) + '</h3><div class="en">' + esc(h.name_en) + '</div>' +
         '<div class="area">' + esc(h.area_ar) + '</div>' +
         '<div class="rlist">' + row.rooms.slice(0, 3).map(roomRow).join('') + '</div>' +
@@ -176,7 +176,7 @@
 
     root.innerHTML =
       '<div class="hhead"><h1>' + esc(h.name_ar) + '</h1><div class="en">' + esc(h.name_en) + '</div>' +
-      '<div class="area">' + esc(h.area_ar) + ' · ★ ' + esc(h.rating) + ' <span style="color:var(--mut);font-weight:400">(' + esc(h.reviews) + ' تقييم)</span></div></div>' +
+      '<div class="area">' + esc(h.area_ar) + ' · ' + esc(h.rating_badge || ('★ ' + h.rating + ' (' + h.reviews + ' تقييم)')) + '</div></div>' +
       '<div class="gal">' + h.photos.slice(0, 5).map(function (s) { return '<img loading="lazy" src="' + s + '" alt="' + esc(h.name_ar) + '">'; }).join('') + '</div>' +
       (h.notes_ar ? '<div class="note">' + esc(h.notes_ar) + '</div>' : '') +
       '<h2 class="sec">عن الفندق</h2><div class="card"><p>' + esc(h.desc_ar) + '</p></div>' +
