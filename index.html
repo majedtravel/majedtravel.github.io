@@ -30,8 +30,8 @@ header img{height:96px;width:auto}
 /* --- header photo: slow ken-burns + light sweep + gentle parallax --- */
 header{position:relative;overflow:hidden;isolation:isolate}
 .hpar{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
-.hphoto{position:absolute;inset:-5%;background:url(assets/hero.webp) 50% 42%/cover no-repeat;opacity:.52;animation:mtkb 34s ease-in-out infinite alternate;transform-origin:52% 46%;will-change:transform}
-.hpar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,51,.62) 0%,rgba(15,27,51,.44) 42%,rgba(15,27,51,.88) 100%)}
+.hphoto{position:absolute;inset:-5%;background:url(assets/hero.webp) 50% 42%/cover no-repeat;opacity:.75;animation:mtkb 34s ease-in-out infinite alternate;transform-origin:52% 46%;will-change:transform}
+.hpar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,51,.70) 0%,rgba(15,27,51,.34) 45%,rgba(15,27,51,.86) 100%)}
 .hpat{position:absolute;inset:0;z-index:-2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23e2bb73' stroke-opacity='.15'%3E%3Crect x='12' y='12' width='32' height='32'/%3E%3Crect x='12' y='12' width='32' height='32' transform='rotate(45 28 28)'/%3E%3C/svg%3E")}
 .hsheen{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .hsheen::before{content:"";position:absolute;top:-45%;left:-30%;width:48%;height:190%;background:linear-gradient(100deg,rgba(226,187,115,0) 0%,rgba(226,187,115,.14) 50%,rgba(226,187,115,0) 100%);transform:rotate(7deg);animation:mtsheen 22s ease-in-out infinite}
@@ -49,7 +49,7 @@ header>.w{position:relative;z-index:1}
   .hsheen::before{animation:none;opacity:0}
   .hpar{animation:none}
 }
-@media (max-width:640px){.hphoto{opacity:.45;animation-duration:40s}}
+@media (max-width:640px){.hphoto{opacity:.62;animation-duration:40s}}
 /* --- install button --- */
 .ibox{margin-top:12px}
 .ibtn{background:transparent;color:var(--gold);border:1.5px solid rgba(226,187,115,.75);border-radius:11px;padding:8px 18px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
@@ -71,10 +71,12 @@ header>.w{position:relative;z-index:1}
 /* --- QR block --- */
 .qrsec{margin:34px 0 0;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px}
 .qrsec h2{margin:0 0 4px;font-size:22px}
-.qrbox{display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.qrbox img{width:150px;height:150px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:6px}
-.qrl{font-weight:700;color:var(--navy);letter-spacing:.02em;direction:ltr;text-align:start}
-.qrbox .btn{margin-top:10px}
+.qrbox{display:flex;gap:20px;align-items:center;justify-content:center;margin-top:14px;flex-wrap:wrap;text-align:center}
+.qrbox img{width:156px;height:156px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:7px}
+.qrl{font-weight:700;color:var(--navy);letter-spacing:.02em;direction:ltr}
+.qrbtn{display:inline-block;margin-top:10px;border:1.5px solid var(--navy);border-radius:11px;padding:8px 16px;color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;background:#fff}
+.qrbtn:hover{background:var(--navy);color:#fff}
+@media(max-width:520px){.qrbox{flex-direction:column;gap:12px}}
 h1{font-size:clamp(28px,7vw,42px);line-height:1.3;margin:8px 0 6px}
 .sb{max-width:560px;margin:0 auto;color:#d9e1f0}
 .fx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 18px}
@@ -346,7 +348,7 @@ header{padding:18px 0 24px}
     <img src="assets/qr.png" alt="QR — majedtravel.github.io" width="150" height="150" loading="lazy" decoding="async">
     <div>
       <p class="qrl">majedtravel.github.io</p>
-      <a class="btn btn-ghost btn-sm" href="assets/qr.png" download="majed-travel-qr.png" data-i="qrDl"></a>
+      <a class="qrbtn" href="assets/qr.png" download="majed-travel-qr.png" data-i="qrDl"></a>
     </div>
   </div>
 </section>
@@ -517,6 +519,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeV();});
     deferred.prompt();
     if (deferred.userChoice) deferred.userChoice.then(function () { deferred = null; close(); });
   });
+  if (typeof I === 'function') I();   /* this block sits after the i18n sweep: fill its labels */
   if ('serviceWorker' in navigator) {
     addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
