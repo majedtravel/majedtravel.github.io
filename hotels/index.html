@@ -41,19 +41,10 @@
         </div>
       </section>
 
-      <section class="tsec" id="secTours" hidden>
-        <h3><span class="n">2</span> الجولات والسيارة</h3>
-        <label class="ck"><input type="checkbox" id="gNone"><span>بدون جولات — ما بدي جولات</span></label>
-        <div id="gRows" style="margin-top:10px">
-          <p class="thint2">اختار التاريخ والجولة — بتطلع لك محطاتها تحت. أو اختار «بدون جولات محددة — يومي ١٠ ساعات مع سائق».</p>
-          <div id="gListBox"></div>
-          <button type="button" class="btn btn-ghost btn-sm" id="gAdd" style="margin-top:8px">+ أضف يوم</button>
-        </div>
-        <p class="thint2" id="gNoneNote" hidden style="margin-top:10px">تمام — بلا جولات. منكمّل بباقي الخدمات.</p>
-      </section>
+      
 
       <section class="tsec" id="secArr" hidden>
-        <h3><span class="n">3</span> رحلة الوصول</h3>
+        <h3><span class="n">2</span> رحلة الوصول</h3>
         <p class="thint2">هل عندك رقم رحلة الوصول؟ عبّيه هون — ووقت الوصول بكفّي إذا ما كانت التذكرة جاهزة.</p>
         <div class="f"><label for="aAir">مطار الوصول</label>
           <select id="aAir"><option value="IST">مطار إسطنبول (IST)</option><option value="SAW">مطار صبيحة (SAW)</option></select></div>
@@ -61,6 +52,15 @@
           <div class="f"><label for="aFl">رقم رحلة الوصول</label><input id="aFl" class="ltr" placeholder="SV 1234" autocomplete="off"></div>
           <div class="f"><label for="aDate">تاريخ الوصول</label><input type="date" id="aDate"></div>
           <div class="f"><label for="aTime">وقت الوصول</label><input type="time" id="aTime"></div>
+        </div>
+      </section>
+
+      <section class="tsec" id="secTours" hidden>
+        <h3><span class="n">3</span> الجولات والسيارة</h3>
+        <div id="gRows">
+          <p class="thint2">اختار التاريخ والجولة — بتطلع لك محطاتها تحت. أو اختار «بدون جولات محددة — ١٠ ساعات مع سائق».</p>
+          <div id="gListBox"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="gAdd" style="margin-top:8px">+ أضف يوم</button>
         </div>
       </section>
 
@@ -157,6 +157,6 @@
 </div></footer>
 <script src="tours.js?v=1"></script>
 <script src="hotel.js?v=11"></script>
-<script src="request.js?v=8"></script>
+<script src="request.js?v=9"></script>
 </body>
 </html>

@@ -54,11 +54,11 @@
   var TEN = 'ten';
 
   function tourOptions(sel) {
-    var h = '<option value="">اختار الجولة</option>';
+    var h = '<option value=""' + (sel ? '' : ' selected') + '>اختار الجولة</option>';
+    h += '<option value="' + TEN + '"' + (sel === TEN ? ' selected' : '') + '>بدون جولات محددة — ١٠ ساعات مع سائق</option>';
     TOURS.forEach(function (t) {
       h += '<option value="' + t.id + '"' + (sel === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>';
     });
-    h += '<option value="' + TEN + '"' + (sel === TEN ? ' selected' : '') + '>بدون جولات محددة — ١٠ ساعات مع سائق</option>';
     return h;
   }
   function stopsFor(id) {
@@ -109,9 +109,6 @@
       secs[k].hidden = !on;
       svc[k].closest('.sv').classList.toggle('on', on);
     });
-    var none = $('#gNone').checked;
-    $('#gRows').hidden = none;
-    $('#gNoneNote').hidden = !none;
     $('#agesWrap').hidden = !svc.hotel.checked || $('#hCh').value === '0';
     var n = 0;
     document.querySelectorAll('#rf .tsec').forEach(function (s) {
@@ -122,7 +119,6 @@
     });
   }
   ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) { svc[k].addEventListener('change', sync); });
-  $('#gNone').addEventListener('change', sync);
   $('#hCh').addEventListener('change', sync);
 
   /* ---------------- helpers ---------------- */
@@ -153,15 +149,11 @@
 
     if (svc.tours.checked) {
       L.push('*الجولات والسيارة:*');
-      if ($('#gNone').checked) {
-        L.push('بدون جولات');
-      } else {
-        var days = DAYS.filter(function (r) { return r.d && r.t; })
-          .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
-        days.forEach(function (r, i) {
-          L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + tourName(r.t));
-        });
-      }
+      var days = DAYS.filter(function (r) { return r.d && r.t; })
+        .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+      days.forEach(function (r, i) {
+        L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + tourName(r.t));
+      });
       L.push('');
     }
     if (svc.arr.checked) {
@@ -213,9 +205,9 @@
     if (!svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked)
       return err('اختار خدمة وحدة على الأقل من «شو بدك؟».', svc.arr);
 
-    if (svc.tours.checked && !$('#gNone').checked) {
+    if (svc.tours.checked) {
       var filled = DAYS.filter(function (r) { return r.d || r.t; });
-      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو اختار «بدون جولات».', $('#gAdd'));
+      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو شيّل خدمة «جولات وسيارة مع سائق».', $('#gAdd'));
       for (var i = 0; i < filled.length; i++) {
         if (!filled[i].d || !filled[i].t)
           return err('كل يوم لازم يكون فيه تاريخ وجولة — عبّي الناقص أو احذف السطر.', $('#gListBox'));
