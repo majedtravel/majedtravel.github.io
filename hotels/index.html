@@ -22,12 +22,11 @@
 </div></header>
 
 <div class="w">
-  <header class="hdr"><div class="w">
+  <section class="hero">
     <h1>اطلب عرضك</h1>
-    <p class="sb">اختار اللي بدك ياه — فندق، جولات، سيارة مع سائق، أو ترانسفير مطار — وعبّي شوي تفاصيل. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
-    <div class="fx"><span>السعر عند الطلب</span><span>رد على واتساب</span><span>فريق محلي بإسطنبول</span></div>
-    <a class="wa" href="https://wa.me/905411459996" target="_blank" rel="noopener">واتساب <span dir="ltr">+90 541 145 99 96</span></a>
-  </div></header>
+    <p>اختار اللي بدك ياه — فندق، جولات، سيارة مع سائق، أو ترانسفير مطار — وعبّي شوي تفاصيل. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
+    <div class="chips" style="justify-content:center;margin-top:12px"><span class="chip">السعر عند الطلب</span><span class="chip">رد على واتساب</span><span class="chip">فريق محلي بإسطنبول</span></div>
+  </section>
 
   <div class="sbar plain">
     <form id="rf" novalidate>
@@ -42,24 +41,32 @@
         </div>
       </section>
 
-      <section class="tsec" id="secHotel">
-        <h3><span class="n">2</span> الفندق</h3>
+      <section class="tsec" id="secCar" hidden>
+        <h3><span class="n">2</span> سيارة مع سائق</h3>
         <div class="sgrid2">
-          <div class="f"><label for="hIn">تاريخ الوصول</label><input type="date" id="hIn"></div>
-          <div class="f"><label for="hOut">تاريخ المغادرة</label><input type="date" id="hOut"></div>
-          <div class="f"><label for="hRooms">عدد الغرف</label>
-            <select id="hRooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-          <div class="f"><label for="hAd">البالغون</label>
-            <select id="hAd"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-          <div class="f"><label for="hCh">الأطفال</label>
-            <select id="hCh"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-          <div class="f" id="agesWrap" hidden><label for="hAges">أعمار الأطفال</label><input id="hAges" placeholder="مثال: 6 و 9" autocomplete="off"></div>
+          <div class="f"><label for="cDays">كم يوم</label>
+            <select id="cDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+          <div class="f"><label for="cHours">كم ساعة باليوم</label>
+            <select id="cHours"><option>2</option><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
         </div>
-        <div class="f" style="margin-top:10px"><label for="hArea">المنطقة أو الفندق المطلوب <span class="opt">(اختياري)</span></label><input id="hArea" placeholder="مثال: تقسيم، شيشلي، فندق ويش مور" autocomplete="off"></div>
+        <div class="f" style="margin-top:10px"><label for="cArea">المنطقة <span class="opt">(اختياري)</span></label><input id="cArea" placeholder="مثال: إسطنبول، بورصة" autocomplete="off"></div>
+      </section>
+
+      <section class="tsec" id="secTr" hidden>
+        <h3><span class="n">3</span> ترانسفير المطار</h3>
+        <div class="sgrid2">
+          <div class="f"><label for="xFlight">رقم الرحلة</label><input id="xFlight" class="ltr" placeholder="TK 1234" autocomplete="off"></div>
+          <div class="f"><label for="xBags">عدد الشنط</label>
+            <select id="xBags"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+          <div class="f"><label for="xIn">وقت الوصول</label><input type="datetime-local" id="xIn"></div>
+          <div class="f"><label for="xOut">وقت المغادرة <span class="opt">(اختياري)</span></label><input type="datetime-local" id="xOut"></div>
+        </div>
+        <div class="f" style="margin-top:10px"><label for="xAcc">كرسي متحرك / احتياج خاص</label>
+          <select id="xAcc"><option selected>بدون</option><option>كرسي متحرك</option><option>كرسي قابل للطي</option><option>مساعدة أخرى</option></select></div>
       </section>
 
       <section class="tsec" id="secTours" hidden>
-        <h3><span class="n">3</span> الجولات</h3>
+        <h3><span class="n">4</span> الجولات</h3>
         <div class="sgrid2">
           <div class="f"><label for="gDays">كم يوم</label>
             <select id="gDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
@@ -74,28 +81,20 @@
         </div>
       </section>
 
-      <section class="tsec" id="secCar" hidden>
-        <h3><span class="n">4</span> سيارة مع سائق</h3>
+      <section class="tsec" id="secHotel">
+        <h3><span class="n">5</span> الفندق</h3>
         <div class="sgrid2">
-          <div class="f"><label for="cDays">كم يوم</label>
-            <select id="cDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
-          <div class="f"><label for="cHours">كم ساعة باليوم</label>
-            <select id="cHours"><option>2</option><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
+          <div class="f"><label for="hIn">تاريخ الوصول</label><input type="date" id="hIn"></div>
+          <div class="f"><label for="hOut">تاريخ المغادرة</label><input type="date" id="hOut"></div>
+          <div class="f"><label for="hRooms">عدد الغرف</label>
+            <select id="hRooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="f"><label for="hAd">البالغون</label>
+            <select id="hAd"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+          <div class="f"><label for="hCh">الأطفال</label>
+            <select id="hCh"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="f" id="agesWrap" hidden><label for="hAges">أعمار الأطفال</label><input id="hAges" placeholder="مثال: 6 و 9" autocomplete="off"></div>
         </div>
-        <div class="f" style="margin-top:10px"><label for="cArea">المنطقة <span class="opt">(اختياري)</span></label><input id="cArea" placeholder="مثال: إسطنبول، بورصة" autocomplete="off"></div>
-      </section>
-
-      <section class="tsec" id="secTr" hidden>
-        <h3><span class="n">5</span> ترانسفير المطار</h3>
-        <div class="sgrid2">
-          <div class="f"><label for="xFlight">رقم الرحلة</label><input id="xFlight" class="ltr" placeholder="TK 1234" autocomplete="off"></div>
-          <div class="f"><label for="xBags">عدد الشنط</label>
-            <select id="xBags"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
-          <div class="f"><label for="xIn">وقت الوصول</label><input type="datetime-local" id="xIn"></div>
-          <div class="f"><label for="xOut">وقت المغادرة <span class="opt">(اختياري)</span></label><input type="datetime-local" id="xOut"></div>
-        </div>
-        <div class="f" style="margin-top:10px"><label for="xAcc">كرسي متحرك / احتياج خاص</label>
-          <select id="xAcc"><option selected>بدون</option><option>كرسي متحرك</option><option>كرسي قابل للطي</option><option>مساعدة أخرى</option></select></div>
+        <div class="f" style="margin-top:10px"><label for="hArea">المنطقة أو الفندق المطلوب <span class="opt">(اختياري)</span></label><input id="hArea" placeholder="مثال: تقسيم، شيشلي، فندق ويش مور" autocomplete="off"></div>
       </section>
 
       <section class="tsec">
