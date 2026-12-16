@@ -33,7 +33,7 @@
   function fdt(v) { return v ? v.replace('T', ' ') : ''; }
   function up(v) {
     var s = (v || '').trim().toUpperCase().replace(/\s+/g, '');
-    var m = s.match(/^([A-Z0-9]{2,3})(\d.*)$/);
+    var m = s.match(/^([A-Z]{2,3})(\d{1,4}[A-Z]?)$/) || s.match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/);
     return m ? m[1] + ' ' + m[2] : s;
   }
 
@@ -106,6 +106,7 @@
     }
     if (svc.tr.checked) {
       if (!up($('#xFlight').value)) return err('اكتب رقم رحلة الوصول، مثال: TK 1234.', $('#xFlight'));
+      if (!/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(up($('#xFlight').value).replace(/\s/g, ''))) return err('رقم الرحلة شكله غلط — مثال صحيح: TK 1234.', $('#xFlight'));
       if (!$('#xIn').value) return err('حدّد وقت وصول الطيارة.', $('#xIn'));
     }
     if (!$('#cName').value.trim()) return err('اكتب اسمك.', $('#cName'));
