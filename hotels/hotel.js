@@ -217,7 +217,7 @@
   }
 
   /* ---------------- boot ---------------- */
-  fetch('../data/hotels.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('../data/hotels.json?v=' + Date.now(), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
     if ($('#f')) bindSearch();
     if ($('#results')) renderIndex();
