@@ -47,7 +47,7 @@
     lines.push('الأطفال: ' + p.ch);
     lines.push('الغرف: ' + p.rm);
     lines.push('السعر: عند الطلب');
-    lines.push('رابط الفندق: https://majedtravel.github.io/hotels/hotel.html?slug=' + h.slug);
+    lines.push('رابط الموقع: https://majedtravel.github.io/');
     return WA + '?text=' + encodeURIComponent(lines.join('\n'));
   }
 
