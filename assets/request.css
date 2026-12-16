@@ -211,3 +211,7 @@
 #request .why .wt{font-family:'El Messiri',Tajawal,serif;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px}
 #request .why p{font-size:13px;line-height:1.75;color:var(--mut)}
 #request .why p+p{margin-top:6px}
+
+/* placeholders must never look like filled values */
+#request ::placeholder{color:#9aa3b2;opacity:1}
+#request :-ms-input-placeholder{color:#9aa3b2}

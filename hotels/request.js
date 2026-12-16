@@ -18,11 +18,11 @@
     PAX.forEach(function (p, k) {
       h += '<div class="pax"><div class="ph"><span>راكب ' + (k + 1) + '</span><small>كما في الجواز</small></div>' +
         '<div class="f"><label for="pn' + k + '">الاسم كما في الجواز (بالإنجليزية)</label>' +
-        '<input id="pn' + k + '" data-k="' + k + '" data-f="n" class="ltr" value="' + esc(p.n) + '" placeholder="Ghassan Talal Mahboub" autocomplete="off"></div>' +
+        '<input id="pn' + k + '" data-k="' + k + '" data-f="n" class="ltr" value="' + esc(p.n) + '" placeholder="مثال: Ghassan Talal Mahboub" autocomplete="off"></div>' +
         '<div class="sgrid2"><div class="f"><label for="pc' + k + '">الجنسية</label>' +
-        '<input id="pc' + k + '" data-k="' + k + '" data-f="c" value="' + esc(p.c) + '" placeholder="سعودي" autocomplete="off"></div>' +
+        '<input id="pc' + k + '" data-k="' + k + '" data-f="c" value="' + esc(p.c) + '" placeholder="مثال: سعودي" autocomplete="off"></div>' +
         '<div class="f"><label for="pp' + k + '">رقم الجواز</label>' +
-        '<input id="pp' + k + '" data-k="' + k + '" data-f="p" class="ltr" value="' + esc(p.p) + '" placeholder="X1234567" autocomplete="off"></div></div></div>';
+        '<input id="pp' + k + '" data-k="' + k + '" data-f="p" class="ltr" value="' + esc(p.p) + '" placeholder="مثال: X1234567" autocomplete="off"></div></div></div>';
     });
     box.innerHTML = h;
     $('#pNum').textContent = PAX.length;
