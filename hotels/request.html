@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<title>اطلب عرضك | Majed Travel</title>
+<meta name="description" content="اطلب عرضك من Majed Travel — توصيل قدوم وعودة، جولات وسيارة مع سائق، وفندق في نموذج واحد، وبنرد عليك على واتساب.">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../videos/assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hotel.css?v=15">
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="tl" href="../" aria-label="Majed Travel"><img src="../videos/assets/logo.png" alt="Majed Travel"></a>
+  <nav class="nav">
+    <a href="../">الرئيسية</a>
+    <a href="../#grid">الجولات</a>
+    <a href="../#hotels">الفنادق</a>
+  </nav>
+</div></header>
+
+<div class="w">
+  <section class="hero">
+    <h1>اطلب عرضك</h1>
+    <p>اختار الخدمات يلي بدك ياه — توصيل قدوم، توصيل عودة، جولات وسيارة مع سائق، أو فندق — وعبّي بياناتك مرة واحدة. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
+    <div class="chips" style="justify-content:center;margin-top:12px"><span class="chip">السعر عند الطلب</span><span class="chip">رد على واتساب</span><span class="chip">فريق محلي بإسطنبول</span></div>
+  </section>
+
+  <div class="sbar plain">
+    <form id="rf" novalidate>
+      <section class="tsec">
+        <h3><span class="n">1</span> شو بدك؟</h3>
+        <p class="thint2">اختار خدمة أو أكثر — الأقسام بتظهر بس للخدمات يلي بتختارها.</p>
+        <div class="svc">
+          <label class="sv"><input type="checkbox" id="svArr"><span class="svt">توصيل قدوم</span></label>
+          <label class="sv"><input type="checkbox" id="svDep"><span class="svt">توصيل عودة</span></label>
+          <label class="sv"><input type="checkbox" id="svTours"><span class="svt">جولات وسيارة مع سائق</span></label>
+          <label class="sv"><input type="checkbox" id="svHotel"><span class="svt">فندق</span></label>
+        </div>
+      </section>
+
+      
+
+      <section class="tsec" id="secArr" hidden>
+        <h3><span class="n">2</span> رحلة الوصول</h3>
+        <p class="thint2">هل عندك رقم رحلة الوصول؟ عبّيه هون — ووقت الوصول بكفّي إذا ما كانت التذكرة جاهزة.</p>
+        <div class="f"><label for="aAir">مطار الوصول</label>
+          <select id="aAir"><option value="IST">مطار إسطنبول (IST)</option><option value="SAW">مطار صبيحة (SAW)</option></select></div>
+        <div class="sgrid2" style="margin-top:10px">
+          <div class="f"><label for="aFl">رقم رحلة الوصول</label><input id="aFl" class="ltr" placeholder="SV 1234" autocomplete="off"></div>
+          <div class="f"><label for="aDate">تاريخ الوصول</label><input type="date" id="aDate"></div>
+          <div class="f"><label for="aTime">وقت الوصول</label><input type="time" id="aTime"></div>
+        </div>
+      </section>
+
+      <section class="tsec" id="secTours" hidden>
+        <h3><span class="n">3</span> الجولات والسيارة</h3>
+        <div id="gRows">
+          <p class="thint2">اختار التاريخ والجولة — بتطلع لك محطاتها تحت. أو اختار «بدون جولات محددة — ١٠ ساعات مع سائق».</p>
+          <div id="gListBox"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="gAdd" style="margin-top:8px">+ أضف يوم</button>
+        </div>
+      </section>
+
+      <section class="tsec" id="secDep" hidden>
+        <h3><span class="n">4</span> رحلة المغادرة</h3>
+        <p class="thint2">إذا بدك توديع للمطار، عبّي هالخانات.</p>
+        <div class="f"><label for="dAir">مطار المغادرة</label>
+          <select id="dAir"><option value="IST">مطار إسطنبول (IST)</option><option value="SAW">مطار صبيحة (SAW)</option></select></div>
+        <div class="sgrid2" style="margin-top:10px">
+          <div class="f"><label for="dFl">رقم رحلة المغادرة</label><input id="dFl" class="ltr" placeholder="TK 1234" autocomplete="off"></div>
+          <div class="f"><label for="dDate">تاريخ المغادرة</label><input type="date" id="dDate"></div>
+          <div class="f"><label for="dTime">وقت المغادرة</label><input type="time" id="dTime"></div>
+        </div>
+      </section>
+
+      <section class="tsec" id="secHotel" hidden>
+        <h3><span class="n">5</span> الفندق</h3>
+        <div class="f"><label for="hName">اسم الفندق أو منطقته <span class="opt">(اختياري)</span></label><input id="hName" placeholder="مثال: فندق ويش مور شيشلي / تقسيم" autocomplete="off"></div>
+        <div class="sgrid2" style="margin-top:10px">
+          <div class="f"><label for="hIn">تاريخ الوصول</label><input type="date" id="hIn"></div>
+          <div class="f"><label for="hOut">تاريخ المغادرة</label><input type="date" id="hOut"></div>
+          <div class="f"><label for="hRooms">عدد الغرف</label>
+            <select id="hRooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="f"><label for="hAd">البالغون</label>
+            <select id="hAd"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+          <div class="f"><label for="hCh">الأطفال</label>
+            <select id="hCh"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="f" id="agesWrap" hidden><label for="hAges">أعمار الأطفال</label><input id="hAges" placeholder="مثال: 6 و 9" autocomplete="off"></div>
+        </div>
+      </section>
+
+      <section class="tsec" id="secPax">
+        <h3><span class="n">6</span> الركاب</h3>
+        <p class="thint2">اسم وكنية كل راكب بالأحرف الإنجليزية كما هي في الجواز، مع الجنسية ورقم الجواز. الأطفال كمان.</p>
+        <div class="cn2"><span class="t">عدد الركاب</span>
+          <span class="st"><button type="button" id="pDel" aria-label="راكب أقل">−</button><span id="pNum">1</span><button type="button" id="pAdd" aria-label="راكب أكثر">+</button></span></div>
+        <div id="pBox"></div>
+      </section>
+
+      <div class="why">
+        <p class="wt">ليش منطلب هالمعلومات؟</p>
+        <p>أسماء الركاب والجنسية ورقم الجواز مطلوبة من وزارة النقل التركية لكل راكب في سيارات الشركة، ورقم الرحلة يخلينا نتابع أي تأخير ونكون بالانتظار بالوقت المناسب.</p>
+        <p>بياناتك بتوصلنا على واتساب بس، وبنستعملها لتسجيل الحجز والركاب فقط.</p>
+      </div>
+
+      <section class="tsec" id="secBags">
+        <h3><span class="n">7</span> الحقائب والأجهزة</h3>
+        <div class="bags">
+          <div class="bag"><div class="bl2">حقائب كبيرة</div><div class="st"><button type="button" data-b="L" data-d="-1" aria-label="أقل">−</button><span id="bL">0</span><button type="button" data-b="L" data-d="1" aria-label="أكثر">+</button></div></div>
+          <div class="bag"><div class="bl2">حقائب صغيرة</div><div class="st"><button type="button" data-b="S" data-d="-1" aria-label="أقل">−</button><span id="bS">0</span><button type="button" data-b="S" data-d="1" aria-label="أكثر">+</button></div></div>
+          <div class="bag"><div class="bl2">عربة أطفال</div><div class="st"><button type="button" data-b="T" data-d="-1" aria-label="أقل">−</button><span id="bT">0</span><button type="button" data-b="T" data-d="1" aria-label="أكثر">+</button></div></div>
+          <div class="bag"><div class="bl2">كرسي متحرك</div><div class="st"><button type="button" data-b="W" data-d="-1" aria-label="أقل">−</button><span id="bW">0</span><button type="button" data-b="W" data-d="1" aria-label="أكثر">+</button></div></div>
+        </div>
+      </section>
+
+      <section class="tsec" id="secContact">
+        <h3><span class="n">8</span> للتواصل</h3>
+        <div class="f"><label for="cPhone">رقم واتساب <span class="opt">(مع رمز الدولة)</span></label><input id="cPhone" class="ltr" placeholder="+966 50 123 4567" inputmode="tel" autocomplete="tel"></div>
+        <div class="f" style="margin-top:10px"><label for="cNote">ملاحظات <span class="opt">(اختياري)</span></label><textarea id="cNote" rows="3" placeholder="وقت الاستقبال، مكان الوصول، أو أي شي لازم نعرفه"></textarea></div>
+      </section>
+
+      <p class="whisper">وإذا بتحب، ابعتلنا التفاصيل على واتساب وبنعبيها عنك.</p>
+      <div id="rerr" class="terr" role="alert"></div>
+      <button type="submit" class="btn btn-wa" id="rsub">أرسل الطلب على واتساب</button>
+      <p class="nights" style="text-align:center;margin-top:10px">السعر عند الطلب — بيوصلك عرض كامل على واتساب.</p>
+    </form>
+  </div>
+
+  <div id="hotelBlock">
+  <div class="rhead"><h2 id="rhead">تصفّح الفنادق والغرف</h2><span class="sum" id="sum"></span></div>
+  <div class="sbar" style="margin-bottom:14px">
+  <form id="f" novalidate>
+    <div class="sgrid">
+      <div class="f"><label for="in">تاريخ الوصول</label><input type="date" id="in" name="in" required></div>
+      <div class="f"><label for="out">تاريخ المغادرة</label><input type="date" id="out" name="out" required></div>
+      <div class="f3">
+      <div class="f"><label for="ad">البالغون</label>
+        <select id="ad" name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div>
+      <div class="f"><label for="ch">الأطفال</label>
+        <select id="ch" name="ch"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div class="f"><label for="rm">عدد الغرف</label>
+        <select id="rm" name="rm"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+    </div>
+    <div class="row2">
+      <p class="nights" id="nights" style="margin:10px 0 0;text-align:start"></p>
+      <button class="btn btn-go" type="submit">اعرض الغرف المناسبة</button>
+    </div>
+  </form>
+  </div>
+  <div class="chips"><span class="chip">السعر عند الطلب</span><span class="chip">تأكيد التوفر من فريقنا</span><span class="chip">دفع آمن عبر الشركة</span></div>
+  <div class="hgrid" id="results"></div>
+  </div>
+</div>
+
+<footer><div class="w">
+  <p>Majed Travel · إسطنبول — <a href="https://wa.me/905411459996" target="_blank" rel="noopener">واتساب <span dir="ltr">+90 541 145 99 96</span></a></p>
+  <p style="margin-top:6px;opacity:.75">الأسعار تُعرض عند الطلب — البيانات محدَّثة 16/12/2026 من بوكينغ والمواقع الرسمية للفنادق.</p>
+</div></footer>
+<script src="tours.js?v=1"></script>
+<script src="hotel.js?v=11"></script>
+<script src="request.js?v=11"></script>
+</body>
+</html>
