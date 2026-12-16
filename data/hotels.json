@@ -131,9 +131,15 @@
    "media": "mandala",
    "photos": [
     "../videos/media/mandala/01.webp",
-    "../videos/media/mandala/02.webp"
+    "../videos/media/mandala/02.webp",
+    "../videos/media/mandala/03.webp",
+    "../videos/media/mandala/04.webp",
+    "../videos/media/mandala/05.webp",
+    "../videos/media/mandala/06.webp",
+    "../videos/media/mandala/07.webp",
+    "../videos/media/mandala/08.webp"
    ],
-   "desc_ar": "فندق جديد وهادئ في قلب كراكوي، على دقائق من غالاتابورت وبرج غالاتا وخط الترامواي. غرف مكيّفة بعزل صوتي، استقبال ٢٤ ساعة.",
+   "desc_ar": "فندق ٥٠ غرفة في قلب كراكوي، على دقائق من غالاتابورت وبرج غالاتا وخط الترامواي. غرف مكيّفة بعزل صوتي، استقبال ٢٤ ساعة، ومكان هادئ وسط كراكوي.",
    "amenities_ar": [
     "واي فاي مجاني",
     "تكييف",
@@ -144,25 +150,26 @@
    ],
    "checkin": "14:00 – 23:00",
    "checkout": "حتى 12:00",
-   "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وخيارات مرنة. تأكيد الشروط قبل الدفع.",
+   "cancel_ar": "شروط الإلغاء والدفع تُأكَّد معك عند تأكيد الحجز، حسب نوع الغرفة والتواريخ.",
    "rating_badge": null,
-   "notes_ar": "الفندق غير معروض للحجز على بوكينغ حالياً — أرسل الطلب ونأكدلك التوفر والسعر.",
+   "notes_ar": null,
    "rooms": [
     {
      "id": "r1",
-     "name_ar": "غرفة دبل أو توين",
-     "name_en": "Double or Twin Room",
+     "name_ar": "ستاندرد دبل أو توين",
+     "name_en": "Standard Double or Twin Room",
      "m2": null,
      "cap": 2,
      "beds": [
       "سرير مزدوج أو سريران فرديان"
      ],
-     "breakfast": "غير مضمّن",
+     "breakfast": "حسب الحجز",
      "feats": [
       "تكييف",
       "حمّام خاص",
       "عزل صوتي",
       "غلاية",
+      "شاي وقهوة",
       "واي فاي مجاني"
      ],
      "from_night": null,
@@ -170,59 +177,20 @@
     },
     {
      "id": "r2",
-     "name_ar": "غرفة ثلاثية",
-     "name_en": "Triple Room",
+     "name_ar": "ستاندرد — إشغال فردي",
+     "name_en": "Standard Double or Twin Room (single occupancy)",
      "m2": null,
-     "cap": 3,
+     "cap": 1,
      "beds": [
-      "3 أسرّة فردية"
+      "سرير مزدوج أو سرير فردي"
      ],
-     "breakfast": "غير مضمّن",
+     "breakfast": "حسب الحجز",
      "feats": [
       "تكييف",
       "حمّام خاص",
       "عزل صوتي",
       "غلاية",
-      "واي فاي مجاني"
-     ],
-     "from_night": null,
-     "refundable": null
-    },
-    {
-     "id": "r3",
-     "name_ar": "غرفة كينغ سوبيريور",
-     "name_en": "Superior King Room",
-     "m2": null,
-     "cap": 2,
-     "beds": [
-      "سرير كوين"
-     ],
-     "breakfast": "غير مضمّن",
-     "feats": [
-      "تكييف",
-      "حمّام خاص",
-      "عزل صوتي",
-      "غلاية",
-      "واي فاي مجاني"
-     ],
-     "from_night": null,
-     "refundable": null
-    },
-    {
-     "id": "r4",
-     "name_ar": "غرفة كوين ديلوكس",
-     "name_en": "Deluxe Queen Room",
-     "m2": null,
-     "cap": 2,
-     "beds": [
-      "سرير مزدوج"
-     ],
-     "breakfast": "غير مضمّن",
-     "feats": [
-      "تكييف",
-      "حمّام خاص",
-      "عزل صوتي",
-      "غلاية",
+      "شاي وقهوة",
       "واي فاي مجاني"
      ],
      "from_night": null,

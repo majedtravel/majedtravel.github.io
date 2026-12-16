@@ -62,7 +62,8 @@
     if (!b) return '';
     if (b === 'مشمول') return 'فطور مشمول';
     if (b === 'متاح مقابل رسوم') return 'فطور مدفوع اختياري';
-    return 'فطور متاح';
+    if (b === 'غير مضمّن') return 'بدون فطور';
+    return b;
   }
 
   function perRoomCap(p) { return Math.ceil((p.ad + p.ch) / p.rm); }
