@@ -58,7 +58,7 @@
     TOURS.forEach(function (t) {
       h += '<option value="' + t.id + '"' + (sel === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>';
     });
-    h += '<option value="' + TEN + '"' + (sel === TEN ? ' selected' : '') + '>بدون جولات محددة — يومي ١٠ ساعات مع سائق</option>';
+    h += '<option value="' + TEN + '"' + (sel === TEN ? ' selected' : '') + '>بدون جولات محددة — ١٠ ساعات مع سائق</option>';
     return h;
   }
   function stopsFor(id) {
