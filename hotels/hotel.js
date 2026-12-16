@@ -51,6 +51,13 @@
     return WA + '?text=' + encodeURIComponent(lines.join('\n'));
   }
 
+  function capLabel(n) {
+    if (n === 1) return 'شخص واحد';
+    if (n === 2) return 'شخصين';
+    if (n >= 3 && n <= 10) return n + ' أشخاص';
+    return 'حتى ' + n + ' أشخاص';
+  }
+
   function bfLabel(b) {
     if (!b) return '';
     if (b === 'مشمول') return 'فطور مشمول';
@@ -68,7 +75,7 @@
   function roomRow(r) {
     var specs = [];
     if (r.m2) specs.push(r.m2 + ' م²');
-    specs.push('حتى ' + r.cap + ' أشخاص');
+    specs.push('حتى ' + capLabel(r.cap));
     return '<div class="rrow"><div><b>' + esc(r.name_ar) + '</b><small>' + esc(specs.join(' · ')) +
       (r.breakfast ? ' · ' + esc(bfLabel(r.breakfast)) : '') + '</small></div><span class="ask">السعر عند الطلب</span></div>';
   }
@@ -197,7 +204,7 @@
   function roomCard(h, r, p) {
     var specs = [];
     if (r.m2) specs.push(r.m2 + ' م²');
-    specs.push('حتى ' + r.cap + ' أشخاص');
+    specs.push('حتى ' + capLabel(r.cap));
     if (r.breakfast) specs.push(bfLabel(r.breakfast));
     if (r.refundable) specs.push('إلغاء مجاني متاح');
     return '<div class="room"><div class="t"><div><h3>' + esc(r.name_ar) + '</h3><div class="ren">' + esc(r.name_en) + '</div></div></div>' +
