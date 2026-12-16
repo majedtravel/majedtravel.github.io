@@ -147,6 +147,13 @@
     L.push('*الخدمات:* ' + names.join(' + '));
     L.push('');
 
+    if (svc.arr.checked) {
+      L.push('*رحلة الوصول:*');
+      L.push('المطار: ' + air($('#aAir').value));
+      L.push('رقم الرحلة: ' + (up($('#aFl').value) || 'لم يُحدَّد'));
+      L.push('تاريخ ووقت الوصول: ' + (fdate($('#aDate').value) || '-') + ' - ' + ($('#aTime').value || '-'));
+      L.push('');
+    }
     if (svc.tours.checked) {
       L.push('*الجولات والسيارة:*');
       var days = DAYS.filter(function (r) { return r.d && r.t; })
@@ -154,13 +161,6 @@
       days.forEach(function (r, i) {
         L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + tourName(r.t));
       });
-      L.push('');
-    }
-    if (svc.arr.checked) {
-      L.push('*رحلة الوصول:*');
-      L.push('المطار: ' + air($('#aAir').value));
-      L.push('رقم الرحلة: ' + (up($('#aFl').value) || 'لم يُحدَّد'));
-      L.push('تاريخ ووقت الوصول: ' + (fdate($('#aDate').value) || '-') + ' - ' + ($('#aTime').value || '-'));
       L.push('');
     }
     if (svc.dep.checked) {
