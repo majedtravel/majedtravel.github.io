@@ -81,8 +81,8 @@ textarea:focus{border-color:var(--gold);outline:none}
 .pax .ph span{font-weight:700;font-size:14.5px;color:var(--navy)}
 .pax .ph small{color:var(--mut);font-size:12px}
 .pax .sgrid2{gap:8px}
-.bags{display:grid;grid-template-columns:1fr;gap:8px}
-.bag{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+.bags{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bag{display:flex;flex-direction:column;align-items:stretch;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
 .bag .bl2{font-size:14.5px;font-weight:700;color:var(--navy)}
 .tgo{margin-top:12px}
 .terr{display:none;background:#fdecec;border:1px solid #f3b4b4;color:#a11;border-radius:10px;padding:9px 11px;font-size:14px;margin-bottom:10px}
@@ -92,7 +92,7 @@ textarea:focus{border-color:var(--gold);outline:none}
 .pmsg{background:#f7f4ec;border-radius:10px;padding:10px;font-size:14px;line-height:1.85;color:var(--ink);white-space:normal;word-break:break-word}
 .prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
-@media(min-width:640px){.bags{grid-template-columns:repeat(3,1fr)}.bag{flex-direction:column;align-items:stretch;gap:6px}}
+@media(min-width:640px){.bags{grid-template-columns:repeat(4,1fr)}}
 
 
 /* ---- request form: services + whisper line ---- */
