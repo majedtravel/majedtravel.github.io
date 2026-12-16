@@ -1,20 +1,101 @@
-/* Majed Travel — one request form (hotel + tours + car + airport transfer) */
+/* Majed Travel — one request form: arrival transfer, return transfer, tours, hotel + passenger data */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var WA = 'https://wa.me/905411459996';
   var form = $('#rf');
   if (!form) return;
 
-  var svc = { hotel: $('#svHotel'), tours: $('#svTours'), car: $('#svCar'), tr: $('#svTr') };
-  var secs = { hotel: $('#secHotel'), tours: $('#secTours'), car: $('#secCar'), tr: $('#secTr') };
+  var svc = { arr: $('#svArr'), dep: $('#svDep'), tours: $('#svTours'), hotel: $('#svHotel') };
+  var secs = { arr: $('#secArr'), dep: $('#secDep'), tours: $('#secTours'), hotel: $('#secHotel') };
 
-  /* ---- show only the chosen services, renumber the sections ---- */
+  /* ---------------- passengers ---------------- */
+  var PAX = [{ n: '', c: '', p: '' }];
+
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+  function paxRows() {
+    var box = $('#pBox'), h = '';
+    PAX.forEach(function (p, k) {
+      h += '<div class="pax"><div class="ph"><span>راكب ' + (k + 1) + '</span><small>كما في الجواز</small></div>' +
+        '<div class="f"><label for="pn' + k + '">الاسم كما في الجواز (بالإنجليزية)</label>' +
+        '<input id="pn' + k + '" data-k="' + k + '" data-f="n" class="ltr" value="' + esc(p.n) + '" placeholder="Ghassan Talal Mahboub" autocomplete="off"></div>' +
+        '<div class="sgrid2"><div class="f"><label for="pc' + k + '">الجنسية</label>' +
+        '<input id="pc' + k + '" data-k="' + k + '" data-f="c" value="' + esc(p.c) + '" placeholder="سعودي" autocomplete="off"></div>' +
+        '<div class="f"><label for="pp' + k + '">رقم الجواز</label>' +
+        '<input id="pp' + k + '" data-k="' + k + '" data-f="p" class="ltr" value="' + esc(p.p) + '" placeholder="X1234567" autocomplete="off"></div></div></div>';
+    });
+    box.innerHTML = h;
+    $('#pNum').textContent = PAX.length;
+    box.querySelectorAll('input').forEach(function (el) {
+      el.addEventListener('input', function () { PAX[+el.dataset.k][el.dataset.f] = el.value; });
+      el.addEventListener('blur', function () {
+        var k = +el.dataset.k;
+        if (el.dataset.f === 'p') { el.value = el.value.toUpperCase().replace(/\s/g, ''); PAX[k].p = el.value; }
+        else if (el.dataset.f === 'n') { el.value = el.value.replace(/\s+/g, ' ').trim(); PAX[k].n = el.value; }
+        else { PAX[k].c = el.value.trim(); el.value = PAX[k].c; }
+      });
+    });
+  }
+  $('#pAdd').onclick = function () { if (PAX.length < 15) { PAX.push({ n: '', c: '', p: '' }); paxRows(); } };
+  $('#pDel').onclick = function () { if (PAX.length > 1) { PAX.pop(); paxRows(); } };
+
+  /* ---------------- bags ---------------- */
+  var BAGS = { L: 0, S: 0, T: 0 };
+  document.querySelectorAll('#rf [data-b]').forEach(function (b) {
+    b.onclick = function () {
+      var k = b.dataset.b;
+      BAGS[k] = Math.max(0, Math.min(20, BAGS[k] + (+b.dataset.d)));
+      $('#b' + k).textContent = BAGS[k];
+    };
+  });
+
+  /* ---------------- tours: day rows ---------------- */
+  var DAYS = [{ d: '', t: '' }];
+  function renderDays() {
+    var box = $('#gListBox');
+    box.innerHTML = DAYS.map(function (r, i) {
+      return '<div class="drow"><input type="date" class="dd" data-i="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
+        '<input type="text" class="dt" data-i="' + i + '" value="' + esc(r.t) + '" placeholder="اسم الجولة — مثال: بورصة" aria-label="الجولة">' +
+        '<button type="button" class="drm" data-i="' + i + '" aria-label="احذف اليوم">×</button></div>';
+    }).join('');
+    box.querySelectorAll('.dd').forEach(function (e) {
+      e.addEventListener('input', function () { DAYS[+e.dataset.i].d = e.value; });
+    });
+    box.querySelectorAll('.dt').forEach(function (e) {
+      e.addEventListener('input', function () { DAYS[+e.dataset.i].t = e.value; });
+    });
+    box.querySelectorAll('.drm').forEach(function (e) {
+      e.addEventListener('click', function () {
+        DAYS.splice(+e.dataset.i, 1);
+        if (!DAYS.length) DAYS.push({ d: '', t: '' });
+        renderDays();
+      });
+    });
+  }
+  $('#gAdd').addEventListener('click', function () {
+    if (DAYS.length >= 20) return;
+    DAYS.push({ d: '', t: '' });
+    renderDays();
+  });
+
+  function tourMode() {
+    if ($('#gModeDay').checked) return 'day';
+    if ($('#gModeTen').checked) return 'ten';
+    return 'none';
+  }
+
+  /* ---------------- show / hide ---------------- */
   function sync() {
-    ['hotel', 'tours', 'car', 'tr'].forEach(function (k) {
+    ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) {
       var on = svc[k].checked;
       secs[k].hidden = !on;
       svc[k].closest('.sv').classList.toggle('on', on);
     });
+    var m = tourMode();
+    $('#gRows').hidden = m !== 'day';
+    $('#gTen').hidden = m !== 'ten';
+    $('#gNone').hidden = m !== 'none';
+    $('#agesWrap').hidden = !svc.hotel.checked || $('#hCh').value === '0';
     var n = 0;
     document.querySelectorAll('#rf .tsec').forEach(function (s) {
       var b = s.querySelector('h3 .n');
@@ -22,67 +103,62 @@
       if (s.hidden) { b.textContent = ''; return; }
       b.textContent = ++n;
     });
-    $('#agesWrap').hidden = !svc.hotel.checked || $('#hCh').value === '0';
   }
-  ['hotel', 'tours', 'car', 'tr'].forEach(function (k) {
-    svc[k].addEventListener('change', sync);
-  });
+  ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) { svc[k].addEventListener('change', sync); });
+  ['gModeDay', 'gModeTen', 'gModeNone'].forEach(function (id) { $('#' + id).addEventListener('change', sync); });
   $('#hCh').addEventListener('change', sync);
 
-  /* ---- tours: day by day rows ---- */
-  var gRows = [{ d: '', t: '' }];
-  function renderDays() {
-    var box = $('#gListBox');
-    box.innerHTML = gRows.map(function (r, i) {
-      return '<div class="drow"><input type="date" class="dd" data-i="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
-        '<input type="text" class="dt" data-i="' + i + '" value="' + String(r.t).replace(/"/g, '&quot;') + '" placeholder="اسم الجولة — مثال: بورصة" aria-label="الجولة">' +
-        '<button type="button" class="drm" data-i="' + i + '" aria-label="احذف اليوم">×</button></div>';
-    }).join('');
-    box.querySelectorAll('.dd').forEach(function (e) {
-      e.addEventListener('input', function () { gRows[+e.dataset.i].d = e.value; });
-    });
-    box.querySelectorAll('.dt').forEach(function (e) {
-      e.addEventListener('input', function () { gRows[+e.dataset.i].t = e.value; });
-    });
-    box.querySelectorAll('.drm').forEach(function (e) {
-      e.addEventListener('click', function () {
-        gRows.splice(+e.dataset.i, 1);
-        if (!gRows.length) gRows.push({ d: '', t: '' });
-        renderDays();
-      });
-    });
-  }
-  $('#gAdd').addEventListener('click', function () {
-    if (gRows.length >= 20) return;
-    gRows.push({ d: '', t: '' });
-    renderDays();
-  });
-  $('#gFlex').addEventListener('change', function () {
-    var flex = $('#gFlex').checked;
-    $('#gRows').hidden = !flex;
-    $('#gWrap').hidden = flex;
-  });
-
+  /* ---------------- helpers ---------------- */
   function fdate(v) { if (!v) return ''; var d = v.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
-  function fdt(v) { return v ? v.replace('T', ' ') : ''; }
+  function air(v) { return v === 'SAW' ? 'مطار صبيحة (SAW)' : v === 'IST' ? 'مطار إسطنبول (IST)' : ''; }
   function up(v) {
     var s = (v || '').trim().toUpperCase().replace(/\s+/g, '');
     var m = s.match(/^([A-Z]{2,3})(\d{1,4}[A-Z]?)$/) || s.match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/);
     return m ? m[1] + ' ' + m[2] : s;
   }
+  function okFlight(v) { return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(up(v).replace(/\s/g, '')); }
 
-  /* ---- message ---- */
+  /* ---------------- message ---------------- */
   function msg() {
     var L = [], names = [];
-    if (svc.hotel.checked) names.push('فندق');
+    if (svc.arr.checked) names.push('توصيل قدوم');
+    if (svc.dep.checked) names.push('توصيل عودة');
     if (svc.tours.checked) names.push('جولات');
-    if (svc.car.checked) names.push('سيارة مع سائق');
-    if (svc.tr.checked) names.push('ترانسفير مطار');
+    if (svc.hotel.checked) names.push('فندق');
 
     L.push('*طلب عرض — Majed Travel*');
     L.push('*الخدمات:* ' + names.join(' + '));
     L.push('');
 
+    if (svc.arr.checked) {
+      L.push('*رحلة الوصول:*');
+      L.push('المطار: ' + air($('#aAir').value));
+      L.push('رقم الرحلة: ' + (up($('#aFl').value) || 'لم يُحدَّد'));
+      L.push('تاريخ ووقت الوصول: ' + (fdate($('#aDate').value) || '-') + ' - ' + ($('#aTime').value || '-'));
+      L.push('');
+    }
+    if (svc.dep.checked && $('#dAir').value) {
+      L.push('*رحلة المغادرة:*');
+      L.push('المطار: ' + air($('#dAir').value));
+      L.push('رقم الرحلة: ' + (up($('#dFl').value) || 'لم يُحدَّد'));
+      L.push('تاريخ ووقت المغادرة: ' + (fdate($('#dDate').value) || '-') + ' - ' + ($('#dTime').value || '-'));
+      L.push('');
+    }
+    if (svc.tours.checked) {
+      L.push('*الجولات:*');
+      var m = tourMode();
+      if (m === 'day') {
+        var days = DAYS.filter(function (r) { return r.d && r.t.trim(); })
+          .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+        L.push('البرنامج يوم بيوم:');
+        days.forEach(function (r, i) { L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + r.t.trim()); });
+      } else if (m === 'ten') {
+        L.push('بدون جولات محددة — ' + $('#gDays').value + ' يوم × ١٠ ساعات مع سائق');
+      } else {
+        L.push('بدون جولات');
+      }
+      L.push('');
+    }
     if (svc.hotel.checked) {
       L.push('*الفندق:*');
       L.push('الوصول: ' + (fdate($('#hIn').value) || 'لم يُحدَّد') + ' — المغادرة: ' + (fdate($('#hOut').value) || 'لم يُحدَّد'));
@@ -90,54 +166,23 @@
       if ($('#hArea').value.trim()) L.push('المنطقة/الفندق: ' + $('#hArea').value.trim());
       L.push('');
     }
-    if (svc.tours.checked) {
-      L.push('*الجولات:*');
-      L.push('عدد الأيام: ' + $('#gDays').value);
-      if ($('#gFlex').checked) {
-        var days = gRows.filter(function (r) { return r.d && r.t.trim(); })
-          .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
-        L.push('البرنامج يوم بيوم:');
-        days.forEach(function (r, i) { L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + r.t.trim()); });
-      } else if ($('#gList').value.trim()) {
-        L.push('جولات مهتم فيها: ' + $('#gList').value.trim());
-      }
-      L.push('');
-    }
-    if (svc.car.checked) {
-      L.push('*سيارة مع سائق:*');
-      L.push('عدد الأيام: ' + $('#cDays').value + ' — ساعات باليوم: ' + $('#cHours').value);
-      if ($('#cArea').value.trim()) L.push('المنطقة: ' + $('#cArea').value.trim());
-      L.push('');
-    }
-    if (svc.tours.checked && $('#gFlex').checked) {
-      var filled = gRows.filter(function (r) { return r.d || r.t.trim(); });
-      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو شيّل علامة «بختار يوم بيوم».', $('#gAdd'));
-      for (var i = 0; i < filled.length; i++) {
-        if (!filled[i].d || !filled[i].t.trim())
-          return err('كل يوم لازم يكون فيه تاريخ واسم الجولة — عبّي الناقص أو احذف السطر.', $('#gListBox'));
-      }
-    }
-    if (svc.tr.checked) {
-      L.push('*ترانسفير المطار:*');
-      L.push('رقم الرحلة: ' + (up($('#xFlight').value) || 'لم يُحدَّد'));
-      L.push('وقت الوصول: ' + (fdt($('#xIn').value) || 'لم يُحدَّد'));
-      if ($('#xOut').value) L.push('وقت المغادرة: ' + fdt($('#xOut').value));
-      L.push('الشنط: ' + $('#xBags').value);
-      if ($('#xAcc').value !== 'بدون') L.push('احتياج خاص: ' + $('#xAcc').value);
-      L.push('');
-    }
 
-    L.push('*بيانات التواصل:*');
-    L.push('الاسم: ' + $('#cName').value.trim());
-    L.push('واتساب: ' + $('#cPhone').value.trim());
-    L.push('البلد: ' + $('#cCountry').value.trim());
+    L.push('*الركاب (' + PAX.length + '):*');
+    PAX.forEach(function (p, i) {
+      L.push((i + 1) + ') ' + p.n.trim() + ' — ' + (p.c.trim() || '-') + ' — جواز: ' + (p.p.trim() || '-').toUpperCase());
+    });
+    L.push('');
+    L.push('*الحقائب:* كبيرة ' + BAGS.L + ' — صغيرة ' + BAGS.S + ' — عربة أطفال ' + BAGS.T);
+    L.push('');
+    L.push('*واتساب:* ' + $('#cPhone').value.trim());
+    if ($('#cNote').value.trim()) L.push('*ملاحظات:* ' + $('#cNote').value.trim());
     L.push('');
     L.push('*السعر:* عند الطلب');
     L.push('وإذا بتحب، ابعتلنا التفاصيل على واتساب وبنعبيها عنك.');
     return L.join('\n');
   }
 
-  /* ---- validation ---- */
+  /* ---------------- validation ---------------- */
   function err(m, el) {
     var e = $('#rerr');
     e.textContent = m; e.classList.add('show');
@@ -146,37 +191,63 @@
   }
   function valid() {
     $('#rerr').classList.remove('show'); $('#rerr').textContent = '';
-    if (!svc.hotel.checked && !svc.tours.checked && !svc.car.checked && !svc.tr.checked)
-      return err('اختار خدمة وحدة على الأقل من «شو بدك؟».', svc.hotel);
+    if (!svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked)
+      return err('اختار خدمة وحدة على الأقل من «شو بدك؟».', svc.arr);
+
+    if (svc.arr.checked) {
+      if (!up($('#aFl').value)) return err('اكتب رقم رحلة الوصول، مثال: SV 1234.', $('#aFl'));
+      if (!okFlight($('#aFl').value)) return err('رقم رحلة الوصول شكله غلط — مثال صحيح: SV 1234.', $('#aFl'));
+      if (!$('#aDate').value) return err('اختار تاريخ الوصول.', $('#aDate'));
+      if (!$('#aTime').value) return err('حدد وقت الوصول (وقت هبوط الطيارة).', $('#aTime'));
+    }
+    if (svc.dep.checked) {
+      var anyDep = $('#dFl').value.trim() || $('#dDate').value || $('#dTime').value;
+      if (!$('#dAir').value && anyDep) return err('اختار مطار المغادرة إذا بدك توديع، أو فرّغ خانات المغادرة.', $('#dAir'));
+      if ($('#dAir').value) {
+        if (!okFlight($('#dFl').value)) return err('اكتب رقم رحلة المغادرة بشكل صحيح، مثال: TK 1234.', $('#dFl'));
+        if (!$('#dDate').value) return err('اختار تاريخ المغادرة.', $('#dDate'));
+        if (!$('#dTime').value) return err('حدد وقت المغادرة.', $('#dTime'));
+      }
+    }
+    if (svc.tours.checked && tourMode() === 'day') {
+      var filled = DAYS.filter(function (r) { return r.d || r.t.trim(); });
+      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو اختار «بدون جولات».', $('#gAdd'));
+      for (var i = 0; i < filled.length; i++) {
+        if (!filled[i].d || !filled[i].t.trim())
+          return err('كل يوم لازم يكون فيه تاريخ واسم الجولة — عبّي الناقص أو احذف السطر.', $('#gListBox'));
+      }
+    }
     if (svc.hotel.checked) {
       if (!$('#hIn').value) return err('اختار تاريخ وصول الفندق.', $('#hIn'));
       if (!$('#hOut').value) return err('اختار تاريخ مغادرة الفندق.', $('#hOut'));
       if ($('#hOut').value <= $('#hIn').value) return err('تاريخ المغادرة لازم يكون بعد تاريخ الوصول.', $('#hOut'));
     }
-    if (svc.tr.checked) {
-      if (!up($('#xFlight').value)) return err('اكتب رقم رحلة الوصول، مثال: TK 1234.', $('#xFlight'));
-      if (!/^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(up($('#xFlight').value).replace(/\s/g, ''))) return err('رقم الرحلة شكله غلط — مثال صحيح: TK 1234.', $('#xFlight'));
-      if (!$('#xIn').value) return err('حدّد وقت وصول الطيارة.', $('#xIn'));
+    var nr = /^[A-Za-z][A-Za-z'.\- ]*(\s+[A-Za-z][A-Za-z'.\- ]+)+$/, pr = /^[A-Za-z0-9]{5,15}$/;
+    for (var k = 0; k < PAX.length; k++) {
+      var p = PAX[k];
+      if (!nr.test(p.n.trim())) return err('الراكب ' + (k + 1) + ': اكتب الاسم والكنية بالأحرف الإنجليزية كما في الجواز.', $('#pn' + k));
+      if (!p.c.trim()) return err('الراكب ' + (k + 1) + ': اكتب الجنسية.', $('#pc' + k));
+      if (!pr.test(p.p.trim())) return err('الراكب ' + (k + 1) + ': رقم الجواز غير صحيح (5 إلى 15 حرفاً أو رقماً).', $('#pp' + k));
     }
-    if (!$('#cName').value.trim()) return err('اكتب اسمك.', $('#cName'));
     var ph = $('#cPhone').value.replace(/[\s\-()]/g, '');
-    if (!/^\+?\d{8,15}$/.test(ph)) return err('اكتب رقم جوال صحيح مع مفتاح الدولة، مثال: +966501234567.', $('#cPhone'));
-    if (!$('#cCountry').value.trim()) return err('اكتب البلد.', $('#cCountry'));
+    if (!/^\+?\d{8,15}$/.test(ph)) return err('اكتب رقم واتساب صحيح مع رمز الدولة، مثال: +966501234567.', $('#cPhone'));
     return true;
   }
 
-  /* ---- submit -> whatsapp ---- */
+  /* ---------------- submit ---------------- */
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!valid()) return;
     window.open(WA + '?text=' + encodeURIComponent(msg()), '_blank', 'noopener');
   });
 
-  /* ---- boot ---- */
+  /* ---------------- boot ---------------- */
   var q = location.search.replace(/^\?/, '').split('&').reduce(function (o, kv) {
     if (!kv) return o; var p = kv.split('='); o[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); return o;
   }, {});
-  if (q.mode === 'transfer') { svc.hotel.checked = false; svc.tr.checked = true; }
+  if (q.mode === 'transfer') svc.arr.checked = true;
+
+  paxRows();
   renderDays();
   sync();
 })();

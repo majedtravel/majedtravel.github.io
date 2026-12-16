@@ -203,3 +203,7 @@ footer a{color:#f3e3bd;text-decoration:none;font-weight:700}
 .drow .dd{direction:ltr}
 .drm{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:#a11;font-size:20px;line-height:1;font-weight:700;padding:0}
 @media(max-width:430px){.drow{grid-template-columns:1fr 40px}.drow .dt{grid-column:1/-1;grid-row:2}.drow .drm{grid-column:2;grid-row:1}}
+
+.gmodes{display:grid;gap:8px}
+.gmodes .ck{margin-top:0}
+.ck input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--navy);flex:0 0 20px}
