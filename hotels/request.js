@@ -75,22 +75,22 @@
         : (r.t ? stopsFor(r.t) : '');
       return '<div class="drow2">' +
         '<div class="dline">' +
-        '<input type="date" class="dd" data-i="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
-        '<select class="dsel" data-i="' + i + '" aria-label="الجولة">' + tourOptions(r.t) + '</select>' +
-        '<button type="button" class="drm" data-i="' + i + '" aria-label="احذف اليوم">×</button>' +
+        '<input type="date" class="dd" data-row="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
+        '<select class="dsel" data-row="' + i + '" aria-label="الجولة">' + tourOptions(r.t) + '</select>' +
+        '<button type="button" class="drm" data-row="' + i + '" aria-label="احذف اليوم">×</button>' +
         '</div>' +
         '<div class="dstops"' + (note ? '' : ' hidden') + '>' + note + '</div>' +
         '</div>';
     }).join('');
     box.querySelectorAll('.dd').forEach(function (e) {
-      e.addEventListener('input', function () { DAYS[+e.dataset.i].d = e.value; });
+      e.addEventListener('input', function () { DAYS[+e.dataset.row].d = e.value; });
     });
     box.querySelectorAll('.dsel').forEach(function (e) {
-      e.addEventListener('change', function () { DAYS[+e.dataset.i].t = e.value; renderDays(); });
+      e.addEventListener('change', function () { DAYS[+e.dataset.row].t = e.value; renderDays(); });
     });
     box.querySelectorAll('.drm').forEach(function (e) {
       e.addEventListener('click', function () {
-        DAYS.splice(+e.dataset.i, 1);
+        DAYS.splice(+e.dataset.row, 1);
         if (!DAYS.length) DAYS.push({ d: '', t: '' });
         renderDays();
       });

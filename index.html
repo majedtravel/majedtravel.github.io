@@ -287,7 +287,7 @@ header{padding:18px 0 24px}
 <a href="https://wa.me/905411459996" target="_blank" rel="noopener"><span data-i="fwa"></span> <span dir="ltr">+90 541 145 9996</span></a>
 <a href="https://www.instagram.com/majed_vip_travel" target="_blank" rel="noopener" data-i="fig"></a>
 <a href="https://www.tiktok.com/@majed_vip_travel" target="_blank" rel="noopener" data-i="ftt"></a>
-<a href="https://www.snapchat.com/add/majedtavel24" target="_blank" rel="noopener" data-i="fsn"></a>
+<a href="https://www.snapchat.com/add/majedtravel24" target="_blank" rel="noopener" data-i="fsn"></a>
 </div></footer>
 <div class="bar" id="bar"><div><small><span id="bn">0</span> <span data-i="incart"></span></small><b><span id="bt">0</span>€</b></div><button onclick="op()" data-i="rev"></button></div>
 <dialog id="sh" onclick="if(event.target===this)this.close()"><div class="sh">
@@ -334,7 +334,7 @@ fd=d=>d.split('-').reverse().join('/');
 function setLang(l){S.lang=l;save();R()}
 function I(){const k=LI(),h=document.documentElement;h.lang=S.lang;h.dir=S.lang=='ar'?'rtl':'ltr';document.title=t_('title');
 document.querySelector('meta[name=description]').content=t_('desc');
-document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t_(e.dataset.i));
+document.querySelectorAll('[data-i]').forEach(e=>{if(TR[e.dataset.i])e.textContent=t_(e.dataset.i)});
 document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t_(e.dataset.p));
 document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t_(e.dataset.a)));
 document.querySelectorAll('#lg button').forEach(b=>{const on=b.dataset.l==S.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -364,7 +364,7 @@ g.innerHTML=H.map(h=>`<a class="hc" href="videos/hotels/${h.s}.html"><div class=
 g.dataset.l=S.lang}
 function R(){
 I();
-$('#seg').innerHTML=L().map((n,i)=>`<button class="${i==S.lvl?'on':''}" aria-pressed="${i==S.lvl}" onclick="S.lvl=${i};R()"><span class="im" role="button" tabindex="0" aria-label="${CN[i]}" onclick="event.stopPropagation();S.lvl=${i};R();openV(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();S.lvl=${i};R();openV(${i})}"><img src="${IM[i][0]}" alt="${CN[i]} - ${t_('ext')}"><img src="${IM[i][1]}" alt="${CN[i]} - ${t_('int')}"><span class="ply" aria-hidden="true"></span></span><span class="cn">${CN[i]}</span><span class="smp">${t_('sample')}</span><span class="prc">${prc(i)}</span>${n}</button>`).join('');
+$('#seg').innerHTML=L().map((n,i)=>`<button class="${i==S.lvl?'on':''}" aria-pressed="${i==S.lvl}" onclick="S.lvl=${i};R()"><span class="im" role="button" tabindex="0" aria-label="${CN[i]}" onclick="event.stopPropagation();S.lvl=${i};R();openV(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();S.lvl=${i};R();openV(${i})}"><img src="${IM[i][0]}" alt="${CN[i]} - ${t_('ext')}"><img src="${IM[i][1]}" alt="${CN[i]} - ${t_('int')}"><span class="ply" aria-hidden="true"></span></span><span class="cn">${CN[i]}</span><span class="smp">${t_('sample')}</span><span class="prc">${prc(i)}</span></button>`).join('');
 $('#fl').innerHTML=['all','in','out'].map(k=>`<button class="${S.f==k?'on':''}" aria-pressed="${S.f==k}" onclick="S.f='${k}';R()">${t_(k)}</button>`).join('');
 $('#grid').innerHTML=T.filter(t=>S.f=='all'||t.g==S.f).map(t=>{const s=S.sel[t.id],d=s?s.d:(S.cd[t.id]||''),mn=new Date().toISOString().slice(0,10);return `<article class="c${s?' on':''}"><div class="ch"><h3>${nn(t.n)}</h3>${t.w?'<span class="bd">'+t_('wed')+'</span>':''}</div><ul class="pl">${t.pl.map(x=>`<li>${nn(x)}</li>`).join('')}</ul>${t.a?`<label class="ao"><input type="checkbox" ${(s?s.a:S.pa[t.id])?'checked':''} onchange="ad('${t.id}',this.checked)"><span>${nn(t.a.n)}</span><b>+${t.a.p}€</b></label>`:''}<label class="dl">${t_('tdate')}<input type="date" min="${mn}" value="${d}" onchange="sd('${t.id}',this.value)"></label>${wm(t,d)}<div class="cf"><div class="pr"><b>${tp(t)}€</b><small>${L()[S.lvl]}, ${t_('h10')}</small></div><button onclick="tg('${t.id}')">${s?t_('rem'):t_('add')}</button></div></article>`}).join('');
 $('#air').innerHTML=[['pu','fa'],['do','fd']].map(([l,f])=>`<div class="lgc"><b>${t_('leg_'+l)}</b><div class="lo">${['','ist','saw'].map(k=>`<button class="${S[l]==k?'on':''}" aria-pressed="${S[l]==k}" onclick="sl('${l}','${k}')">${k?nn(A[k].n):t_('none')}${k?'<small>'+A[k].p[S.lvl]+'€</small>':''}</button>`).join('')}</div>${S[l]?`<label class="dl">${t_('fl_'+l)}<input data-f="${f}" value="${esc(S[f])}" placeholder="${t_('flp')}" autocapitalize="characters" oninput="S.${f}=this.value;save()"></label>`:''}</div>`).join('');

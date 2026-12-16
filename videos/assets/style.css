@@ -25,7 +25,8 @@ a{color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:18px 20px 46px}
 
 /* header */
-.site-head{display:flex;align-items:center;gap:12px;padding:8px 0 2px}
+.site-head{display:flex;align-items:center;gap:12px;padding:8px 0 2px;justify-content:space-between}
+a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
 .logo{width:56px;height:auto;display:block}
 .brand{font-weight:800;font-size:19px;line-height:1.15;color:var(--navy);letter-spacing:.01em}
 .brand small{display:block;font-weight:600;font-size:12px;color:var(--gd);letter-spacing:.06em;margin-top:2px}
