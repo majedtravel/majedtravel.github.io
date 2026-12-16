@@ -137,7 +137,7 @@
       L.push('تاريخ ووقت الوصول: ' + (fdate($('#aDate').value) || '-') + ' - ' + ($('#aTime').value || '-'));
       L.push('');
     }
-    if (svc.dep.checked && $('#dAir').value) {
+    if (svc.dep.checked) {
       L.push('*رحلة المغادرة:*');
       L.push('المطار: ' + air($('#dAir').value));
       L.push('رقم الرحلة: ' + (up($('#dFl').value) || 'لم يُحدَّد'));
@@ -201,13 +201,9 @@
       if (!$('#aTime').value) return err('حدد وقت الوصول (وقت هبوط الطيارة).', $('#aTime'));
     }
     if (svc.dep.checked) {
-      var anyDep = $('#dFl').value.trim() || $('#dDate').value || $('#dTime').value;
-      if (!$('#dAir').value && anyDep) return err('اختار مطار المغادرة إذا بدك توديع، أو فرّغ خانات المغادرة.', $('#dAir'));
-      if ($('#dAir').value) {
-        if (!okFlight($('#dFl').value)) return err('اكتب رقم رحلة المغادرة بشكل صحيح، مثال: TK 1234.', $('#dFl'));
-        if (!$('#dDate').value) return err('اختار تاريخ المغادرة.', $('#dDate'));
-        if (!$('#dTime').value) return err('حدد وقت المغادرة.', $('#dTime'));
-      }
+      if (!okFlight($('#dFl').value)) return err('اكتب رقم رحلة المغادرة بشكل صحيح، مثال: TK 1234.', $('#dFl'));
+      if (!$('#dDate').value) return err('اختار تاريخ المغادرة.', $('#dDate'));
+      if (!$('#dTime').value) return err('حدد وقت المغادرة.', $('#dTime'));
     }
     if (svc.tours.checked && tourMode() === 'day') {
       var filled = DAYS.filter(function (r) { return r.d || r.t.trim(); });
