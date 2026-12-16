@@ -800,7 +800,7 @@
      "name_ar": "شقة بغرفتين بإطلالة مدينة",
      "name_en": "Two-Bedroom Apartment with City View",
      "m2": 70,
-     "cap": 5,
+     "cap": 4,
      "beds": [
       "سريران فرديان وسرير كينغ"
      ],
@@ -873,7 +873,7 @@
      "name_ar": "شقة كورنر كبيرة بغرفتين إطلالة مدينة ببلكونة",
      "name_en": "Two-Bedroom Large Apartment with City View and Balcony - Corner Room",
      "m2": 90,
-     "cap": 6,
+     "cap": 2,
      "beds": [
       "سرير مزدوج"
      ],
@@ -1272,7 +1272,7 @@
      "name_ar": "شقة ديلوكس بغرفتين بإطلالة بحر",
      "name_en": "Deluxe Two-Bedroom Apartment with Sea View",
      "m2": 80,
-     "cap": 4,
+     "cap": 2,
      "beds": [
       "سريران فرديان"
      ],
@@ -1445,7 +1445,7 @@
      "name_ar": "ستوديو ديلوكس",
      "name_en": "Studio Deluxe Apartment",
      "m2": 45,
-     "cap": 3,
+     "cap": 2,
      "beds": [
       "سرير كينغ"
      ],
@@ -1468,7 +1468,7 @@
      "name_ar": "شقة بغرفة نوم",
      "name_en": "One-Bedroom Apartment",
      "m2": 55,
-     "cap": 3,
+     "cap": 2,
      "beds": [
       "سرير كوين"
      ],
@@ -1491,7 +1491,7 @@
      "name_ar": "شقة كبيرة بغرفة نوم ببلكونة وإطلالة مدينة",
      "name_en": "One Bedroom Larger Apartment with Balcony and City View",
      "m2": 65,
-     "cap": 3,
+     "cap": 2,
      "beds": [
       "سرير كوين"
      ],
@@ -1514,7 +1514,7 @@
      "name_ar": "شقة ديلوكس بغرفة نوم إطلالة مدينة مدخل حديقة بتراس",
      "name_en": "One Bedroom Deluxe Apartment with Garden Access or Terrace and City View",
      "m2": 80,
-     "cap": 3,
+     "cap": 2,
      "beds": [
       "سرير كينغ"
      ],
@@ -1673,10 +1673,9 @@
      "name_ar": "غرفة دبل أو توين ديلوكس",
      "name_en": "Deluxe Double or Twin Room",
      "m2": 36,
-     "cap": 6,
+     "cap": 3,
      "beds": [
-      "كنبة سرير وسرير كوين",
-      "سريران فرديان وكنبة سرير"
+      "كنبة سرير وسرير كوين أو سريران فرديان وكنبة سرير"
      ],
      "breakfast": "مشمول",
      "feats": [
@@ -2851,7 +2850,7 @@
      "name_ar": "سويت كينغ",
      "name_en": "King Suite",
      "m2": 90,
-     "cap": 4,
+     "cap": 2,
      "beds": [
       "سرير كوين"
      ],
@@ -3287,10 +3286,9 @@
      "name_ar": "غرفة دبل سوبيريور",
      "name_en": "Superior Double Room",
      "m2": 25,
-     "cap": 4,
+     "cap": 2,
      "beds": [
-      "سرير كوين",
-      "سريران فرديان"
+      "سرير كوين أو سريران فرديان"
      ],
      "breakfast": "متاح",
      "feats": [
@@ -3309,10 +3307,9 @@
      "name_ar": "غرفة توين سوبيريور",
      "name_en": "Superior Twin Room",
      "m2": 20,
-     "cap": 4,
+     "cap": 2,
      "beds": [
-      "سريران فرديان",
-      "سرير كوين"
+      "سريران فرديان أو سرير كوين"
      ],
      "breakfast": "متاح",
      "feats": [
@@ -3444,7 +3441,7 @@
      "name_ar": "غرفة ثلاثية سوبيريور",
      "name_en": "Superior Triple Room",
      "m2": 22,
-     "cap": 3,
+     "cap": 2,
      "beds": [
       "سرير كوين"
      ],
@@ -3465,10 +3462,9 @@
      "name_ar": "غرفة ثلاثية ديلوكس",
      "name_en": "Deluxe Triple Room",
      "m2": 30,
-     "cap": 4,
+     "cap": 2,
      "beds": [
-      "سرير كينغ",
-      "سريران فرديان"
+      "سرير كينغ أو سريران فرديان"
      ],
      "breakfast": "متاح",
      "feats": [
