@@ -25,6 +25,7 @@ button{cursor:pointer;font-weight:700}
 /* search card */
 .sbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:16px 0 6px;box-shadow:0 6px 18px rgba(15,27,51,.06)}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-column:1/-1}
 .f{display:flex;flex-direction:column;gap:4px}
 .f label{font-size:12.5px;color:var(--mut);font-weight:700}
 .f input,.f select{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);width:100%}
@@ -48,7 +49,8 @@ button{cursor:pointer;font-weight:700}
 .hcard .ph{position:relative;display:block;aspect-ratio:16/9;background:#dde3ec}
 .hcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .hcard .rate{position:absolute;inset-inline-start:10px;inset-block-start:10px;background:rgba(15,27,51,.85);color:#fff;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
-.hcard .body{padding:12px 14px 14px}
+.hcard .body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.hcard .rlist{flex:0 0 auto}
 .hcard h3{font-size:18px;color:var(--navy);line-height:1.35}
 .hcard .en{font-size:12.5px;color:var(--mut);direction:ltr;text-align:right}
 .hcard .area{font-size:13px;color:var(--gd);font-weight:700;margin-top:2px}
@@ -58,7 +60,7 @@ button{cursor:pointer;font-weight:700}
 .rrow b{font-weight:700;color:var(--ink);display:block;font-size:14.5px}
 .rrow small{color:var(--mut);font-size:12.5px}
 .rrow .ask{color:var(--gd);font-weight:700;font-size:13px;white-space:nowrap}
-.hcard .acts{display:flex;gap:8px;margin-top:12px}
+.hcard .acts{display:flex;gap:8px;margin-top:auto;padding-top:12px}
 .hcard .acts .btn{flex:1}
 .more{font-size:13px;color:var(--bl);font-weight:700;margin-top:8px;display:inline-block}
 
@@ -100,10 +102,11 @@ footer a{color:#f3e3bd;text-decoration:none;font-weight:700}
 .sticky{position:sticky;top:0;z-index:20;background:var(--iv);padding:8px 0;border-bottom:1px solid var(--line)}
 @media(min-width:720px){
  .sgrid{grid-template-columns:repeat(5,1fr)}
+ .f3{display:contents}
  .btn-go{width:auto;min-width:200px}
  .sbar .row2{display:flex;justify-content:space-between;align-items:center;gap:12px}
  .hgrid{grid-template-columns:repeat(2,1fr)}
  .gal{grid-template-columns:repeat(4,1fr)}
  .gal img:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
 }
-@media(max-width:400px){.room .foot .btn{width:100%}}
+@media(max-width:430px){.brand small{display:none}.room .foot .btn{width:100%}.hcard h3{font-size:17px}}

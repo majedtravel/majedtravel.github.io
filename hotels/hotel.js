@@ -51,6 +51,13 @@
     return WA + '?text=' + encodeURIComponent(lines.join('\n'));
   }
 
+  function bfLabel(b) {
+    if (!b) return '';
+    if (b === 'مشمول') return 'فطور مشمول';
+    if (b === 'متاح مقابل رسوم') return 'فطور مدفوع اختياري';
+    return 'فطور متاح';
+  }
+
   function perRoomCap(p) { return Math.ceil((p.ad + p.ch) / p.rm); }
 
   function suitable(h, p) {
@@ -63,7 +70,7 @@
     if (r.m2) specs.push(r.m2 + ' م²');
     specs.push('حتى ' + r.cap + ' أشخاص');
     return '<div class="rrow"><div><b>' + esc(r.name_ar) + '</b><small>' + esc(specs.join(' · ')) +
-      (r.breakfast ? ' · فطور: ' + esc(r.breakfast) : '') + '</small></div><span class="ask">السعر عند الطلب</span></div>';
+      (r.breakfast ? ' · ' + esc(bfLabel(r.breakfast)) : '') + '</small></div><span class="ask">السعر عند الطلب</span></div>';
   }
 
   /* ---------------- index page ---------------- */
@@ -191,7 +198,7 @@
     var specs = [];
     if (r.m2) specs.push(r.m2 + ' م²');
     specs.push('حتى ' + r.cap + ' أشخاص');
-    if (r.breakfast) specs.push('الفطور: ' + r.breakfast);
+    if (r.breakfast) specs.push(bfLabel(r.breakfast));
     if (r.refundable) specs.push('إلغاء مجاني متاح');
     return '<div class="room"><div class="t"><div><h3>' + esc(r.name_ar) + '</h3><div class="ren">' + esc(r.name_en) + '</div></div></div>' +
       '<div class="specs">' + specs.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' +
