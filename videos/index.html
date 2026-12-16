@@ -8,6 +8,8 @@
 <meta name="description" content="شاهد فيديو الغرفة وصور الفندق من جوّا قبل الحجز — فنادق وأجنحة في كراكوي وتقسيم وشيشلي وبي أوغلو، ولكل فندق صفحته. Majed Travel، إسطنبول.">
 <link rel="icon" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
@@ -301,5 +303,6 @@
 </div>
 <div id="lb" class="lb"><button type="button" aria-label="إغلاق">×</button><img alt=""></div>
 <script src="assets/app.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})})}</script>
 </body>
 </html>
