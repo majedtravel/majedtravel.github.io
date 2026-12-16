@@ -1,18 +1,18 @@
-/* Majed Travel — one request form: arrival transfer, return transfer, tours, hotel + passenger data */
+/* Majed Travel — one request form: arrival transfer, return transfer, tours+car, hotel + passenger data */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var WA = 'https://wa.me/905411459996';
   var form = $('#rf');
   if (!form) return;
 
+  var TOURS = window.MT_TOURS || [];
   var svc = { arr: $('#svArr'), dep: $('#svDep'), tours: $('#svTours'), hotel: $('#svHotel') };
   var secs = { arr: $('#secArr'), dep: $('#secDep'), tours: $('#secTours'), hotel: $('#secHotel') };
 
-  /* ---------------- passengers ---------------- */
-  var PAX = [{ n: '', c: '', p: '' }];
-
   function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
+  /* ---------------- passengers ---------------- */
+  var PAX = [{ n: '', c: '', p: '' }];
   function paxRows() {
     var box = $('#pBox'), h = '';
     PAX.forEach(function (p, k) {
@@ -40,7 +40,7 @@
   $('#pDel').onclick = function () { if (PAX.length > 1) { PAX.pop(); paxRows(); } };
 
   /* ---------------- bags ---------------- */
-  var BAGS = { L: 0, S: 0, T: 0 };
+  var BAGS = { L: 0, S: 0, T: 0, W: 0, C: 0 };
   document.querySelectorAll('#rf [data-b]').forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.b;
@@ -49,20 +49,44 @@
     };
   });
 
-  /* ---------------- tours: day rows ---------------- */
+  /* ---------------- tours rows ---------------- */
   var DAYS = [{ d: '', t: '' }];
+  var TEN = 'ten';
+
+  function tourOptions(sel) {
+    var h = '<option value="">اختار الجولة</option>';
+    TOURS.forEach(function (t) {
+      h += '<option value="' + t.id + '"' + (sel === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>';
+    });
+    h += '<option value="' + TEN + '"' + (sel === TEN ? ' selected' : '') + '>بدون جولات محددة — يومي ١٠ ساعات مع سائق</option>';
+    return h;
+  }
+  function stopsFor(id) {
+    var t = TOURS.filter(function (x) { return x.id === id; })[0];
+    if (!t) return '';
+    return '<b>المحطات:</b> ' + t.stops.map(esc).join(' · ');
+  }
+
   function renderDays() {
     var box = $('#gListBox');
     box.innerHTML = DAYS.map(function (r, i) {
-      return '<div class="drow"><input type="date" class="dd" data-i="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
-        '<input type="text" class="dt" data-i="' + i + '" value="' + esc(r.t) + '" placeholder="اسم الجولة — مثال: بورصة" aria-label="الجولة">' +
-        '<button type="button" class="drm" data-i="' + i + '" aria-label="احذف اليوم">×</button></div>';
+      var note = r.t === TEN
+        ? '<b>سيارة مع سائق:</b> ١٠ ساعات — بدون برنامج محدد'
+        : (r.t ? stopsFor(r.t) : '');
+      return '<div class="drow2">' +
+        '<div class="dline">' +
+        '<input type="date" class="dd" data-i="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
+        '<select class="dsel" data-i="' + i + '" aria-label="الجولة">' + tourOptions(r.t) + '</select>' +
+        '<button type="button" class="drm" data-i="' + i + '" aria-label="احذف اليوم">×</button>' +
+        '</div>' +
+        '<div class="dstops"' + (note ? '' : ' hidden') + '>' + note + '</div>' +
+        '</div>';
     }).join('');
     box.querySelectorAll('.dd').forEach(function (e) {
       e.addEventListener('input', function () { DAYS[+e.dataset.i].d = e.value; });
     });
-    box.querySelectorAll('.dt').forEach(function (e) {
-      e.addEventListener('input', function () { DAYS[+e.dataset.i].t = e.value; });
+    box.querySelectorAll('.dsel').forEach(function (e) {
+      e.addEventListener('change', function () { DAYS[+e.dataset.i].t = e.value; renderDays(); });
     });
     box.querySelectorAll('.drm').forEach(function (e) {
       e.addEventListener('click', function () {
@@ -78,12 +102,6 @@
     renderDays();
   });
 
-  function tourMode() {
-    if ($('#gModeDay').checked) return 'day';
-    if ($('#gModeTen').checked) return 'ten';
-    return 'none';
-  }
-
   /* ---------------- show / hide ---------------- */
   function sync() {
     ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) {
@@ -91,10 +109,9 @@
       secs[k].hidden = !on;
       svc[k].closest('.sv').classList.toggle('on', on);
     });
-    var m = tourMode();
-    $('#gRows').hidden = m !== 'day';
-    $('#gTen').hidden = m !== 'ten';
-    $('#gNone').hidden = m !== 'none';
+    var none = $('#gNone').checked;
+    $('#gRows').hidden = none;
+    $('#gNoneNote').hidden = !none;
     $('#agesWrap').hidden = !svc.hotel.checked || $('#hCh').value === '0';
     var n = 0;
     document.querySelectorAll('#rf .tsec').forEach(function (s) {
@@ -105,7 +122,7 @@
     });
   }
   ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) { svc[k].addEventListener('change', sync); });
-  ['gModeDay', 'gModeTen', 'gModeNone'].forEach(function (id) { $('#' + id).addEventListener('change', sync); });
+  $('#gNone').addEventListener('change', sync);
   $('#hCh').addEventListener('change', sync);
 
   /* ---------------- helpers ---------------- */
@@ -117,19 +134,36 @@
     return m ? m[1] + ' ' + m[2] : s;
   }
   function okFlight(v) { return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(up(v).replace(/\s/g, '')); }
+  function tourName(id) {
+    var t = TOURS.filter(function (x) { return x.id === id; })[0];
+    return t ? t.name : (id === TEN ? 'بدون جولات محددة — يومي ١٠ ساعات مع سائق' : '');
+  }
 
   /* ---------------- message ---------------- */
   function msg() {
     var L = [], names = [];
     if (svc.arr.checked) names.push('توصيل قدوم');
     if (svc.dep.checked) names.push('توصيل عودة');
-    if (svc.tours.checked) names.push('جولات');
+    if (svc.tours.checked) names.push('جولات وسيارة مع سائق');
     if (svc.hotel.checked) names.push('فندق');
 
     L.push('*طلب عرض — Majed Travel*');
     L.push('*الخدمات:* ' + names.join(' + '));
     L.push('');
 
+    if (svc.tours.checked) {
+      L.push('*الجولات والسيارة:*');
+      if ($('#gNone').checked) {
+        L.push('بدون جولات');
+      } else {
+        var days = DAYS.filter(function (r) { return r.d && r.t; })
+          .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+        days.forEach(function (r, i) {
+          L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + tourName(r.t));
+        });
+      }
+      L.push('');
+    }
     if (svc.arr.checked) {
       L.push('*رحلة الوصول:*');
       L.push('المطار: ' + air($('#aAir').value));
@@ -144,26 +178,11 @@
       L.push('تاريخ ووقت المغادرة: ' + (fdate($('#dDate').value) || '-') + ' - ' + ($('#dTime').value || '-'));
       L.push('');
     }
-    if (svc.tours.checked) {
-      L.push('*الجولات:*');
-      var m = tourMode();
-      if (m === 'day') {
-        var days = DAYS.filter(function (r) { return r.d && r.t.trim(); })
-          .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
-        L.push('البرنامج يوم بيوم:');
-        days.forEach(function (r, i) { L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + r.t.trim()); });
-      } else if (m === 'ten') {
-        L.push('بدون جولات محددة — ' + $('#gDays').value + ' يوم × ١٠ ساعات مع سائق');
-      } else {
-        L.push('بدون جولات');
-      }
-      L.push('');
-    }
     if (svc.hotel.checked) {
       L.push('*الفندق:*');
+      if ($('#hName').value.trim()) L.push('الفندق/المنطقة: ' + $('#hName').value.trim());
       L.push('الوصول: ' + (fdate($('#hIn').value) || 'لم يُحدَّد') + ' — المغادرة: ' + (fdate($('#hOut').value) || 'لم يُحدَّد'));
       L.push('الغرف: ' + $('#hRooms').value + ' — البالغون: ' + $('#hAd').value + ' — الأطفال: ' + $('#hCh').value + ($('#hCh').value !== '0' && $('#hAges').value.trim() ? ' (' + $('#hAges').value.trim() + ')' : ''));
-      if ($('#hArea').value.trim()) L.push('المنطقة/الفندق: ' + $('#hArea').value.trim());
       L.push('');
     }
 
@@ -172,7 +191,7 @@
       L.push((i + 1) + ') ' + p.n.trim() + ' — ' + (p.c.trim() || '-') + ' — جواز: ' + (p.p.trim() || '-').toUpperCase());
     });
     L.push('');
-    L.push('*الحقائب:* كبيرة ' + BAGS.L + ' — صغيرة ' + BAGS.S + ' — عربة أطفال ' + BAGS.T);
+    L.push('*الحقائب:* كبيرة ' + BAGS.L + ' — صغيرة ' + BAGS.S + ' — عربة أطفال ' + BAGS.T + ' — كرسي متحرك ' + BAGS.W + ' — كرسي أطفال ' + BAGS.C);
     L.push('');
     L.push('*واتساب:* ' + $('#cPhone').value.trim());
     if ($('#cNote').value.trim()) L.push('*ملاحظات:* ' + $('#cNote').value.trim());
@@ -194,6 +213,14 @@
     if (!svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked)
       return err('اختار خدمة وحدة على الأقل من «شو بدك؟».', svc.arr);
 
+    if (svc.tours.checked && !$('#gNone').checked) {
+      var filled = DAYS.filter(function (r) { return r.d || r.t; });
+      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو اختار «بدون جولات».', $('#gAdd'));
+      for (var i = 0; i < filled.length; i++) {
+        if (!filled[i].d || !filled[i].t)
+          return err('كل يوم لازم يكون فيه تاريخ وجولة — عبّي الناقص أو احذف السطر.', $('#gListBox'));
+      }
+    }
     if (svc.arr.checked) {
       if (!up($('#aFl').value)) return err('اكتب رقم رحلة الوصول، مثال: SV 1234.', $('#aFl'));
       if (!okFlight($('#aFl').value)) return err('رقم رحلة الوصول شكله غلط — مثال صحيح: SV 1234.', $('#aFl'));
@@ -204,14 +231,6 @@
       if (!okFlight($('#dFl').value)) return err('اكتب رقم رحلة المغادرة بشكل صحيح، مثال: TK 1234.', $('#dFl'));
       if (!$('#dDate').value) return err('اختار تاريخ المغادرة.', $('#dDate'));
       if (!$('#dTime').value) return err('حدد وقت المغادرة.', $('#dTime'));
-    }
-    if (svc.tours.checked && tourMode() === 'day') {
-      var filled = DAYS.filter(function (r) { return r.d || r.t.trim(); });
-      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو اختار «بدون جولات».', $('#gAdd'));
-      for (var i = 0; i < filled.length; i++) {
-        if (!filled[i].d || !filled[i].t.trim())
-          return err('كل يوم لازم يكون فيه تاريخ واسم الجولة — عبّي الناقص أو احذف السطر.', $('#gListBox'));
-      }
     }
     if (svc.hotel.checked) {
       if (!$('#hIn').value) return err('اختار تاريخ وصول الفندق.', $('#hIn'));

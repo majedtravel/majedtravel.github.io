@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1b33">
 <title>اطلب عرضك | Majed Travel</title>
-<meta name="description" content="اطلب عرضك من Majed Travel — توصيل قدوم وعودة، جولات، وسيارة مع سائق، وفندق في نموذج واحد، وبنرد عليك على واتساب.">
+<meta name="description" content="اطلب عرضك من Majed Travel — توصيل قدوم وعودة، جولات وسيارة مع سائق، وفندق في نموذج واحد، وبنرد عليك على واتساب.">
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../videos/assets/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hotel.css?v=12">
+<link rel="stylesheet" href="hotel.css?v=13">
 </head>
 <body>
 <header class="top"><div class="w">
@@ -24,7 +24,7 @@
 <div class="w">
   <section class="hero">
     <h1>اطلب عرضك</h1>
-    <p>اختار الخدمات يلي بدك ياه — توصيل قدوم، توصيل عودة، جولات، أو فندق — وعبّي بياناتك مرة واحدة. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
+    <p>اختار الخدمات يلي بدك ياه — توصيل قدوم، توصيل عودة، جولات وسيارة مع سائق، أو فندق — وعبّي بياناتك مرة واحدة. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
     <div class="chips" style="justify-content:center;margin-top:12px"><span class="chip">السعر عند الطلب</span><span class="chip">رد على واتساب</span><span class="chip">فريق محلي بإسطنبول</span></div>
   </section>
 
@@ -36,13 +36,24 @@
         <div class="svc">
           <label class="sv"><input type="checkbox" id="svArr"><span class="svt">توصيل قدوم</span></label>
           <label class="sv"><input type="checkbox" id="svDep"><span class="svt">توصيل عودة</span></label>
-          <label class="sv"><input type="checkbox" id="svTours"><span class="svt">جولات</span></label>
+          <label class="sv"><input type="checkbox" id="svTours"><span class="svt">جولات وسيارة مع سائق</span></label>
           <label class="sv"><input type="checkbox" id="svHotel"><span class="svt">فندق</span></label>
         </div>
       </section>
 
+      <section class="tsec" id="secTours" hidden>
+        <h3><span class="n">2</span> الجولات والسيارة</h3>
+        <label class="ck"><input type="checkbox" id="gNone"><span>بدون جولات — ما بدي جولات</span></label>
+        <div id="gRows" style="margin-top:10px">
+          <p class="thint2">اختار التاريخ والجولة — بتطلع لك محطاتها تحت. أو اختار «بدون جولات محددة — يومي ١٠ ساعات مع سائق».</p>
+          <div id="gListBox"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="gAdd" style="margin-top:8px">+ أضف يوم</button>
+        </div>
+        <p class="thint2" id="gNoneNote" hidden style="margin-top:10px">تمام — بلا جولات. منكمّل بباقي الخدمات.</p>
+      </section>
+
       <section class="tsec" id="secArr" hidden>
-        <h3><span class="n">2</span> رحلة الوصول</h3>
+        <h3><span class="n">3</span> رحلة الوصول</h3>
         <p class="thint2">هل عندك رقم رحلة الوصول؟ عبّيه هون — ووقت الوصول بكفّي إذا ما كانت التذكرة جاهزة.</p>
         <div class="f"><label for="aAir">مطار الوصول</label>
           <select id="aAir"><option value="IST">مطار إسطنبول (IST)</option><option value="SAW">مطار صبيحة (SAW)</option></select></div>
@@ -54,7 +65,7 @@
       </section>
 
       <section class="tsec" id="secDep" hidden>
-        <h3><span class="n">3</span> رحلة المغادرة</h3>
+        <h3><span class="n">4</span> رحلة المغادرة</h3>
         <p class="thint2">إذا بدك توديع للمطار، عبّي هالخانات.</p>
         <div class="f"><label for="dAir">مطار المغادرة</label>
           <select id="dAir"><option value="IST">مطار إسطنبول (IST)</option><option value="SAW">مطار صبيحة (SAW)</option></select></div>
@@ -65,33 +76,10 @@
         </div>
       </section>
 
-      <section class="tsec" id="secTours" hidden>
-        <h3><span class="n">4</span> الجولات</h3>
-        <div class="gmodes">
-          <label class="ck"><input type="radio" name="gmode" id="gModeDay" checked><span>جولات يوم بيوم — أحدد التاريخ والجولة</span></label>
-          <label class="ck"><input type="radio" name="gmode" id="gModeTen"><span>بدون جولات محددة — يومي ١٠ ساعات مع سائق</span></label>
-          <label class="ck"><input type="radio" name="gmode" id="gModeNone"><span>بدون جولات</span></label>
-        </div>
-        <div id="gRows" style="margin-top:10px">
-          <p class="thint2">أضف يوم لكل جولة بدك ياها — بتوصلنا مرتبة بالتاريخ.</p>
-          <div id="gListBox"></div>
-          <button type="button" class="btn btn-ghost btn-sm" id="gAdd" style="margin-top:8px">+ أضف يوم</button>
-        </div>
-        <div id="gTen" hidden style="margin-top:10px">
-          <div class="sgrid2">
-            <div class="f"><label for="gDays">كم يوم</label>
-              <select id="gDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
-          </div>
-          <p class="thint2" style="margin-top:8px">١٠ ساعات باليوم مع سائق خاص — البرنامج بيصير حسب اختيارك مع فريقنا على واتساب.</p>
-        </div>
-        <div id="gNone" hidden style="margin-top:10px">
-          <p class="thint2">تمام — بلا جولات. منكمّل بباقي الخدمات.</p>
-        </div>
-      </section>
-
       <section class="tsec" id="secHotel" hidden>
         <h3><span class="n">5</span> الفندق</h3>
-        <div class="sgrid2">
+        <div class="f"><label for="hName">اسم الفندق أو منطقته <span class="opt">(اختياري)</span></label><input id="hName" placeholder="مثال: فندق ويش مور شيشلي / تقسيم" autocomplete="off"></div>
+        <div class="sgrid2" style="margin-top:10px">
           <div class="f"><label for="hIn">تاريخ الوصول</label><input type="date" id="hIn"></div>
           <div class="f"><label for="hOut">تاريخ المغادرة</label><input type="date" id="hOut"></div>
           <div class="f"><label for="hRooms">عدد الغرف</label>
@@ -102,7 +90,6 @@
             <select id="hCh"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
           <div class="f" id="agesWrap" hidden><label for="hAges">أعمار الأطفال</label><input id="hAges" placeholder="مثال: 6 و 9" autocomplete="off"></div>
         </div>
-        <div class="f" style="margin-top:10px"><label for="hArea">المنطقة أو الفندق المطلوب <span class="opt">(اختياري)</span></label><input id="hArea" placeholder="مثال: تقسيم، شيشلي، فندق ويش مور" autocomplete="off"></div>
       </section>
 
       <section class="tsec" id="secPax">
@@ -114,11 +101,13 @@
       </section>
 
       <section class="tsec" id="secBags">
-        <h3><span class="n">7</span> الحقائب</h3>
+        <h3><span class="n">7</span> الحقائب والأجهزة</h3>
         <div class="bags">
           <div class="bag"><div class="bl2">حقائب كبيرة</div><div class="st"><button type="button" data-b="L" data-d="-1" aria-label="أقل">−</button><span id="bL">0</span><button type="button" data-b="L" data-d="1" aria-label="أكثر">+</button></div></div>
           <div class="bag"><div class="bl2">حقائب صغيرة</div><div class="st"><button type="button" data-b="S" data-d="-1" aria-label="أقل">−</button><span id="bS">0</span><button type="button" data-b="S" data-d="1" aria-label="أكثر">+</button></div></div>
           <div class="bag"><div class="bl2">عربة أطفال</div><div class="st"><button type="button" data-b="T" data-d="-1" aria-label="أقل">−</button><span id="bT">0</span><button type="button" data-b="T" data-d="1" aria-label="أكثر">+</button></div></div>
+          <div class="bag"><div class="bl2">كرسي متحرك</div><div class="st"><button type="button" data-b="W" data-d="-1" aria-label="أقل">−</button><span id="bW">0</span><button type="button" data-b="W" data-d="1" aria-label="أكثر">+</button></div></div>
+          <div class="bag"><div class="bl2">كرسي أطفال</div><div class="st"><button type="button" data-b="C" data-d="-1" aria-label="أقل">−</button><span id="bC">0</span><button type="button" data-b="C" data-d="1" aria-label="أكثر">+</button></div></div>
         </div>
       </section>
 
@@ -166,7 +155,8 @@
   <p>Majed Travel · إسطنبول — <a href="https://wa.me/905411459996" target="_blank" rel="noopener">واتساب <span dir="ltr">+90 541 145 99 96</span></a></p>
   <p style="margin-top:6px;opacity:.75">الأسعار تُعرض عند الطلب — البيانات محدَّثة 16/12/2026 من بوكينغ والمواقع الرسمية للفنادق.</p>
 </div></footer>
+<script src="tours.js?v=1"></script>
 <script src="hotel.js?v=11"></script>
-<script src="request.js?v=6"></script>
+<script src="request.js?v=7"></script>
 </body>
 </html>

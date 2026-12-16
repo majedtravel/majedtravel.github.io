@@ -207,3 +207,16 @@ footer a{color:#f3e3bd;text-decoration:none;font-weight:700}
 .gmodes{display:grid;gap:8px}
 .gmodes .ck{margin-top:0}
 .ck input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--navy);flex:0 0 20px}
+
+/* ---- tours rows with tour picker ---- */
+.drow2{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}
+.dline{display:grid;grid-template-columns:1fr 1.35fr 38px;gap:6px;align-items:center}
+.dline input,.dline select{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);font-size:15px;width:100%;font-family:inherit;min-width:0}
+.dline .dd{direction:ltr}
+.dstops{margin-top:7px;font-size:12.5px;line-height:1.65;color:var(--mut);background:#f7f4ec;border-radius:8px;padding:7px 9px}
+.dstops b{color:var(--navy)}
+@media(max-width:460px){
+ .dline{grid-template-columns:1fr 38px}
+ .dline .dsel{grid-column:1/-1;grid-row:2}
+ .dline .drm{grid-column:2;grid-row:1}
+}
