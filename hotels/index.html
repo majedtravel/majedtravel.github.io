@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.ico">
 <link rel="apple-touch-icon" href="../videos/assets/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hotel.css?v=8">
+<link rel="stylesheet" href="hotel.css?v=9">
 </head>
 <body>
 <header class="top"><div class="w">
@@ -22,12 +22,14 @@
 </div></header>
 
 <div class="w">
-  <section class="hero">
+  <header class="hdr"><div class="w">
     <h1>اطلب عرضك</h1>
-    <p>اختار اللي بدك ياه — فندق، جولات، سيارة مع سائق، أو ترانسفير مطار — وعبّي شوي تفاصيل. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
-  </section>
+    <p class="sb">اختار اللي بدك ياه — فندق، جولات، سيارة مع سائق، أو ترانسفير مطار — وعبّي شوي تفاصيل. منجهّزلك عرض سعر كامل وبنرد عليك على واتساب.</p>
+    <div class="fx"><span>السعر عند الطلب</span><span>رد على واتساب</span><span>فريق محلي بإسطنبول</span></div>
+    <a class="wa" href="https://wa.me/905411459996" target="_blank" rel="noopener">واتساب <span dir="ltr">+90 541 145 99 96</span></a>
+  </div></header>
 
-  <div class="sbar">
+  <div class="sbar plain">
     <form id="rf" novalidate>
       <section class="tsec">
         <h3><span class="n">1</span> شو بدك؟</h3>
@@ -62,8 +64,14 @@
           <div class="f"><label for="gDays">كم يوم</label>
             <select id="gDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
         </div>
-        <div class="f" style="margin-top:10px"><label for="gList">أي جولات مهتم فيها <span class="opt">(اختياري)</span></label>
+        <div class="f" style="margin-top:10px" id="gWrap"><label for="gList">أي جولات مهتم فيها <span class="opt">(اختياري)</span></label>
           <textarea id="gList" rows="2" placeholder="مثال: بورصة، صبنجة، جولة المدينة، البوسفور"></textarea></div>
+        <label class="ck"><input type="checkbox" id="gFlex"><span>بدون جولات محددة — بختار يوم بيوم</span></label>
+        <div id="gRows" hidden>
+          <p class="thint2" style="margin-top:10px">أضف يوم لكل جولة بدك ياها — بتوصلنا مرتبة بالتاريخ.</p>
+          <div id="gListBox"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="gAdd" style="margin-top:8px">+ أضف يوم</button>
+        </div>
       </section>
 
       <section class="tsec" id="secCar" hidden>
@@ -138,6 +146,6 @@
   <p style="margin-top:6px;opacity:.75">الأسعار تُعرض عند الطلب — البيانات محدَّثة 16/12/2026 من بوكينغ والمواقع الرسمية للفنادق.</p>
 </div></footer>
 <script src="hotel.js?v=11"></script>
-<script src="request.js?v=3"></script>
+<script src="request.js?v=4"></script>
 </body>
 </html>

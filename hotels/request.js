@@ -29,6 +29,40 @@
   });
   $('#hCh').addEventListener('change', sync);
 
+  /* ---- tours: day by day rows ---- */
+  var gRows = [{ d: '', t: '' }];
+  function renderDays() {
+    var box = $('#gListBox');
+    box.innerHTML = gRows.map(function (r, i) {
+      return '<div class="drow"><input type="date" class="dd" data-i="' + i + '" value="' + r.d + '" aria-label="تاريخ الجولة">' +
+        '<input type="text" class="dt" data-i="' + i + '" value="' + String(r.t).replace(/"/g, '&quot;') + '" placeholder="اسم الجولة — مثال: بورصة" aria-label="الجولة">' +
+        '<button type="button" class="drm" data-i="' + i + '" aria-label="احذف اليوم">×</button></div>';
+    }).join('');
+    box.querySelectorAll('.dd').forEach(function (e) {
+      e.addEventListener('input', function () { gRows[+e.dataset.i].d = e.value; });
+    });
+    box.querySelectorAll('.dt').forEach(function (e) {
+      e.addEventListener('input', function () { gRows[+e.dataset.i].t = e.value; });
+    });
+    box.querySelectorAll('.drm').forEach(function (e) {
+      e.addEventListener('click', function () {
+        gRows.splice(+e.dataset.i, 1);
+        if (!gRows.length) gRows.push({ d: '', t: '' });
+        renderDays();
+      });
+    });
+  }
+  $('#gAdd').addEventListener('click', function () {
+    if (gRows.length >= 20) return;
+    gRows.push({ d: '', t: '' });
+    renderDays();
+  });
+  $('#gFlex').addEventListener('change', function () {
+    var flex = $('#gFlex').checked;
+    $('#gRows').hidden = !flex;
+    $('#gWrap').hidden = flex;
+  });
+
   function fdate(v) { if (!v) return ''; var d = v.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
   function fdt(v) { return v ? v.replace('T', ' ') : ''; }
   function up(v) {
@@ -59,7 +93,14 @@
     if (svc.tours.checked) {
       L.push('*الجولات:*');
       L.push('عدد الأيام: ' + $('#gDays').value);
-      if ($('#gList').value.trim()) L.push('جولات مهتم فيها: ' + $('#gList').value.trim());
+      if ($('#gFlex').checked) {
+        var days = gRows.filter(function (r) { return r.d && r.t.trim(); })
+          .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+        L.push('البرنامج يوم بيوم:');
+        days.forEach(function (r, i) { L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + r.t.trim()); });
+      } else if ($('#gList').value.trim()) {
+        L.push('جولات مهتم فيها: ' + $('#gList').value.trim());
+      }
       L.push('');
     }
     if (svc.car.checked) {
@@ -67,6 +108,14 @@
       L.push('عدد الأيام: ' + $('#cDays').value + ' — ساعات باليوم: ' + $('#cHours').value);
       if ($('#cArea').value.trim()) L.push('المنطقة: ' + $('#cArea').value.trim());
       L.push('');
+    }
+    if (svc.tours.checked && $('#gFlex').checked) {
+      var filled = gRows.filter(function (r) { return r.d || r.t.trim(); });
+      if (!filled.length) return err('أضف يوم وجولة وحدة على الأقل، أو شيّل علامة «بختار يوم بيوم».', $('#gAdd'));
+      for (var i = 0; i < filled.length; i++) {
+        if (!filled[i].d || !filled[i].t.trim())
+          return err('كل يوم لازم يكون فيه تاريخ واسم الجولة — عبّي الناقص أو احذف السطر.', $('#gListBox'));
+      }
     }
     if (svc.tr.checked) {
       L.push('*ترانسفير المطار:*');
@@ -128,5 +177,6 @@
     if (!kv) return o; var p = kv.split('='); o[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); return o;
   }, {});
   if (q.mode === 'transfer') { svc.hotel.checked = false; svc.tr.checked = true; }
+  renderDays();
   sync();
 })();
