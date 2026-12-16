@@ -288,7 +288,7 @@ for(let k=0;k<n;k++){const p=S.pp[k]||{};if(!nr.test((p.n||'').trim())||!pr.test
 for(let k=0;k<m;k++){const p=S.kp[k]||{},a=(p.a||'').toString().trim();if(!nr.test((p.n||'').trim())||!pr.test((p.p||'').trim()))return E(t_('e_nm'));if(!/^\d{1,2}$/.test(a)||+a>17)return E(t_('e_age'))}
 if(S.mp&&!/^https?:\/\//i.test(S.mp.trim()))return E(t_('e_mp'));
 E('');window.open('https://wa.me/905411459996?text='+encodeURIComponent(msg()),'_blank','noopener')}
-S.np=Math.max(1,+S.np||1);S.nk=+S.nk||0;$('#ht').value=S.ht||'';$('#mp').value=S.mp||'';$('#pt').value=S.pt||'';$('#fv').href=$('header img').src;PC_();PP();CN_();R();
+S.np=Math.max(1,+S.np||1);S.nk=+S.nk||0;$('#ht').value=S.ht||'';$('#mp').value=S.mp||'';$('#pt').value=S.pt||'';$('#fv').href=($('.topbar img')||$('header img')).src;PC_();PP();CN_();R();
 </script>
 <div class="vlb" id="vlb" aria-hidden="true" role="dialog" aria-modal="true"><button class="vx" type="button" aria-label="إغلاق" onclick="closeV()">&times;</button><video id="vv" controls playsinline preload="none"></video></div>
 <script>
