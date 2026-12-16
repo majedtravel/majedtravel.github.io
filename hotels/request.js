@@ -18,7 +18,9 @@
     var n = 0;
     document.querySelectorAll('#rf .tsec').forEach(function (s) {
       var b = s.querySelector('h3 .n');
-      if (b) b.textContent = ++n;
+      if (!b) return;
+      if (s.hidden) { b.textContent = ''; return; }
+      b.textContent = ++n;
     });
     $('#agesWrap').hidden = !svc.hotel.checked || $('#hCh').value === '0';
   }
