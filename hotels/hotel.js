@@ -217,47 +217,6 @@
   }
 
 
-  /* ---------------- transfer form ---------------- */
-  function fmtDT(v) {
-    if (!v) return '';
-    return v.replace('T', ' ');
-  }
-
-  function transferLink() {
-    var pax = $('#tp').value, bags = $('#tb').value, fl = $('#tfl').value.trim();
-    var tin = fmtDT($('#tin').value), tout = fmtDT($('#tout').value);
-    var area = $('#tarea').value.trim(), note = $('#tnote').value.trim(), acc = $('#tacc').value;
-    var L = ['طلب ترانسفير — Majed Travel'];
-    L.push('الركاب: ' + pax);
-    L.push('الشنط: ' + bags);
-    if (fl) L.push('رقم الرحلة: ' + fl);
-    L.push('وقت الوصول: ' + (tin || 'لم يُحدَّد'));
-    if (tout) L.push('وقت المغادرة: ' + tout);
-    L.push('المنطقة أو الفندق: ' + (area || 'لم يُحدَّد'));
-    if (acc && acc !== 'بدون') L.push('احتياج خاص: ' + acc);
-    if (note) L.push('ملاحظات: ' + note);
-    L.push('السعر: عند الطلب');
-    return WA + '?text=' + encodeURIComponent(L.join('\n'));
-  }
-
-  function bindTransfer() {
-    var btn = $('#twa'), hint = $('#thint');
-    function upd() {
-      var okArea = $('#tarea').value.trim().length > 1;
-      var okIn = !!$('#tin').value;
-      var ok = okArea && okIn;
-      btn.href = transferLink();
-      btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-      hint.textContent = ok
-        ? 'السعر عند الطلب — بيوصلك على واتساب.'
-        : (!okIn ? 'حدّد تاريخ ووقت الوصول حتى ينفتح زر الإرسال.' : 'اكتب المنطقة أو اسم الفندق حتى ينفتح زر الإرسال.');
-    }
-    ['tp', 'tb', 'tfl', 'tin', 'tout', 'tarea', 'tnote', 'tacc'].forEach(function (id) {
-      var e = $('#' + id); if (e) { e.addEventListener('input', upd); e.addEventListener('change', upd); }
-    });
-    upd();
-  }
-
   function bindTabs() {
     var th = $('#tabHotels'), tt = $('#tabTransfer');
     if (!th || !tt) return;
@@ -290,7 +249,7 @@
   fetch('../data/hotels.json?v=' + Date.now(), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
     if ($('#f')) bindSearch();
-    if ($('#tf')) { bindTransfer(); bindTabs(); }
+    if ($('#tf')) { bindTabs(); }
     if ($('#results')) renderIndex();
     if ($('#hotel')) renderHotel();
   }).catch(function (e) {
