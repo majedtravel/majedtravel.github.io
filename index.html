@@ -505,7 +505,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeV();});
   function open() {
     if (!mod) return;
     if (ios && and) { ios.hidden = !isIOS; and.hidden = isIOS; }
-    if (go) go.hidden = !deferred;
+    if (go) go.hidden = !deferred || isIOS;   /* iOS Safari has no install prompt */
     mod.hidden = false;
     var f = mod.querySelector('#imodX'); if (f) f.focus();
   }
