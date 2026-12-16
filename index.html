@@ -30,7 +30,7 @@ header img{height:96px;width:auto}
 /* --- header photo: slow ken-burns + light sweep + gentle parallax --- */
 header{position:relative;overflow:hidden;isolation:isolate}
 .hpar{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
-.hphoto{position:absolute;inset:-5%;background:url(assets/hero.webp) 50% 42%/cover no-repeat;opacity:.75;animation:mtkb 34s ease-in-out infinite alternate;transform-origin:52% 46%;will-change:transform}
+.hphoto{position:absolute;inset:-5%;background:url(assets/hero.webp?v=2) 50% 42%/cover no-repeat;opacity:.75;animation:mtkb 34s ease-in-out infinite alternate;transform-origin:52% 46%;will-change:transform}
 .hpar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,51,.70) 0%,rgba(15,27,51,.34) 45%,rgba(15,27,51,.86) 100%)}
 .hpat{position:absolute;inset:0;z-index:-2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23e2bb73' stroke-opacity='.15'%3E%3Crect x='12' y='12' width='32' height='32'/%3E%3Crect x='12' y='12' width='32' height='32' transform='rotate(45 28 28)'/%3E%3C/svg%3E")}
 .hsheen{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
