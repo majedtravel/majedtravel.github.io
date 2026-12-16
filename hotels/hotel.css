@@ -52,10 +52,13 @@ button{cursor:pointer;font-weight:700}
 .tab.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(15,27,51,.25)}
 .tab:not(.on):hover{color:var(--navy)}
 .sgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sgrid2 .f,.sgrid .f,.f3 .f{min-width:0}
+.sbar input,.sbar select,.sbar textarea{min-width:0;max-width:100%}
 textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);width:100%;font-family:inherit;font-size:15px;resize:vertical}
 textarea:focus{border-color:var(--gold);outline:none}
 #twa{min-height:46px}
 #twa[aria-disabled="true"]{opacity:.45;pointer-events:none}
+@media(max-width:620px){.sgrid2{grid-template-columns:1fr}}
 @media(min-width:720px){.sgrid2{grid-template-columns:repeat(3,1fr)}}
 
 /* results */
