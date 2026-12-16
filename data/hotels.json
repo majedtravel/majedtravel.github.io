@@ -1,0 +1,3585 @@
+{
+ "meta": {
+  "updated": "2026-12-16",
+  "currency": "EUR",
+  "showPrices": false,
+  "snapshot": {
+   "checkin": "2027-01-05",
+   "checkout": "2027-01-10",
+   "adults": 2,
+   "rooms": 1,
+   "note": "بيانات الغرف والمساحات وشروط الإلغاء مأخوذة من بوكينغ بتاريخ 16/12/2026 (إقامة 5–10 يناير 2027). الأسعار محفوظة للاستخدام الداخلي فقط."
+  },
+  "priceNote": "السعر عند الطلب — يوصلك السعر النهائي على واتساب بعد تأكيد التوفر."
+ },
+ "hotels": [
+  {
+   "slug": "mandala-karakoy",
+   "name_ar": "ماندالا كراكوي",
+   "name_en": "Mandala Karaköy Hotel",
+   "area_ar": "كراكوي · بي أوغلو",
+   "area_en": "Karaköy · Beyoğlu",
+   "address": "Kemankeş Karamustafa Paşa, Ali Paşa Medresesi Sk., 34425 Beyoğlu / İstanbul",
+   "rating": "4.4",
+   "reviews": "275",
+   "media": "mandala",
+   "photos": [
+    "../videos/media/mandala/01.webp",
+    "../videos/media/mandala/02.webp"
+   ],
+   "desc_ar": "فندق جديد وهادئ في قلب كراكوي، على دقائق من غالاتابورت وبرج غالاتا وخط الترامواي. غرف مكيّفة بعزل صوتي، استقبال ٢٤ ساعة.",
+   "amenities_ar": [
+    "واي فاي مجاني",
+    "تكييف",
+    "عزل صوتي",
+    "غلاية وشاي/قهوة بالغرف",
+    "استقبال ٢٤ ساعة",
+    "موقف سيارات مدفوع"
+   ],
+   "checkin": "14:00 – 23:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وخيارات مرنة. تأكيد الشروط قبل الدفع.",
+   "notes_ar": "الفندق غير معروض للحجز على بوكينغ حالياً — أرسل الطلب ونأكدلك التوفر والسعر.",
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة دبل أو توين",
+     "name_en": "Double or Twin Room",
+     "m2": null,
+     "cap": 2,
+     "beds": [
+      "سرير مزدوج أو سريران فرديان"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "تكييف",
+      "حمّام خاص",
+      "عزل صوتي",
+      "غلاية",
+      "واي فاي مجاني"
+     ],
+     "from_night": null,
+     "refundable": null
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة ثلاثية",
+     "name_en": "Triple Room",
+     "m2": null,
+     "cap": 3,
+     "beds": [
+      "3 أسرّة فردية"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "تكييف",
+      "حمّام خاص",
+      "عزل صوتي",
+      "غلاية",
+      "واي فاي مجاني"
+     ],
+     "from_night": null,
+     "refundable": null
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كينغ سوبيريور",
+     "name_en": "Superior King Room",
+     "m2": null,
+     "cap": 2,
+     "beds": [
+      "سرير كوين"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "تكييف",
+      "حمّام خاص",
+      "عزل صوتي",
+      "غلاية",
+      "واي فاي مجاني"
+     ],
+     "from_night": null,
+     "refundable": null
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة كوين ديلوكس",
+     "name_en": "Deluxe Queen Room",
+     "m2": null,
+     "cap": 2,
+     "beds": [
+      "سرير مزدوج"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "تكييف",
+      "حمّام خاص",
+      "عزل صوتي",
+      "غلاية",
+      "واي فاي مجاني"
+     ],
+     "from_night": null,
+     "refundable": null
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/mandala-karakoy.html"
+  },
+  {
+   "slug": "elysium-taksim",
+   "name_ar": "ذا إليزيوم تقسيم",
+   "name_en": "The Elysium Taksim",
+   "area_ar": "تقسيم · شيشلي",
+   "area_en": "Taksim · Şişli",
+   "address": "İnönü, Harbiye Çayırı Sk. No:1, 34373 Şişli / İstanbul",
+   "rating": "4.0",
+   "reviews": "3111",
+   "media": "elysium",
+   "photos": [
+    "../videos/media/elysium/01.webp",
+    "../videos/media/elysium/02.webp",
+    "../videos/media/elysium/03.webp",
+    "../videos/media/elysium/04.webp",
+    "../videos/media/elysium/05.webp",
+    "../videos/media/elysium/06.webp",
+    "../videos/media/elysium/07.webp",
+    "../videos/media/elysium/08.webp"
+   ],
+   "desc_ar": "فندق على أطراف تقسيم، غرف من ٣٠ م² وسويتات دوبلكس كبيرة تصل ١٧٠ م²، مسبح داخلي وسبا وصالة رياضية.",
+   "amenities_ar": [
+    "مسبح داخلي",
+    "سبا وساونا",
+    "صالة رياضية",
+    "خدمة الغرف",
+    "واي فاي مجاني",
+    "بار",
+    "غرف لغير المدخنين",
+    "مواقف سيارات"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: غير مسترد مع دفع مسبق، أو مرن مع إلغاء مجاني قبل الوصول بيوم.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة توين ديلوكس",
+     "name_en": "Deluxe Twin Room",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 74,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة كينغ ديلوكس",
+     "name_en": "Deluxe King Room",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 74,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كينغ ديلوكس ببلكونة",
+     "name_en": "Deluxe King Room With Balcony",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "1 سرير مزدوج"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 105,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة توين ديلوكس ببلكونة",
+     "name_en": "Deluxe Twin Room With Balcony",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 85,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "جونيور سويت دوبلكس",
+     "name_en": "Duplex Junior Suite",
+     "m2": 80,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 122,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "سويت دوبلكس سوبيريور بإطلالة مدينة",
+     "name_en": "Duplex Superior Suite with City View",
+     "m2": 120,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 139,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "سوبيريور سويت ببلكونة",
+     "name_en": "Superior Suit with Balcony",
+     "m2": 120,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 145,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "سويت دوبلكس كينغ بإطلالة مدينة",
+     "name_en": "Duplex King Suite with City View",
+     "m2": 140,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 164,
+     "refundable": true
+    },
+    {
+     "id": "r9",
+     "name_ar": "سويت دوبلكس كينغ ببلكونة",
+     "name_en": "Dublex King Suit With Balcony",
+     "m2": 140,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 170,
+     "refundable": true
+    },
+    {
+     "id": "r10",
+     "name_ar": "سويت دوبلكس غراند بإطلالة مدينة",
+     "name_en": "Duplex Grand Suite with City View",
+     "m2": 170,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 197,
+     "refundable": true
+    },
+    {
+     "id": "r11",
+     "name_ar": "سويت عائلي",
+     "name_en": "Family Suite",
+     "m2": 170,
+     "cap": 5,
+     "beds": [
+      "2 سرير مزدوج و1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 227,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/the-elysium-istanbul-mgallery.html"
+  },
+  {
+   "slug": "wish-more-sisli",
+   "name_ar": "ويش مور شيشلي",
+   "name_en": "Wish More Hotel Şişli",
+   "area_ar": "شيشلي · هالاسكارغازي",
+   "area_en": "Şişli · Halaskargazi",
+   "address": "19 Mayıs, Halaskargazi Cd. No:196, 34381 Şişli / İstanbul",
+   "rating": "4.5",
+   "reviews": "646",
+   "media": "wishmore",
+   "photos": [
+    "../videos/media/wishmore/01.webp",
+    "../videos/media/wishmore/02.webp",
+    "../videos/media/wishmore/03.webp",
+    "../videos/media/wishmore/04.webp",
+    "../videos/media/wishmore/05.webp",
+    "../videos/media/wishmore/06.webp",
+    "../videos/media/wishmore/07.webp",
+    "../videos/media/wishmore/08.webp"
+   ],
+   "desc_ar": "فندق على شارع هالاسكارغازي بوسط شيشلي، غرف وشقق واسعة (تصل ٧٠ م²)، مسبح داخلي وسبا وجيم.",
+   "amenities_ar": [
+    "مسبح داخلي",
+    "سبا وساونا وجيم",
+    "واي فاي مجاني",
+    "مواقف مع صف سيارات",
+    "غرف عائلية",
+    "مطبخ صغير ببعض الغرف"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة. تأمين مسترد 200 € نقداً عند الوصول.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة كينغ ستاندرد",
+     "name_en": "Standard King Room",
+     "m2": 23,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "بلكونة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 92,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة كينغ ديلوكس",
+     "name_en": "Deluxe King Room",
+     "m2": 27,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 104,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كينغ سوبيريور",
+     "name_en": "Superior King Room",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 119,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة دبل أو توين سوبيريور",
+     "name_en": "Superior Double or Twin Room",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 119,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "سويت بغرفة نوم",
+     "name_en": "One-Bedroom Suite",
+     "m2": 41,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 175,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "سويت بإطلالة مدينة",
+     "name_en": "Suite with City View",
+     "m2": 50,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 195,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "غرفة عائلية بتراس",
+     "name_en": "Family Room with Terrace",
+     "m2": 70,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي و1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 283,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/wish-more-sisli.html"
+  },
+  {
+   "slug": "wish-more-family",
+   "name_ar": "ويش مور شيشلي — شقة عائلية",
+   "name_en": "Wish More Hotel Şişli — Family Suite",
+   "area_ar": "شيشلي · هالاسكارغازي",
+   "area_en": "Şişli · Halaskargazi",
+   "address": "19 Mayıs, Halaskargazi Cd. No:196, 34381 Şişli / İstanbul",
+   "rating": "4.5",
+   "reviews": "646",
+   "media": "wishmore-family",
+   "photos": [
+    "../videos/media/wishmore-family/01.webp",
+    "../videos/media/wishmore-family/02.webp",
+    "../videos/media/wishmore-family/03.webp",
+    "../videos/media/wishmore-family/04.webp",
+    "../videos/media/wishmore-family/05.webp",
+    "../videos/media/wishmore-family/06.webp",
+    "../videos/media/wishmore-family/07.webp",
+    "../videos/media/wishmore-family/08.webp"
+   ],
+   "desc_ar": "الشقة العائلية في ويش مور شيشلي: غرفة عائلية بتراس ٧٠ م² أو سويت بغرفة نوم وصالة، مع مرافق الفندق من مسبح وسبا.",
+   "amenities_ar": [
+    "غرفة عائلية ٧٠ م²",
+    "تراس",
+    "مسبح داخلي",
+    "سبا وساونا وجيم",
+    "واي فاي مجاني",
+    "مواقف مع صف سيارات"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة. تأمين مسترد 200 € نقداً عند الوصول.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "سويت بغرفة نوم",
+     "name_en": "One-Bedroom Suite",
+     "m2": 41,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 175,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "سويت بإطلالة مدينة",
+     "name_en": "Suite with City View",
+     "m2": 50,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 195,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة عائلية بتراس",
+     "name_en": "Family Room with Terrace",
+     "m2": 70,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي و1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 283,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/wish-more-sisli.html"
+  },
+  {
+   "slug": "marriott-vadistanbul",
+   "name_ar": "ماريوت وادي إسطنبول",
+   "name_en": "Marriott Executive Apartments Istanbul Vadi",
+   "area_ar": "وادي إسطنبول · ساريير",
+   "area_en": "Vadistanbul · Sarıyer",
+   "address": "Ayazağa, Kemerburgaz Cd. 6B Blok No:214, 34475 Sarıyer / İstanbul",
+   "rating": "4.6",
+   "reviews": "574",
+   "media": "marriott",
+   "photos": [
+    "../videos/media/marriott/01.webp",
+    "../videos/media/marriott/02.webp",
+    "../videos/media/marriott/03.webp",
+    "../videos/media/marriott/04.webp",
+    "../videos/media/marriott/05.webp",
+    "../videos/media/marriott/06.webp",
+    "../videos/media/marriott/07.webp",
+    "../videos/media/marriott/08.webp"
+   ],
+   "desc_ar": "شقق فندقية داخل مدينة وادي إسطنبول، مطبخ مجهز بكل شقة، مسبح داخلي مدفأ وسبا وحمّام تركي، مواقف مجانية.",
+   "amenities_ar": [
+    "مطبخ خاص بكل شقة",
+    "مسبح داخلي مدفأ",
+    "سبا وساونا وحمّام",
+    "صالة رياضية",
+    "مواقف مجانية",
+    "واي فاي مجاني",
+    "غرف عائلية"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الشقة: خيارات غير مستردة وأخرى مرنة مع إلغاء مجاني.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "شقة كينغ بغرفة نوم مع كنبة سرير وإطلالة مدينة",
+     "name_en": "One-Bedroom King Apartment with Sofa Bed and City View",
+     "m2": 50,
+     "cap": 3,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 145,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "شقة كينغ بغرفة نوم إطلالة غابة ببلكونة مع كنبة سرير",
+     "name_en": "One-Bedroom King Apartment with Sofa Bed, Forest View and Balcony",
+     "m2": 50,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ و1 كنبة سرير"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 162,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "شقة بغرفتَي نوم بإطلالة مدينة",
+     "name_en": "Two-Bedroom Apartment with City View",
+     "m2": 70,
+     "cap": 5,
+     "beds": [
+      "2 سرير فردي و1 سرير كينغ"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 196,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "شقة بغرفتَي نوم ببلكونة وإطلالة مدينة",
+     "name_en": "Two-Bedroom Apartment with Balcony and City View",
+     "m2": 75,
+     "cap": 5,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 2 سرير فردي",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 221,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "شقة بغرفتَي نوم ببلكونة وإطلالة غابة",
+     "name_en": "Two-Bedroom Apartment with Balcony and Forest View",
+     "m2": 75,
+     "cap": 5,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 2 سرير فردي",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 238,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "شقة كورنر كبيرة بغرفتَي نوم إطلالة مدينة ببلكونة",
+     "name_en": "Two-Bedroom Large Apartment with City View and Balcony - Corner Room",
+     "m2": 90,
+     "cap": 6,
+     "beds": [
+      "1 سرير مزدوج"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 264,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "شقة بأربع غرف نوم متجاورة بإطلالة غابة",
+     "name_en": "Four-Bedroom Adjoining Apartment with Forest View",
+     "m2": 160,
+     "cap": 10,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 1 سرير كينغ",
+      "غرفة 3: 2 سرير فردي",
+      "غرفة 4: 2 سرير فردي",
+      "الصالة: 1 كنبة سرير",
+      "الصالة: 1 كنبة سرير",
+      "غرفة"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 502,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/marriott-executive-apartments-istanbul-vadi.html"
+  },
+  {
+   "slug": "mayar",
+   "name_ar": "ميار ريزيدنس",
+   "name_en": "Mayar Residence",
+   "area_ar": "بيرم باشا · قرب فوروم إسطنبول",
+   "area_en": "Bayrampaşa · near Forum Istanbul",
+   "address": "Kocatepe, Paşa Cd. No:8, 34045 Bayrampaşa / İstanbul",
+   "rating": "4.4",
+   "reviews": "501",
+   "media": "mayar",
+   "photos": [
+    "../videos/media/mayar/01.webp",
+    "../videos/media/mayar/02.webp",
+    "../videos/media/mayar/03.webp",
+    "../videos/media/mayar/04.webp",
+    "../videos/media/mayar/05.webp",
+    "../videos/media/mayar/06.webp"
+   ],
+   "desc_ar": "شقق فندقية من غرفة نوم إلى ثلاث غرف، مطبخ مجهز وغسالة وبلكونة، مواقف مجانية قرب فوروم إسطنبول.",
+   "amenities_ar": [
+    "مطبخ/مطبخ صغير",
+    "غسالة",
+    "مواقف مجانية",
+    "واي فاي مجاني",
+    "صالة رياضية",
+    "غرف عائلية",
+    "بلكونات"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الشقة. تأمين مسترد 200 € نقداً عند الوصول.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "شقة بغرفة نوم بإطلالة مدينة",
+     "name_en": "One Bedroom Apartment with City View",
+     "m2": 55,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير مزدوج",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 80,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "شقة ديلوكس بغرفة نوم ببلكونة",
+     "name_en": "DeLuxe One-Bedroom Apartment with Balcony",
+     "m2": 55,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 98,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "شقة بغرفتَي نوم بإطلالة مدينة",
+     "name_en": "Two-Bedroom Apartment with city view",
+     "m2": 95,
+     "cap": 6,
+     "beds": [
+      "غرفة 1: 1 سرير مزدوج",
+      "غرفة 2: 2 سرير فردي",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 125,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "شقة ديلوكس بغرفتَي نوم ببلكونة",
+     "name_en": "Deluxe Two-Bedroom Apartment with Balcony",
+     "m2": 95,
+     "cap": 6,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "غرفة 2: 2 سرير فردي",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 143,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "شقة كورنر بثلاث غرف نوم بإطلالة مدينة",
+     "name_en": "Three Bedroom Corner with City View",
+     "m2": 115,
+     "cap": 7,
+     "beds": [
+      "غرفة 1: 1 سرير مزدوج",
+      "غرفة 2: 2 سرير فردي",
+      "غرفة 3: 1 سرير فردي",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 161,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "شقة كورنر ديلوكس بثلاث غرف نوم",
+     "name_en": "Deluxe Corner Three-Bedroom Apartment",
+     "m2": 115,
+     "cap": 8,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "غرفة 2: 1 سرير فردي",
+      "غرفة 3: 1 سرير بطابقين",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة حديقة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 161,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "شقة بثلاث غرف نوم بإطلالة مدينة",
+     "name_en": "Three-Bedroom Apartment with City View",
+     "m2": 115,
+     "cap": 8,
+     "beds": [
+      "غرفة 1: 1 سرير مزدوج",
+      "غرفة 2: 2 سرير فردي",
+      "غرفة 3: 2 سرير فردي",
+      "الصالة: 2 كنبة سرير"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 179,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "شقة ديلوكس بثلاث غرف نوم ببلكونة",
+     "name_en": "Deluxe Three-Bedroom Apartment with Balcony",
+     "m2": 115,
+     "cap": 8,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "غرفة 2: 2 سرير فردي",
+      "غرفة 3: 2 سرير فردي",
+      "الصالة: 2 كنبة سرير",
+      "غرفة"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 224,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/mayar-residence-bayrampasa.html"
+  },
+  {
+   "slug": "anthill-sea-view",
+   "name_ar": "أنتهل بومونتي — شقة بإطلالة بحر",
+   "name_en": "Fraser Place Anthill — Sea View Suite",
+   "area_ar": "بومونتي · شيشلي",
+   "area_en": "Bomonti · Şişli",
+   "address": "Cumhuriyet, İncirli Dede Cd. No:6, 34380 Şişli / İstanbul",
+   "rating": "4.8",
+   "reviews": "4967",
+   "media": "anthill-sea",
+   "photos": [
+    "../videos/media/anthill-sea/01.webp",
+    "../videos/media/anthill-sea/02.webp",
+    "../videos/media/anthill-sea/03.webp",
+    "../videos/media/anthill-sea/04.webp",
+    "../videos/media/anthill-sea/05.webp",
+    "../videos/media/anthill-sea/06.webp",
+    "../videos/media/anthill-sea/07.webp",
+    "../videos/media/anthill-sea/08.webp"
+   ],
+   "desc_ar": "شقق فندقية في برج أنتهل ببومونتي بإطلالة على البحر، من غرفة نوم إلى بنتهاوس بأربع غرف، مطبخ مجهز وسبا وجيم.",
+   "amenities_ar": [
+    "إطلالة بحر",
+    "سبا وجاكوزي ومساج",
+    "مسبح",
+    "صالة رياضية",
+    "مواقف مجانية",
+    "خدمة مطار",
+    "غرف عازلة للصوت",
+    "مطبخ مجهز"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الشقة. تأمين مسترد 100 € بالبطاقة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "شقة ديلوكس بغرفة نوم بإطلالة بحر",
+     "name_en": "Deluxe One-Bedroom Apartment with Sea View",
+     "m2": 60,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة بحر",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 161,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "شقة ديلوكس بغرفة نوم",
+     "name_en": "Deluxe One-Bedroom Apartment",
+     "m2": 60,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 168,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "شقة ديلوكس بغرفتَي نوم",
+     "name_en": "Deluxe Two-Bedroom Apartment",
+     "m2": 80,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي و1 سرير كينغ"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 269,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "شقة ديلوكس بغرفتَي نوم بإطلالة بحر",
+     "name_en": "Deluxe Two-Bedroom Apartment with Sea View",
+     "m2": 80,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة بحر",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 309,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "بنتهاوس بأربع غرف نوم بإطلالة بحر",
+     "name_en": "Four Bedroom Penthouse Apartment with Sea View",
+     "m2": 270,
+     "cap": 7,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 1 سرير كينغ",
+      "غرفة 3: 2 سرير فردي",
+      "غرفة 4: 1 سرير فردي",
+      "غرفة"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "جاكوزي",
+      "إطلالة بحر",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 1119,
+     "refundable": false
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/anthill-suites.html"
+  },
+  {
+   "slug": "anthill-city-view",
+   "name_ar": "أنتهل بومونتي — شقة بإطلالة مدينة",
+   "name_en": "Fraser Place Anthill — City View Suite",
+   "area_ar": "بومونتي · شيشلي",
+   "area_en": "Bomonti · Şişli",
+   "address": "Cumhuriyet, İncirli Dede Cd. No:6, 34380 Şişli / İstanbul",
+   "rating": "4.8",
+   "reviews": "4967",
+   "media": "anthill-city",
+   "photos": [
+    "../videos/media/anthill-city/01.webp",
+    "../videos/media/anthill-city/02.webp",
+    "../videos/media/anthill-city/03.webp",
+    "../videos/media/anthill-city/04.webp",
+    "../videos/media/anthill-city/05.webp",
+    "../videos/media/anthill-city/06.webp",
+    "../videos/media/anthill-city/07.webp",
+    "../videos/media/anthill-city/08.webp"
+   ],
+   "desc_ar": "نفس برج أنتهل ببومونتي بإطلالة على المدينة، شقق من غرفة نوم إلى بنتهاوس، مطبخ مجهز ومرافق فندقية كاملة.",
+   "amenities_ar": [
+    "إطلالة مدينة",
+    "سبا وجاكوزي ومساج",
+    "مسبح",
+    "صالة رياضية",
+    "مواقف مجانية",
+    "خدمة مطار",
+    "غرف عازلة للصوت",
+    "مطبخ مجهز"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الشقة. تأمين مسترد 100 € بالبطاقة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "شقة ديلوكس بغرفة نوم",
+     "name_en": "Deluxe One-Bedroom Apartment",
+     "m2": 60,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 168,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "شقة ديلوكس بغرفتَي نوم",
+     "name_en": "Deluxe Two-Bedroom Apartment",
+     "m2": 80,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي و1 سرير كينغ"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 269,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/anthill-suites.html"
+  },
+  {
+   "slug": "marriott-fulya",
+   "name_ar": "ماريوت فوليا",
+   "name_en": "Marriott Executive Apartments Istanbul Fulya",
+   "area_ar": "فوليا · بشكتاش",
+   "area_en": "Fulya · Beşiktaş",
+   "address": "Dikilitaş, Ayazmaderesi Cd. No:10, 34349 Beşiktaş / İstanbul",
+   "rating": "4.5",
+   "reviews": "697",
+   "media": "marriott-fulya",
+   "photos": [
+    "../videos/media/marriott-fulya/01.webp",
+    "../videos/media/marriott-fulya/02.webp",
+    "../videos/media/marriott-fulya/03.webp",
+    "../videos/media/marriott-fulya/04.webp",
+    "../videos/media/marriott-fulya/05.webp",
+    "../videos/media/marriott-fulya/06.webp",
+    "../videos/media/marriott-fulya/07.webp",
+    "../videos/media/marriott-fulya/08.webp"
+   ],
+   "desc_ar": "شقق فندقية هادئة في فوليا/بشكتاش، مطبخ مجهز بكل شقة، سبا وساونا وجيم، وقريبة من وسط المدينة.",
+   "amenities_ar": [
+    "مطبخ مجهز",
+    "واي فاي ممتاز",
+    "مواقف مع شاحن كهربائي",
+    "سبا وساونا وبخار",
+    "صالة رياضية",
+    "غرف عائلية",
+    "مصعد"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الشقة. تأمين مسترد 300 € بالبطاقة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "ستوديو ديلوكس",
+     "name_en": "Studio Deluxe Apartment",
+     "m2": 45,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 139,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "شقة بغرفة نوم",
+     "name_en": "One-Bedroom Apartment",
+     "m2": 55,
+     "cap": 3,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 148,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "شقة كبيرة بغرفة نوم ببلكونة وإطلالة مدينة",
+     "name_en": "One Bedroom Larger Apartment with Balcony and City View",
+     "m2": 65,
+     "cap": 3,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 158,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "شقة ديلوكس بغرفة نوم إطلالة مدينة مدخل حديقة بتراس",
+     "name_en": "One Bedroom Deluxe Apartment with Garden Access or Terrace and City View",
+     "m2": 80,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة حديقة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 193,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "شقة بثلاث غرف نوم ببلكونة وإطلالة مدينة",
+     "name_en": "Three-Bedroom Apartment with Balcony and City View",
+     "m2": 120,
+     "cap": 6,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 1 سرير كينغ",
+      "غرفة 3: 1 سرير فردي"
+     ],
+     "breakfast": "غير مضمّن",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 347,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "بنتهاوس كورنر بخمس غرف نوم إطلالة مدينة بتراس",
+     "name_en": "5 Bedroom Penthouse Apartment, City view, Corner room, Roof Top Terrace",
+     "m2": 420,
+     "cap": 9,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 1 سرير كينغ",
+      "غرفة 3: 1 سرير كينغ",
+      "غرفة 4: 1 سرير كوين",
+      "غرفة 5: 1 سرير فردي",
+      "غرفة"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "ماكينة قهوة",
+      "غسالة",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 1034,
+     "refundable": false
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/marriott-executive-apartments-istanbul-fulya.html"
+  },
+  {
+   "slug": "wame-suite-nisantasi",
+   "name_ar": "ويم سويت نيشان تاشي",
+   "name_en": "Wame Suite Nişantaşı",
+   "area_ar": "شيشلي · عثمان بيه",
+   "area_en": "Şişli · Osmanbey",
+   "address": "Matbaacı Osmanbey Sok. No:20, Osmanbey, 34363 Şişli / İstanbul",
+   "rating": "4.2",
+   "reviews": "381",
+   "media": "wame-suite",
+   "photos": [
+    "../videos/media/wame-suite/01.webp",
+    "../videos/media/wame-suite/02.webp",
+    "../videos/media/wame-suite/03.webp",
+    "../videos/media/wame-suite/04.webp",
+    "../videos/media/wame-suite/05.webp",
+    "../videos/media/wame-suite/06.webp",
+    "../videos/media/wame-suite/07.webp",
+    "../videos/media/wame-suite/08.webp"
+   ],
+   "desc_ar": "سويتات في عثمان بيه قرب نيشان تاشي، من غرفة دبل ستاندرد إلى سويت بنتهاوس، مناسب للعائلات والمجموعات.",
+   "amenities_ar": [
+    "واي فاي مجاني",
+    "خدمة مطار",
+    "مواقف",
+    "غرف عائلية",
+    "مطبخ صغير",
+    "استقبال ٢٤ ساعة",
+    "مصعد"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة دبل ستاندرد",
+     "name_en": "Standard Double Room",
+     "m2": 18,
+     "cap": 2,
+     "beds": [
+      "1 سرير مزدوج"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 66,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة دبل سوبيريور",
+     "name_en": "Superior Double Room",
+     "m2": 24,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة حديقة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 86,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة دبل أو توين ديلوكس",
+     "name_en": "Deluxe Double or Twin Room",
+     "m2": 36,
+     "cap": 6,
+     "beds": [
+      "1 كنبة سرير و1 سرير كوين",
+      "2 سرير فردي و1 كنبة سرير"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف"
+     ],
+     "from_night": 69,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة كينغ سوبيريور",
+     "name_en": "Superior King Room",
+     "m2": 32,
+     "cap": 3,
+     "beds": [
+      "1 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 90,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "غرفة ثلاثية ديلوكس",
+     "name_en": "Deluxe Triple Room",
+     "m2": 36,
+     "cap": 3,
+     "beds": [
+      "1 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف"
+     ],
+     "from_night": 77,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "سويت عائلي متصل",
+     "name_en": "Connecting Family Suite",
+     "m2": 54,
+     "cap": 5,
+     "beds": [
+      "غرفة 1: 1 كنبة سرير و1 سرير كوين",
+      "غرفة 2: 1 سرير مزدوج"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف"
+     ],
+     "from_night": 141,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "غرفة رباعية مريحة",
+     "name_en": "Comfort Quadruple Room",
+     "m2": 48,
+     "cap": 3,
+     "beds": [
+      "1 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 146,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "سويت بنتهاوس",
+     "name_en": "Penthouse Suite",
+     "m2": 63,
+     "cap": 6,
+     "beds": [
+      "1 سرير مزدوج و2 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة معلم",
+      "بلكونة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف"
+     ],
+     "from_night": 148,
+     "refundable": true
+    },
+    {
+     "id": "r9",
+     "name_ar": "ستوديو عائلي",
+     "name_en": "Family Studio",
+     "m2": 63,
+     "cap": 5,
+     "beds": [
+      "1 كنبة سرير و2 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة حديقة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 148,
+     "refundable": true
+    },
+    {
+     "id": "r10",
+     "name_ar": "سويت بغرفتَي نوم",
+     "name_en": "Two-Bedroom Suite",
+     "m2": 54,
+     "cap": 5,
+     "beds": [
+      "غرفة 1: 1 كنبة سرير و1 سرير كوين",
+      "غرفة 2: 1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 152,
+     "refundable": true
+    },
+    {
+     "id": "r11",
+     "name_ar": "عرض خاص: 3 غرف دبل",
+     "name_en": "Special Offer - 3 Double Rooms",
+     "m2": 90,
+     "cap": 6,
+     "beds": [
+      "3 سرير مزدوج"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف"
+     ],
+     "from_night": 156,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/wame-suite.html"
+  },
+  {
+   "slug": "doubletree-oldtown",
+   "name_ar": "دبل تري باي هيلتون أولد سيتي",
+   "name_en": "DoubleTree by Hilton Istanbul Old Town",
+   "area_ar": "بيازيت · الفاتح",
+   "area_en": "Beyazıt · Fatih",
+   "address": "Ordu Cd. No:31, Beyazıt, 34130 Fatih / İstanbul",
+   "rating": "4.5",
+   "reviews": "4954",
+   "media": "doubletree-oldtown",
+   "photos": [
+    "../videos/media/doubletree-oldtown/01.webp",
+    "../videos/media/doubletree-oldtown/02.webp",
+    "../videos/media/doubletree-oldtown/03.webp",
+    "../videos/media/doubletree-oldtown/04.webp",
+    "../videos/media/doubletree-oldtown/05.webp",
+    "../videos/media/doubletree-oldtown/06.webp",
+    "../videos/media/doubletree-oldtown/07.webp",
+    "../videos/media/doubletree-oldtown/08.webp"
+   ],
+   "desc_ar": "فندق ١٧٩ غرفة في بيازيت التاريخية، قريب من البازار الكبير والسلطان أحمد، غرف من ٢٣ م² وسويت ٥٥ م².",
+   "amenities_ar": [
+    "سبا وساونا ومساج",
+    "واي فاي مجاني",
+    "مواقف مع صف سيارات",
+    "غرف عائلية",
+    "مطعم",
+    "صالة رياضية"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: أسعار غير مستردة وأسعار مرنة مع إلغاء مجاني.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة كينغ",
+     "name_en": "King Guest Room",
+     "m2": 23,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 115,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة توين",
+     "name_en": "Twin Room",
+     "m2": 23,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 115,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كينغ بتراس",
+     "name_en": "King Room with Terrace",
+     "m2": 25,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 139,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة كورنر كينغ",
+     "name_en": "King Corner Room",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "واي فاي مجاني"
+     ],
+     "from_night": 139,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "غرفة كينغ ديلوكس",
+     "name_en": "Deluxe King Room",
+     "m2": 30,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ و1 كنبة سرير"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 144,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "غرفة كينغ ديلوكس بتراس",
+     "name_en": "Deluxe King Room with Terrace",
+     "m2": 35,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ و1 كنبة سرير"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 156,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "سويت كينغ",
+     "name_en": "King Suite",
+     "m2": 55,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 254,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/doubletree-by-hilton-istanbul-old-city.html"
+  },
+  {
+   "slug": "sofitel-taksim",
+   "name_ar": "سوفيتيل إسطنبول تقسيم",
+   "name_en": "Sofitel Istanbul Taksim",
+   "area_ar": "تقسيم · بك أوغلو",
+   "area_en": "Taksim · Beyoğlu",
+   "address": "Gümüşsuyu Mah. Sıraselviler Cd. No:13, 34437 Beyoğlu / İstanbul",
+   "rating": "4.5",
+   "reviews": "4391",
+   "media": "sofitel-taksim",
+   "photos": [
+    "../videos/media/sofitel-taksim/01.webp",
+    "../videos/media/sofitel-taksim/02.webp",
+    "../videos/media/sofitel-taksim/03.webp",
+    "../videos/media/sofitel-taksim/04.webp",
+    "../videos/media/sofitel-taksim/05.webp",
+    "../videos/media/sofitel-taksim/06.webp",
+    "../videos/media/sofitel-taksim/07.webp",
+    "../videos/media/sofitel-taksim/08.webp"
+   ],
+   "desc_ar": "فندق ٥ نجوم بقلب تقسيم، غرف من ٣٨ م² وسويتات تصل ١٣٣ م²، مسبحان داخلي وسطح، سبا وإطلالات على البوسفور.",
+   "amenities_ar": [
+    "مسبحان داخلي وسطح",
+    "سبا وساونا وبخار ومساج",
+    "صالة رياضية",
+    "واي فاي مجاني",
+    "مواقف مع صف سيارات",
+    "مطعم وبار",
+    "غرف لغير المدخنين"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: غير مسترد، أو مرن مع إلغاء مجاني قبل الوصول.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة كينغ سوبيريور",
+     "name_en": "Superior King Room",
+     "m2": 38,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 176,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة توين سوبيريور",
+     "name_en": "Superior Twin Room",
+     "m2": 38,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 176,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كينغ لكشري بإطلالة بحر",
+     "name_en": "Luxury King Room with Sea View",
+     "m2": 38,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة بحر",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 243,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "سويت سيغنتشر دخول الكلوب إطلالة",
+     "name_en": "Signature Suite, Taksim Square view Club Millesime Access",
+     "m2": 66,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 280,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "سويت كينغ برستيج — دخول الكلوب",
+     "name_en": "Prestige King Suite - Club Access",
+     "m2": 60,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 289,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "سويت كينغ برستيج بإطلالة البوسفور",
+     "name_en": "Prestige King Suite with Bosphorus View",
+     "m2": 60,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة بحر",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 353,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "سويت سيغنتشر بغرفة نوم دخول الكلوب بتراس إطلالة",
+     "name_en": "One Bedroom Signature Suite with Terrace and View - Club Millesime Access",
+     "m2": 80,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة بحر",
+      "تراس",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 432,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "سويت إمبريال كينغ",
+     "name_en": "Imperial King Suite",
+     "m2": 133,
+     "cap": 4,
+     "beds": [
+      "2 سرير كينغ",
+      "غرفة"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 1179,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/sofitel-istanbul-taksim.html"
+  },
+  {
+   "slug": "hilton-bomonti",
+   "name_ar": "هيلتون إسطنبول بومونتي",
+   "name_en": "Hilton Istanbul Bomonti",
+   "area_ar": "شيشلي · بومونتي",
+   "area_en": "Şişli · Bomonti",
+   "address": "Silahşör Cd. No:42, Merkez, 34381 Şişli / İstanbul",
+   "rating": "4.8",
+   "reviews": "26058",
+   "media": "hilton-bomonti",
+   "photos": [
+    "../videos/media/hilton-bomonti/01.webp",
+    "../videos/media/hilton-bomonti/02.webp",
+    "../videos/media/hilton-bomonti/03.webp",
+    "../videos/media/hilton-bomonti/04.webp",
+    "../videos/media/hilton-bomonti/05.webp",
+    "../videos/media/hilton-bomonti/06.webp",
+    "../videos/media/hilton-bomonti/07.webp",
+    "../videos/media/hilton-bomonti/08.webp"
+   ],
+   "desc_ar": "من أكبر فنادق إسطنبول، ببومونتي. غرف من ٣٥ م² وسويتات تصل ٢٢٠ م²، مسبحان وسبا كبير وقاعات مؤتمرات.",
+   "amenities_ar": [
+    "مسبحان",
+    "سبا",
+    "صالة رياضية",
+    "واي فاي مجاني",
+    "غرف عائلية",
+    "مواقف مدفوعة",
+    "مطاعم وبارات"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة. تأمين مسترد 50 € بالبطاقة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة توين",
+     "name_en": "Twin Room",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 140,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة كينغ",
+     "name_en": "King Guest Room",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 140,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كينغ — مناسبة لذوي الحركة",
+     "name_en": "King Room - Mobility Access",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 141,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة كينغ ديلوكس",
+     "name_en": "Deluxe King Room",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 149,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "غرفة توين ديلوكس",
+     "name_en": "Deluxe Twin Room",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 149,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "غرفة كينغ ديلوكس بإطلالة بحر",
+     "name_en": "Deluxe King Room with Sea View",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 157,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "غرفة توين ديلوكس بإطلالة بحر",
+     "name_en": "Deluxe Twin Toom with Sea View",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 157,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "غرفة توين تنفيذية — دخول اللونج",
+     "name_en": "Executive Twin Room - Lounge Access",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 179,
+     "refundable": true
+    },
+    {
+     "id": "r9",
+     "name_ar": "غرفة كينغ تنفيذية — دخول اللونج",
+     "name_en": "Executive King Room - Lounge Access",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 191,
+     "refundable": true
+    },
+    {
+     "id": "r10",
+     "name_ar": "غرفة كورنر كينغ تنفيذية — دخول اللونج",
+     "name_en": "Executive Corner King Room - Lounge Access",
+     "m2": 50,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 204,
+     "refundable": true
+    },
+    {
+     "id": "r11",
+     "name_ar": "غرفة كينغ تنفيذية بإطلالة بحر — دخول اللونج",
+     "name_en": "Executive King Room with Sea View - Lounge Access",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 208,
+     "refundable": true
+    },
+    {
+     "id": "r12",
+     "name_ar": "غرفة توين تنفيذية بإطلالة بحر — دخول اللونج",
+     "name_en": "Executive Twin Room with Sea View - Lounge Access",
+     "m2": 35,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "شاي وقهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 208,
+     "refundable": true
+    },
+    {
+     "id": "r13",
+     "name_ar": "سويت تقسيم كينغ مع دخول اللونج التنفيذي",
+     "name_en": "King Taksim Suite with Executive Lounge Access",
+     "m2": 85,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 306,
+     "refundable": true
+    },
+    {
+     "id": "r14",
+     "name_ar": "غرف عائلية متصلة",
+     "name_en": "Family Connecting Rooms",
+     "m2": 70,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي و1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 309,
+     "refundable": true
+    },
+    {
+     "id": "r15",
+     "name_ar": "سويت تقسيم كينغ بإطلالة بحر",
+     "name_en": "King Taksim Suite with Sea View",
+     "m2": 85,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 349,
+     "refundable": true
+    },
+    {
+     "id": "r16",
+     "name_ar": "سويت بومونتي كينغ مع دخول اللونج التنفيذي",
+     "name_en": "King Bomonti Suite with Executive Lounge Access",
+     "m2": 115,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 468,
+     "refundable": true
+    },
+    {
+     "id": "r17",
+     "name_ar": "سويت عائلي بغرفتَي نوم بإطلالة البوسفور",
+     "name_en": "2 Bedroom Family Suite with Bosphorus View",
+     "m2": 105,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 468,
+     "refundable": true
+    },
+    {
+     "id": "r18",
+     "name_ar": "سويت بومونتي كينغ بإطلالة بحر ودخول اللونج",
+     "name_en": "King Bomonti Suite with Sea View and Lounge Access",
+     "m2": 115,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كينغ",
+      "غرفة 2: 2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 502,
+     "refundable": true
+    },
+    {
+     "id": "r19",
+     "name_ar": "هوم سويت بإطلالة بحر ودخول اللونج",
+     "name_en": "Bomonti Home Suite Sea view with Lounge Access",
+     "m2": 115,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير مزدوج",
+      "غرفة 2: 1 سرير مزدوج"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص",
+      "واي فاي مجاني"
+     ],
+     "from_night": 553,
+     "refundable": true
+    },
+    {
+     "id": "r20",
+     "name_ar": "سويت دبلوماسي كينغ مع دخول اللونج التنفيذي",
+     "name_en": "King Diplomat Suite with Executive Lounge Access",
+     "m2": 220,
+     "cap": 2,
+     "beds": [
+      "1 سرير كينغ"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص",
+      "واي فاي مجاني"
+     ],
+     "from_night": 1355,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/hilton-istanbul-bomonti-amp-conference-center.html"
+  },
+  {
+   "slug": "karinna-uludag",
+   "name_ar": "كارينا هوتيل أولوداغ",
+   "name_en": "Karinna Hotel Uludağ",
+   "area_ar": "أولوداغ · بورصة",
+   "area_en": "Uludağ · Bursa",
+   "address": "Kirazlı, Uludağ 2. Bölge, 16190 Osmangazi / Bursa",
+   "rating": "4.3",
+   "reviews": "2169",
+   "media": "karinna-uludag",
+   "photos": [
+    "../videos/media/karinna-uludag/01.webp",
+    "../videos/media/karinna-uludag/02.webp",
+    "../videos/media/karinna-uludag/03.webp",
+    "../videos/media/karinna-uludag/04.webp",
+    "../videos/media/karinna-uludag/05.webp",
+    "../videos/media/karinna-uludag/06.webp",
+    "../videos/media/karinna-uludag/07.webp",
+    "../videos/media/karinna-uludag/08.webp"
+   ],
+   "desc_ar": "فندق على جبل أولوداغ ببورصة، غرف من ٣٦ م² وسويتات تصل ٩٠ م²، مسبح داخلي وسبا — مناسب لعطلات الثلج.",
+   "amenities_ar": [
+    "مسبح داخلي",
+    "سبا",
+    "واي فاي مجاني",
+    "خدمة مطار",
+    "غرف لغير المدخنين",
+    "مطعم"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة كينغ ستاندرد",
+     "name_en": "Standard King Room",
+     "m2": 36,
+     "cap": 4,
+     "beds": [
+      "1 سرير فردي و1 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "إطلالة جبل",
+      "حوض استحمام",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 318,
+     "refundable": false
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة ديلوكس",
+     "name_en": "Deluxe Room",
+     "m2": 36,
+     "cap": 3,
+     "beds": [
+      "1 سرير فردي و1 سرير مزدوج"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "إطلالة جبل",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 383,
+     "refundable": false
+    },
+    {
+     "id": "r3",
+     "name_ar": "جونيور سويت",
+     "name_en": "Junior Suite",
+     "m2": 45,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير فردي و1 سرير كوين",
+      "الصالة: 1 كنبة سرير"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "واي فاي مجاني"
+     ],
+     "from_night": 470,
+     "refundable": false
+    },
+    {
+     "id": "r4",
+     "name_ar": "سويت سينيور ديلوكس",
+     "name_en": "Deluxe Senior Suite",
+     "m2": 60,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي و1 سرير كوين"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "إطلالة جبل",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 863,
+     "refundable": false
+    },
+    {
+     "id": "r5",
+     "name_ar": "سويت كينغ",
+     "name_en": "King Suite",
+     "m2": 90,
+     "cap": 4,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "مشمول",
+     "feats": [
+      "إطلالة جبل",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 2045,
+     "refundable": false
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/karinna.html"
+  },
+  {
+   "slug": "holiday-inn-bursa",
+   "name_ar": "هوليداي إن بورصة سيتي سنتر",
+   "name_en": "Holiday Inn Bursa City Center",
+   "area_ar": "بورصة · وسط البلد",
+   "area_en": "Bursa · City Center",
+   "address": "Ulu Mah. Ulubatlı Hasan Blv. No:44, Osmangazi / Bursa 16220",
+   "rating": "4.5",
+   "reviews": "3356",
+   "media": "holiday-inn-bursa",
+   "photos": [
+    "../videos/media/holiday-inn-bursa/01.webp",
+    "../videos/media/holiday-inn-bursa/02.webp",
+    "../videos/media/holiday-inn-bursa/03.webp",
+    "../videos/media/holiday-inn-bursa/04.webp",
+    "../videos/media/holiday-inn-bursa/05.webp",
+    "../videos/media/holiday-inn-bursa/06.webp",
+    "../videos/media/holiday-inn-bursa/07.webp",
+    "../videos/media/holiday-inn-bursa/08.webp"
+   ],
+   "desc_ar": "فندق بوسط بورصة، غرف من ٢٢ م² وغرف بريميوم ٣٨ م²، مواقف مجانية وقريب من بازار الحرير.",
+   "amenities_ar": [
+    "واي فاي مجاني",
+    "مواقف مجانية",
+    "مطعم",
+    "غرف عائلية",
+    "صالة رياضية"
+   ],
+   "checkin": "من 15:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة توين ستاندرد بإطلالة مدينة",
+     "name_en": "Standard Twin Room with City View",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة ستاندرد",
+     "name_en": "Standard Room",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "1 سرير مزدوج"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة كوين لغير المدخنين",
+     "name_en": "Queen Room - Non-Smoking",
+     "m2": 22,
+     "cap": 3,
+     "beds": [
+      "1 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة كوين ستاندرد بإطلالة مدينة",
+     "name_en": "Standard Queen Room with City View",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "غرفة كوين ستاندرد بإطلالة مدينة — للتدخين",
+     "name_en": "Standard Queen Room with City View - Smoking",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "غرفة توين للتدخين",
+     "name_en": "Twin Room - Smoking",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "غرفة كوين ستاندرد بإطلالة جبل — للتدخين",
+     "name_en": "Standard Queen Room with Mountain View - Smoking",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 76,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "غرفة كوين ستاندرد ببلكونة",
+     "name_en": "Standard Queen Room with Balcony",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "بلكونة",
+      "عزل صوتي",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 92,
+     "refundable": true
+    },
+    {
+     "id": "r9",
+     "name_ar": "غرفة بريميوم",
+     "name_en": "Premium Room",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة جبل",
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 102,
+     "refundable": true
+    },
+    {
+     "id": "r10",
+     "name_ar": "غرفة كينغ بريميوم مع كنبة سرير",
+     "name_en": "Premium King Room with Sofa Bed",
+     "m2": 38,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ و1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 112,
+     "refundable": true
+    },
+    {
+     "id": "r11",
+     "name_ar": "غرفة كينغ بريميوم بإطلالة مدينة — للتدخين",
+     "name_en": "Premium King Room with City View - Smoking",
+     "m2": 38,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ و1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 112,
+     "refundable": true
+    },
+    {
+     "id": "r12",
+     "name_ar": "غرفة كينغ بريميوم مع كنبة سرير وإطلالة مدينة",
+     "name_en": "Premium King Room with Single Sofa Bed and City View",
+     "m2": 38,
+     "cap": 3,
+     "beds": [
+      "1 سرير كينغ و1 كنبة سرير"
+     ],
+     "breakfast": "متاح مقابل رسوم",
+     "feats": [
+      "إطلالة مدينة",
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 112,
+     "refundable": true
+    },
+    {
+     "id": "r13",
+     "name_ar": "غرفة تنفيذية للتدخين",
+     "name_en": "Executive Room - Smoking",
+     "m2": 30,
+     "cap": 3,
+     "beds": [
+      "1 كنبة سرير و1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة معلم",
+      "عزل صوتي",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون"
+     ],
+     "from_night": 102,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/holiday-inn-bursa-city-centre-bursa.html"
+  },
+  {
+   "slug": "rayelin-taksim",
+   "name_ar": "رايلين هوتيل تقسيم",
+   "name_en": "Rayelin Hotel Taksim",
+   "area_ar": "تقسيم · بك أوغلو",
+   "area_en": "Taksim · Beyoğlu",
+   "address": "Topçu Cd. No:16, Kocatepe, 34437 Beyoğlu / İstanbul",
+   "rating": "4.6",
+   "reviews": "205",
+   "media": "rayelin-taksim",
+   "photos": [
+    "../videos/media/rayelin-taksim/01.webp",
+    "../videos/media/rayelin-taksim/02.webp",
+    "../videos/media/rayelin-taksim/03.webp",
+    "../videos/media/rayelin-taksim/04.webp",
+    "../videos/media/rayelin-taksim/05.webp",
+    "../videos/media/rayelin-taksim/06.webp",
+    "../videos/media/rayelin-taksim/07.webp",
+    "../videos/media/rayelin-taksim/08.webp"
+   ],
+   "desc_ar": "فندق بوسط تقسيم، غرف من ١٨ م² وسويتات عائلية تصل ٧٤ م² لستة أشخاص، مسبح داخلي مدفأ وسبا.",
+   "amenities_ar": [
+    "مسبح داخلي مدفأ وبار مسبح",
+    "سبا وجاكوزي ومساج وساونا",
+    "صالة رياضية",
+    "واي فاي مجاني",
+    "مواقف",
+    "غرف عائلية"
+   ],
+   "checkin": "من 14:00",
+   "checkout": "حتى 12:00",
+   "cancel_ar": "حسب نوع الغرفة: خيارات غير مستردة وأخرى مرنة مع إلغاء مجاني.",
+   "notes_ar": null,
+   "rooms": [
+    {
+     "id": "r1",
+     "name_ar": "غرفة كينغ ستاندرد",
+     "name_en": "Standard King Room",
+     "m2": 22,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 115,
+     "refundable": true
+    },
+    {
+     "id": "r2",
+     "name_ar": "غرفة دبل ببلكونة (شخصان + طفل)",
+     "name_en": "Double Room with Balcony (2 Adults + 1 Child)",
+     "m2": 19,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 121,
+     "refundable": true
+    },
+    {
+     "id": "r3",
+     "name_ar": "غرفة دبل سوبيريور",
+     "name_en": "Superior Double Room",
+     "m2": 25,
+     "cap": 4,
+     "beds": [
+      "1 سرير كوين",
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 121,
+     "refundable": true
+    },
+    {
+     "id": "r4",
+     "name_ar": "غرفة توين سوبيريور",
+     "name_en": "Superior Twin Room",
+     "m2": 20,
+     "cap": 4,
+     "beds": [
+      "2 سرير فردي",
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 128,
+     "refundable": true
+    },
+    {
+     "id": "r5",
+     "name_ar": "غرفة كينغ سوبيريور",
+     "name_en": "Superior King Room",
+     "m2": 18,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 128,
+     "refundable": true
+    },
+    {
+     "id": "r6",
+     "name_ar": "غرفة كينغ ببلكونة",
+     "name_en": "King Room with Balcony",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 230,
+     "refundable": true
+    },
+    {
+     "id": "r7",
+     "name_ar": "غرفة دبل ديلوكس ببلكونة",
+     "name_en": "Deluxe Double Room with Balcony",
+     "m2": 30,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 242,
+     "refundable": true
+    },
+    {
+     "id": "r8",
+     "name_ar": "سويت كينغ ديلوكس",
+     "name_en": "Deluxe King Suite",
+     "m2": 55,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 242,
+     "refundable": true
+    },
+    {
+     "id": "r9",
+     "name_ar": "سويت تنفيذي",
+     "name_en": "Executive Suite",
+     "m2": 51,
+     "cap": 2,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "حوض استحمام",
+      "ماكينة قهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 253,
+     "refundable": true
+    },
+    {
+     "id": "r10",
+     "name_ar": "غرفة ثلاثية سوبيريور",
+     "name_en": "Superior Triple Room",
+     "m2": 22,
+     "cap": 3,
+     "beds": [
+      "1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 179,
+     "refundable": true
+    },
+    {
+     "id": "r11",
+     "name_ar": "غرفة ثلاثية ديلوكس",
+     "name_en": "Deluxe Triple Room",
+     "m2": 30,
+     "cap": 4,
+     "beds": [
+      "1 سرير كينغ",
+      "2 سرير فردي"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 210,
+     "refundable": true
+    },
+    {
+     "id": "r12",
+     "name_ar": "سويت ديلوكس",
+     "name_en": "Deluxe Suite",
+     "m2": 74,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "غرفة 2: 1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "حوض استحمام",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 363,
+     "refundable": true
+    },
+    {
+     "id": "r13",
+     "name_ar": "سويت كينغ ببلكونة",
+     "name_en": "King Suite with Balcony",
+     "m2": 60,
+     "cap": 4,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "غرفة 2: 1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "إطلالة مدينة",
+      "بلكونة",
+      "شاي وقهوة",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "مطبخ خاص"
+     ],
+     "from_night": 461,
+     "refundable": true
+    },
+    {
+     "id": "r14",
+     "name_ar": "سويت كينغ سوبيريور",
+     "name_en": "Superior King Suite",
+     "m2": 50,
+     "cap": 5,
+     "beds": [
+      "غرفة 1: 1 سرير فردي و1 سرير كوين",
+      "غرفة 2: 1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 329,
+     "refundable": true
+    },
+    {
+     "id": "r15",
+     "name_ar": "سويت عائلي",
+     "name_en": "Family Suite",
+     "m2": 65,
+     "cap": 6,
+     "beds": [
+      "غرفة 1: 1 سرير كوين",
+      "غرفة 2: 1 سرير كوين",
+      "غرفة 3: 1 سرير كوين"
+     ],
+     "breakfast": "متاح",
+     "feats": [
+      "بلكونة",
+      "غلاية",
+      "ميني بار",
+      "حمّام خاص",
+      "تكييف",
+      "تلفزيون",
+      "واي فاي مجاني"
+     ],
+     "from_night": 415,
+     "refundable": true
+    }
+   ],
+   "source": "https://www.booking.com/hotel/tr/rayelin-taksim.html"
+  }
+ ]
+}
