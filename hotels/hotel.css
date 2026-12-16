@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--navy:#0f1b33;--gold:#e2bb73;--gd:#a9792b;--iv:#f6f3ee;--ink:#14213a;--mut:#5b6578;--line:#e3dccd;--wa:#0f8a47;--bl:#14589a;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 body{background:var(--iv);color:var(--ink);font:400 16px/1.7 Tajawal,'Segoe UI',Tahoma,sans-serif}
