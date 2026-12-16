@@ -159,6 +159,8 @@ html{scroll-behavior:smooth}
 .nav a{display:inline-flex;align-items:center;min-height:36px;border:1.5px solid rgba(226,187,115,.55);border-radius:99px;padding:3px 18px;color:#f3e3bd;font-size:14px;font-weight:700;text-decoration:none}
 .nav a:hover,.nav a:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 #hotels{scroll-margin-top:12px}
+#qr{scroll-margin-top:84px}
+.qrsec{margin-top:46px}
 .hg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
 .hc{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink)}
 .hc:hover,.hc:focus-visible{border-color:var(--gd)}
@@ -343,7 +345,10 @@ header{padding:18px 0 24px}
       </form>
     </div>
 </section>
-<section class="qrsec" id="qr">
+
+<h2 data-i="noteh"></h2>
+<ul class="nt"><li data-i="n1"></li><li data-i="n2"></li><li data-i="n3"></li><li data-i="n4"></li></ul>
+<section class="qrsec" id="qr" hidden>
   <h2 data-i="qrTitle"></h2>
   <p class="lb" data-i="qrSub"></p>
   <div class="qrbox">
@@ -354,8 +359,6 @@ header{padding:18px 0 24px}
     </div>
   </div>
 </section>
-<h2 data-i="noteh"></h2>
-<ul class="nt"><li data-i="n1"></li><li data-i="n2"></li><li data-i="n3"></li><li data-i="n4"></li></ul>
 </main>
 <footer><div class="w">
 <p>Majed Travel</p>
@@ -532,5 +535,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeV();});
   }
 })();
 </script>
+<script>/* the QR block is Majed's own tool: hidden from visitors, shown only with ?qr=1 */
+try{if(/[?&]qr=1(&|$)/.test(location.search))document.getElementById('qr').hidden=false}catch(e){}</script>
 </body>
 </html>
