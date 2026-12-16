@@ -221,3 +221,9 @@ footer a{color:#f3e3bd;text-decoration:none;font-weight:700}
  .dline .dsel{grid-column:1/-1;grid-row:2}
  .dline .drm{grid-column:2;grid-row:1}
 }
+
+/* ---- why we ask box ---- */
+.why{background:#fffdf7;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:11px 13px;margin:12px 0 0;box-shadow:0 3px 12px rgba(15,27,51,.05)}
+.why .wt{font-family:'El Messiri',Tajawal,serif;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px}
+.why p{font-size:13px;line-height:1.75;color:var(--mut)}
+.why p+p{margin-top:6px}

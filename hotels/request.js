@@ -40,7 +40,7 @@
   $('#pDel').onclick = function () { if (PAX.length > 1) { PAX.pop(); paxRows(); } };
 
   /* ---------------- bags ---------------- */
-  var BAGS = { L: 0, S: 0, T: 0, W: 0, C: 0 };
+  var BAGS = { L: 0, S: 0, T: 0, W: 0 };
   document.querySelectorAll('#rf [data-b]').forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.b;
@@ -183,7 +183,7 @@
       L.push((i + 1) + ') ' + p.n.trim() + ' — ' + (p.c.trim() || '-') + ' — جواز: ' + (p.p.trim() || '-').toUpperCase());
     });
     L.push('');
-    L.push('*الحقائب:* كبيرة ' + BAGS.L + ' — صغيرة ' + BAGS.S + ' — عربة أطفال ' + BAGS.T + ' — كرسي متحرك ' + BAGS.W + ' — كرسي أطفال ' + BAGS.C);
+    L.push('*الحقائب:* كبيرة ' + BAGS.L + ' — صغيرة ' + BAGS.S + ' — عربة أطفال ' + BAGS.T + ' — كرسي متحرك ' + BAGS.W);
     L.push('');
     L.push('*واتساب:* ' + $('#cPhone').value.trim());
     if ($('#cNote').value.trim()) L.push('*ملاحظات:* ' + $('#cNote').value.trim());
