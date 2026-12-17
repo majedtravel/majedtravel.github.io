@@ -63,7 +63,7 @@
   .mt-title{padding:26px 34px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-bottom:1px solid var(--line)}
   .mt-eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--emerald);font-weight:700}
   .mt-title h1{margin:6px 0 0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:31px;line-height:1.15;color:var(--navy);letter-spacing:.01em}
-  .mt-sub{margin:8px 0 0;font-size:12.5px;color:var(--muted);max-width:42ch}
+  .mt-sub{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
   .mt-meta{text-align:right;flex:0 0 auto}
   .mt-pill{display:inline-block;background:var(--emerald);color:#fff;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:999px}
   .mt-meta dl{margin:10px 0 0;font-size:12.5px}
@@ -73,12 +73,13 @@
 
   /* ---------- body blocks ---------- */
   .mt-body{padding:24px 34px 30px}
-  .mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .mt-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:stretch}
+  .mt-block{display:flex;flex-direction:column}
   .mt-block h2,.mt-h2{margin:0 0 10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--emerald);font-weight:700}
-  .mt-kv{margin:0;border-top:1px solid var(--line)}
-  .mt-kv div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .mt-kv{margin:0;border-top:1px solid var(--line);display:flex;flex-direction:column;flex:1 1 auto}
+  .mt-kv div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);flex:1 1 auto}
   .mt-kv dt{color:var(--muted);font-size:12.5px;flex:0 0 auto;white-space:nowrap}
-  .mt-kv dd{margin:0;font-weight:600;text-align:right;color:var(--navy);font-size:13px}
+  .mt-kv dd{margin:0;font-weight:600;text-align:right;color:var(--navy);font-size:13px;min-width:0;overflow-wrap:break-word}
 
   .mt-sec{margin-top:26px}
   .mt-tbl{width:100%;border-collapse:collapse;font-size:13px}
@@ -124,7 +125,8 @@
   .mt-receipt-meta div{margin-top:2px}
   .mt-receipt-meta span{color:var(--muted)}
   .mt-receipt-meta strong{color:var(--navy)}
-  .mt-receipt-body{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;padding:18px 0 4px}
+  .mt-receipt-body{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:18px 0 4px}
+  .mt-rmethod{white-space:nowrap}
   .mt-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
   .mt-rf-name{margin-top:5px;font-size:16px;font-weight:700;color:var(--navy)}
   .mt-rf-sub{margin-top:3px;font-size:12.5px;color:var(--muted)}
@@ -172,7 +174,7 @@
   /* ---------- print / A4 ---------- */
   @page{size:A4;margin:8mm}
   @media print{
-    body{background:#fff;font-size:10.8px;line-height:1.32}
+    body{background:#fff;font-size:10.8px;line-height:1.28}
     .mt-hint{display:none !important}
     .mt-sheet{margin:0;max-width:none;box-shadow:none;border-radius:0}
     .mt-head{padding:6px 14px}
@@ -188,16 +190,16 @@
     .mt-pill{font-size:9.5px;padding:3px 10px}
     .mt-body{padding:9px 14px 10px}
     .mt-grid{gap:22px}
-    .mt-kv div{padding:3px 0}
+    .mt-kv div{padding:2.5px 0}
     .mt-kv dt{font-size:11px}
     .mt-kv dd{font-size:11.5px}
     .mt-block h2,.mt-h2{font-size:9.5px;margin-bottom:6px}
-    .mt-sec{margin-top:10px}
+    .mt-sec{margin-top:8px}
     .mt-tbl{font-size:11.5px}
     .mt-tbl thead th{padding:7px 11px;font-size:9.5px}
-    .mt-tbl td{padding:6px 11px}
+    .mt-tbl td{padding:5px 10px}
     .mt-item-sub{font-size:10.5px;margin-top:2px}
-    .mt-split{margin-top:7px;gap:20px}
+    .mt-split{margin-top:6px;gap:20px}
     .mt-notes ul{font-size:11px}
     .mt-notes li{margin-bottom:3px}
     .mt-sum-row{padding:5px 13px;font-size:11px}
@@ -207,7 +209,7 @@
     .mt-wa{font-size:12px;padding:8px 18px}
     .mt-wa-svg{width:18px;height:18px}
     .mt-cta-sub{font-size:10px;margin-top:5px}
-    .mt-receipt{margin-top:7px;padding:8px 14px;break-inside:avoid}
+    .mt-receipt{margin-top:6px;padding:7px 13px;break-inside:avoid}
     .mt-receipt-head{padding-bottom:9px}
     .mt-receipt-title{font-size:19px;margin-top:2px}
     .mt-receipt-meta{font-size:11px}
@@ -256,7 +258,7 @@
     <div>
       <div class="mt-eyebrow">Majed Travel · İstanbul</div>
       <h1>Booking Confirmation</h1>
-      <p class="mt-sub">Issued by Majed Travel, a TÜRSAB licensed travel agency in İstanbul.</p>
+      <p class="mt-sub">Issued by Majed Travel, a TÜRSAB licensed travel agency in&nbsp;İstanbul.</p>
     </div>
     <div class="mt-meta">
       <span class="mt-pill">Confirmed</span>
@@ -373,7 +375,7 @@
         <div class="mt-ramt">
           <div class="mt-lbl">Amount received</div>
           <div class="mt-ramt-val">EUR <span class="ph">[0.00]</span></div>
-          <div class="mt-rf-sub">Payment method: <span class="ph">[cash / bank transfer / payment link]</span></div>
+          <div class="mt-rf-sub mt-rmethod">Payment method: <span class="ph">[cash / bank transfer / payment link]</span></div>
         </div>
       </div>
 
