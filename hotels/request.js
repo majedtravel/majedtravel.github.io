@@ -32,6 +32,12 @@
       passPh: "رقم الجواز",
       ist: "مطار إسطنبول (IST)",
       saw: "مطار صبيحة (SAW)",
+      bjv: "مطار بودروم (BJV)", ayt: "مطار أنطاليا (AYT)", tzx: "مطار طرابزون (TZX)",
+      rzv: "مطار ريزا-أرتفين (RZV)", asr: "مطار كبادوكيا - قيصرية (ASR)", nav: "مطار كبادوكيا - نوشهر (NAV)",
+      adb: "مطار إزمير (ADB)", esb: "مطار أنقرة (ESB)",
+      dlm: "مطار دالامان (DLM)", szf: "مطار سامسون (SZF)", ogu: "مطار أوردو-غيرسون (OGU)",
+      gzt: "مطار غازي عنتاب (GZT)", cov: "مطار أضنة - مرسين تشوكوروفا (COV)", kya: "مطار قونية (KYA)",
+      erz: "مطار أرضروم (ERZ)", dnz: "مطار دنيزلي (DNZ)",
       notSet: "لم يُحدَّد",
       svcArr: "توصيل قدوم", svcDep: "توصيل عودة", svcTours: "جولات وسيارة مع سائق", svcHotel: "فندق", svcOnly: "توصيل فقط",
       mOnly: "*توصيل فقط:*", mFromTo: "من ", mTo: " إلى ", mWhen: "التاريخ والساعة: ", mBagsN: "عدد الشنط: ",
@@ -84,6 +90,12 @@
       passPh: "Passport number",
       ist: "Istanbul Airport (IST)",
       saw: "Sabiha Gökçen Airport (SAW)",
+      bjv: "Bodrum Airport (BJV)", ayt: "Antalya Airport (AYT)", tzx: "Trabzon Airport (TZX)",
+      rzv: "Rize-Artvin Airport (RZV)", asr: "Cappadocia - Kayseri Airport (ASR)", nav: "Cappadocia - Nevşehir Airport (NAV)",
+      adb: "Izmir Adnan Menderes Airport (ADB)", esb: "Ankara Esenboğa Airport (ESB)",
+      dlm: "Dalaman Airport (DLM)", szf: "Samsun Çarşamba Airport (SZF)", ogu: "Ordu-Giresun Airport (OGU)",
+      gzt: "Gaziantep Airport (GZT)", cov: "Adana - Mersin Çukurova International Airport (COV)", kya: "Konya Airport (KYA)",
+      erz: "Erzurum Airport (ERZ)", dnz: "Denizli Çardak Airport (DNZ)",
       notSet: "not set",
       svcArr: "Arrival transfer", svcDep: "Return transfer", svcTours: "Tours with car and driver", svcHotel: "Hotel", svcOnly: "Transfer only",
       mOnly: "*Transfer only:*", mFromTo: "from ", mTo: " to ", mWhen: "Date and time: ", mBagsN: "Bags: ",
@@ -136,6 +148,12 @@
       passPh: "Pasaport numarası",
       ist: "İstanbul Havalimanı (IST)",
       saw: "Sabiha Gökçen Havalimanı (SAW)",
+      bjv: "Bodrum Havalimanı (BJV)", ayt: "Antalya Havalimanı (AYT)", tzx: "Trabzon Havalimanı (TZX)",
+      rzv: "Rize-Artvin Havalimanı (RZV)", asr: "Kapadokya - Kayseri Havalimanı (ASR)", nav: "Kapadokya - Nevşehir Havalimanı (NAV)",
+      adb: "İzmir Adnan Menderes Havalimanı (ADB)", esb: "Ankara Esenboğa Havalimanı (ESB)",
+      dlm: "Muğla Dalaman Havalimanı (DLM)", szf: "Samsun Çarşamba Havalimanı (SZF)", ogu: "Ordu-Giresun Havalimanı (OGU)",
+      gzt: "Gaziantep Havalimanı (GZT)", cov: "Adana - Mersin Çukurova Uluslararası Havalimanı (COV)", kya: "Konya Havalimanı (KYA)",
+      erz: "Erzurum Havalimanı (ERZ)", dnz: "Denizli Çardak Havalimanı (DNZ)",
       notSet: "belirtilmedi",
       svcArr: "Havalimanı karşılama", svcDep: "Dönüş transferi", svcTours: "Şoförlü araçla turlar", svcHotel: "Otel", svcOnly: "Yalnızca transfer",
       mOnly: "*Yalnızca transfer:*", mFromTo: "", mTo: " → ", mWhen: "Tarih ve saat: ", mBagsN: "Bavul sayısı: ",
@@ -315,7 +333,7 @@
     });
   }
   function fdate(v) { if (!v) return ''; var d = v.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
-  function air(v) { var t = T(); return v === 'SAW' ? t.saw : v === 'IST' ? t.ist : ''; }
+  function air(v) { var t = T(); return t[(v || '').toLowerCase()] || ''; }
   function up(v) {
     var s = (v || '').trim().toUpperCase().replace(/\s+/g, '');
     var m = s.match(/^([A-Z]{2,3})(\d{1,4}[A-Z]?)$/) || s.match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/);
