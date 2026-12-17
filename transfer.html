@@ -257,6 +257,9 @@ dialog .hd h2{font-size:21px}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nextISO(v){var a=v.split('-'),d=new Date(+a[0],+a[1]-1,+a[2]);d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function updateDateMins(){var today=todayISO(),a=$('#ad'),d=$('#dd');a.min=today;d.min=a.value&&nextISO(a.value)>today?nextISO(a.value):today;if(d.value&&d.value<d.min)d.value=''}
 var WA='https://wa.me/905411459996';
 var S={pax:[{n:'',c:'',p:''}],bL:0,bS:0,bT:0};
 
@@ -336,6 +339,7 @@ function err(m,el){
 }
 function valid(){
   $('#er').classList.remove('show'); $('#er').textContent='';
+  var today=todayISO(); if($('#ad').value&&$('#ad').value<today)return err('اختار تاريخ صحيح (اليوم أو بعده).',$('#ad')); if($('#dd').value&&$('#dd').value<$('#dd').min)return err('اختار تاريخ صحيح (اليوم أو بعده).',$('#dd'));
   var fl=/^[A-Za-z0-9]{2,3}\s?\d{1,4}[A-Za-z]?$/;
   if(!fl.test($('#af').value.trim()))return err('اكتب رقم رحلة الوصول بشكل صحيح، مثال: SV 1234.',$('#af'));
   if(!$('#ad').value)return err('اختار تاريخ الوصول.',$('#ad'));
@@ -360,6 +364,8 @@ function valid(){
   return true;
 }
 
+$('#ad').addEventListener('change',updateDateMins); $('#dd').addEventListener('change',updateDateMins);
+
 /* ---- submit -> preview -> whatsapp ---- */
 $('#f').addEventListener('submit',function(ev){
   ev.preventDefault();
@@ -377,6 +383,7 @@ $('#dl').addEventListener('click',function(e){if(e.target.id==='dl')$('#dl').clo
 
 /* ---- boot ---- */
 rows();
+updateDateMins();
 $('#fv').href=document.querySelector('header img').src;
 })();
 </script>

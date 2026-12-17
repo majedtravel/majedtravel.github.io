@@ -7,6 +7,8 @@
   var form = $('#rf');
   if (!form) return;
 
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function nextISO(value) { var a = value.split('-'), d = new Date(+a[0], +a[1] - 1, +a[2]); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   var TOURS = window.MT_TOURS || [];
   var svc = { arr: $('#svArr'), dep: $('#svDep'), tours: $('#svTours'), hotel: $('#svHotel'), only: $('#svOnly') };
   var secs = { arr: $('#secArr'), dep: $('#secDep'), tours: $('#secTours'), hotel: $('#secHotel'), only: $('#secOnly') };
@@ -235,14 +237,14 @@
   }
 
   function renderDays() {
-    var t = T(), box = $('#gListBox');
+    var t = T(), box = $('#gListBox'), today = todayISO();
     box.innerHTML = DAYS.map(function (r, i) {
       var note = r.t === TEN
         ? '<b>' + esc(t.tenNote) + '</b>'
         : (r.t ? stopsFor(r.t) : '');
       return '<div class="drow2">' +
         '<div class="dline">' +
-        '<input type="date" class="dd" data-row="' + i + '" value="' + r.d + '" aria-label="' + esc(t.tourDate) + '">' +
+        '<input type="date" class="dd" data-row="' + i + '" min="' + today + '" value="' + r.d + '" aria-label="' + esc(t.tourDate) + '">' +
         '<select class="dsel" data-row="' + i + '" aria-label="' + esc(t.pickTour) + '">' + tourOptions(r.t) + '</select>' +
         '<button type="button" class="drm" data-row="' + i + '" aria-label="' + esc(t.delDay) + '">×</button>' +
         '</div>' +
@@ -250,7 +252,7 @@
         '</div>';
     }).join('');
     box.querySelectorAll('.dd').forEach(function (e) {
-      e.addEventListener('input', function () { DAYS[+e.dataset.row].d = e.value; });
+      e.addEventListener('input', function () { DAYS[+e.dataset.row].d = e.value; updateDateMins(); });
     });
     box.querySelectorAll('.dsel').forEach(function (e) {
       e.addEventListener('change', function () { DAYS[+e.dataset.row].t = e.value; renderDays(); });
@@ -291,6 +293,26 @@
   $('#hCh').addEventListener('change', sync);
 
   /* ---------------- helpers ---------------- */
+  function updatePair(first, second, today) {
+    var min = today;
+    if (first.value) { var next = nextISO(first.value); if (next > min) min = next; }
+    second.min = min;
+    if (second.value && second.value < min) second.value = '';
+  }
+  function updateDateMins() {
+    var today = todayISO();
+    form.querySelectorAll('input[type="date"]').forEach(function (el) { el.min = today; });
+    updatePair($('#aDate'), $('#dDate'), today);
+    updatePair($('#hIn'), $('#hOut'), today);
+    var prev = '';
+    $('#gListBox').querySelectorAll('.dd').forEach(function (el) {
+      var min = prev ? nextISO(prev) : today;
+      if (min < today) min = today;
+      el.min = min;
+      if (el.value && el.value < min) { el.value = ''; DAYS[+el.dataset.row].d = ''; }
+      if (el.value) prev = el.value;
+    });
+  }
   function fdate(v) { if (!v) return ''; var d = v.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
   function air(v) { var t = T(); return v === 'SAW' ? t.saw : v === 'IST' ? t.ist : ''; }
   function up(v) {
@@ -380,6 +402,8 @@
     return false;
   }
   function valid() {
+    var invalidDate = Array.prototype.find.call(form.querySelectorAll('input[type="date"]'), function (el) { return el.value && !el.closest('[hidden]') && el.value < el.min; });
+    if (invalidDate) return err('اختار تاريخ صحيح (اليوم أو بعده).', invalidDate);
     var t = T();
     $('#rerr').classList.remove('show'); $('#rerr').textContent = '';
     if (!svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked && !svc.only.checked)
@@ -442,6 +466,8 @@
     sync();
   });
 
+  ['#aDate', '#dDate', '#hIn', '#hOut', '#oDate'].forEach(function (selector) { $(selector).addEventListener('change', updateDateMins); });
+
   /* ---------------- boot ---------------- */
   var q = location.search.replace(/^\?/, '').split('&').reduce(function (o, kv) {
     if (!kv) return o; var p = kv.split('='); o[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' '));
@@ -452,4 +478,5 @@
   paxRows();
   renderDays();
   sync();
+  updateDateMins();
 })();
