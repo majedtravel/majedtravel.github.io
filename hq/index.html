@@ -257,20 +257,33 @@ tr.clickable{cursor:pointer}
 .section-title{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);margin:18px 0 8px}
 .scroll-x{overflow-x:auto}
 @media(max-width:860px){
-  .sidebar{position:absolute;inset-block:0;inset-inline-start:0;z-index:12;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--sh-2)}
+  .sidebar{position:absolute;inset-block:0;inset-inline-start:0;z-index:30;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--sh-2);width:250px}
   [dir="rtl"] .sidebar{transform:translateX(105%)}
   .sidebar.open{transform:translateX(0)}
   .content{padding:14px 12px 70px}
   .nav3d{display:none}
-  .minimap{transform:scale(.85);transform-origin:bottom right}
-  .topbar{gap:8px;padding:0 9px}
-  .brand-sub{display:none}
-  .brand-name{max-width:110px}
-  .mode-switch button{padding:6px 9px;font-size:11.5px}
+  .minimap{transform:scale(.6);transform-origin:bottom right;bottom:8px;inset-inline-end:8px}
+  .topbar{gap:6px;padding:0 8px;overflow:hidden}
+  .brand{display:none}
   .demo-flag{display:none}
+  #roleSelect,#langSelect{max-width:82px;font-size:11px;padding:5px 4px}
+  .user-chip #userName{display:none}
+  .user-chip{padding:3px}
+  .mode-switch button{padding:5px 8px;font-size:11px}
+  .hud .hbtn{padding:6px 8px;font-size:11px}
+  .hint3d{display:none}
+  .panel{width:100%}
+  .modal-card{max-height:94vh}
+  .content-head h2{font-size:17px}
 }
 .mob-nav-btn{display:none}
 @media(max-width:860px){.mob-nav-btn{display:inline-flex}}
+
+@media(max-width:640px){
+  table th:nth-child(3),table td:nth-child(3){display:none}
+  table th:nth-child(2),table td:nth-child(2){font-size:11.5px}
+  .content-head .btn{font-size:11.5px}
+}
 
 </style>
 </head>
@@ -308,6 +321,7 @@ tr.clickable{cursor:pointer}
 
 <div class="app hidden" id="app">
   <header class="topbar">
+    <button class="tb-btn mob-nav-btn" id="menuBtn" aria-label="القائمة">☰</button>
     <div class="brand">
       <div class="brand-mark">
         <svg viewBox="0 0 24 24" fill="none" stroke="#e2c98d" stroke-width="1.5"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>
@@ -6599,7 +6613,8 @@ const Office = (function () {
       const R = roomRect(r);
       const cx = (R.x0 + R.x1) / 2, cz = (R.z0 + R.z1) / 2;
       const side = r.side === 'L' ? 1 : r.side === 'R' ? -1 : 1;
-      animateTo({ theta: r.side === 'L' ? 1.72 : r.side === 'R' ? -1.72 : 0.12, phi: 1.26, radius: 15, target: new THREE.Vector3(cx, 1.45, cz) });
+      const theta = r.side === 'L' ? 1.57 : r.side === 'R' ? -1.57 : r.side === 'C2' ? Math.PI : 0;
+      animateTo({ theta: theta, phi: 1.4, radius: 13, target: new THREE.Vector3(cx, 1.6, cz) });
     },
     overview() {
       selected = null;
@@ -6769,7 +6784,7 @@ const UI = {
           <thead><tr><th>${t('name')}</th><th>${t('phone')}</th><th>${t('serviceType')}</th><th>${t('stage')}</th><th>${t('owner')}</th><th>${t('nextFollowUp')}</th><th></th></tr></thead>
           <tbody>${list.map(c => `<tr class="clickable" data-cust="${c.id}">
             <td><b>${this.esc(c.name)}</b><div class="muted" style="font-size:11px">${this.esc(c.code)}${c.nationality ? ' · ' + this.esc(c.nationality) : ''}</div></td>
-            <td class="mono">${c.phone ? this.esc(c.phone) : `<span class="chip bad">${t('noPhone')}</span>`}${c.flag ? `<div class="muted" style="font-size:10.5px">${this.esc(c.flag)}</div>` : ''}</td>
+            <td class="mono"><span dir="ltr" style="unicode-bidi:isolate">${c.phone ? this.esc(c.phone) : `<span class="chip bad">${t('noPhone')}</span>`}</span>${c.flag ? `<div class="muted" style="font-size:10.5px">${this.esc(c.flag)}</div>` : ''}</td>
             <td>${this.esc(c.serviceType || '—')}<div class="muted" style="font-size:11px">${this.esc((c.requestDetails || '').slice(0, 46))}</div></td>
             <td>${this.stageChip(c)}</td>
             <td>${this.empChip(c.ownerEmployeeId)}</td>
@@ -7270,6 +7285,8 @@ const App = {
     const wEnter2 = document.getElementById('wcEnter2d');
     if (wEnter) wEnter.onclick = () => this.enter('3d');
     if (wEnter2) wEnter2.onclick = () => this.enter('2d');
+    const mb = document.getElementById('menuBtn');
+    if (mb) mb.onclick = () => document.getElementById('sidebar2d').classList.toggle('open');
     document.getElementById('mode3dBtn').onclick = () => this.setMode('3d');
     document.getElementById('mode2dBtn').onclick = () => this.setMode('2d');
     const ov = document.getElementById('btnOverview'); if (ov) ov.onclick = () => { Office.overview(); this.drawMinimap(); };
