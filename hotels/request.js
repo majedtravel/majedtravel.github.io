@@ -264,6 +264,7 @@
         renderDays();
       });
     });
+    updateDateMins();
   }
   $('#gAdd').addEventListener('click', function () {
     if (DAYS.length >= 20) return;
