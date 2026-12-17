@@ -277,6 +277,8 @@
       svc[k].closest('.sv').classList.toggle('on', on);
     });
     $('#agesWrap').hidden = !svc.hotel.checked || $('#hCh').value === '0';
+    var onlyAlone = svc.only.checked && !svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked;
+    $('#secBags').hidden = onlyAlone;
     var n = 0;
     document.querySelectorAll('#rf .tsec').forEach(function (s) {
       var b = s.querySelector('h3 .n');
@@ -358,8 +360,10 @@
       L.push((i + 1) + ') ' + p.n.trim() + ' — ' + (p.c.trim() || '-') + t.mPassport + (p.p.trim() || '-').toUpperCase());
     });
     L.push('');
-    L.push(t.mBags + BAGS.L + t.mSmall + BAGS.S + t.mStroller + BAGS.T + t.mWheel + BAGS.W);
-    L.push('');
+    if (!(svc.only.checked && !svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked)) {
+      L.push(t.mBags + BAGS.L + t.mSmall + BAGS.S + t.mStroller + BAGS.T + t.mWheel + BAGS.W);
+      L.push('');
+    }
     L.push(t.mWa + $('#cPhone').value.trim());
     if ($('#cNote').value.trim()) L.push(t.mNotes + $('#cNote').value.trim());
     L.push('');
