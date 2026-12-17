@@ -5619,10 +5619,10 @@ function fmtDate(s) {
   if (!s) return '—';
   const d = new Date(s.length <= 10 ? s + 'T00:00:00' : s);
   if (isNaN(d)) return s;
-  return d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : LANG === 'tr' ? 'tr-TR' : 'en-GB',
+  return d.toLocaleDateString(LANG === 'ar' ? 'ar-EG-u-nu-latn' : LANG === 'tr' ? 'tr-TR' : 'en-GB',
     { day: '2-digit', month: 'short', year: 'numeric' });
 }
-function fmtNum(n) { return (n === null || n === undefined || n === '') ? '—' : Number(n).toLocaleString(LANG === 'ar' ? 'ar-EG' : 'en-GB'); }
+function fmtNum(n) { return (n === null || n === undefined || n === '') ? '—' : Number(n).toLocaleString('en-US'); }
 
 const Store = {
   state: null,
@@ -7506,8 +7506,27 @@ const App = {
         break;
       }
       case 'addInteraction': {
-        const txt = prompt(t('interactionNote'));
-        if (txt) { Store.addInteraction(el.dataset.id, txt); const m = document.getElementById('custModal'); if (m) { m.remove(); this.openCustomer(el.dataset.id); } }
+        const id = el.dataset.id;
+        const holder = document.createElement('div');
+        holder.innerHTML = `<div class="modal" data-close="1"><div class="modal-card" style="width:min(520px,100%)">
+          <div class="modal-head"><h3>${t('addInteraction')}</h3><button class="x-btn">✕</button></div>
+          <div class="modal-body"><div class="field"><label>${t('interactionNote')}</label><textarea data-i="text" placeholder="${t('notePh')}"></textarea></div>
+            <div class="field" style="margin-top:8px"><label>${t('stage')}</label><select data-i="stage">${Store.state.stages.map(s2 => `<option value="${s2.id}">${UI.esc(s2.name)}</option>`).join('')}</select></div></div>
+          <div class="modal-foot"><button class="btn" data-close="1">${t('cancel')}</button>
+            <button class="btn primary" data-act="saveInteraction" data-id="${id}">${t('save')}</button></div>
+        </div></div>`;
+        document.body.appendChild(holder.firstElementChild);
+        break;
+      }
+      case 'saveInteraction': {
+        const m = el.closest('.modal');
+        const txt = m.querySelector('[data-i="text"]').value.trim();
+        const stage = m.querySelector('[data-i="stage"]').value;
+        if (txt) Store.addInteraction(el.dataset.id, txt);
+        if (stage) Store.setStage(el.dataset.id, stage, '');
+        m.remove();
+        const cm = document.getElementById('custModal'); if (cm) { cm.remove(); this.openCustomer(el.dataset.id); }
+        UI.render(); this.toast(t('saved'));
         break;
       }
       case 'addTask': {
