@@ -8,8 +8,8 @@
   if (!form) return;
 
   var TOURS = window.MT_TOURS || [];
-  var svc = { arr: $('#svArr'), dep: $('#svDep'), tours: $('#svTours'), hotel: $('#svHotel') };
-  var secs = { arr: $('#secArr'), dep: $('#secDep'), tours: $('#secTours'), hotel: $('#secHotel') };
+  var svc = { arr: $('#svArr'), dep: $('#svDep'), tours: $('#svTours'), hotel: $('#svHotel'), only: $('#svOnly') };
+  var secs = { arr: $('#secArr'), dep: $('#secDep'), tours: $('#secTours'), hotel: $('#secHotel'), only: $('#secOnly') };
 
   /* ---------------- language ---------------- */
   var Q = {
@@ -31,7 +31,10 @@
       ist: "مطار إسطنبول (IST)",
       saw: "مطار صبيحة (SAW)",
       notSet: "لم يُحدَّد",
-      svcArr: "توصيل قدوم", svcDep: "توصيل عودة", svcTours: "جولات وسيارة مع سائق", svcHotel: "فندق",
+      svcArr: "توصيل قدوم", svcDep: "توصيل عودة", svcTours: "جولات وسيارة مع سائق", svcHotel: "فندق", svcOnly: "توصيل فقط",
+      mOnly: "*توصيل فقط:*", mFromTo: "من ", mTo: " إلى ", mWhen: "التاريخ والساعة: ", mBagsN: "عدد الشنط: ",
+      eOnlyFrom: "اكتب مكان الانطلاق (فندق أو منطقة).", eOnlyTo: "اكتب مكان الوصول (فندق أو منطقة).",
+      eOnlyDate: "اختار تاريخ التوصيل.", eOnlyTime: "حدد ساعة التوصيل.",
       mTitle: "*طلب عرض — Majed Travel*",
       mServices: "*الخدمات:* ",
       mArr: "*رحلة الوصول:*", mDep: "*رحلة المغادرة:*", mTours: "*الجولات والسيارة:*", mHotel: "*الفندق:*",
@@ -80,7 +83,10 @@
       ist: "Istanbul Airport (IST)",
       saw: "Sabiha Gökçen Airport (SAW)",
       notSet: "not set",
-      svcArr: "Arrival transfer", svcDep: "Return transfer", svcTours: "Tours with car and driver", svcHotel: "Hotel",
+      svcArr: "Arrival transfer", svcDep: "Return transfer", svcTours: "Tours with car and driver", svcHotel: "Hotel", svcOnly: "Transfer only",
+      mOnly: "*Transfer only:*", mFromTo: "from ", mTo: " to ", mWhen: "Date and time: ", mBagsN: "Bags: ",
+      eOnlyFrom: "Enter the pickup place (hotel or area).", eOnlyTo: "Enter the drop-off place (hotel or area).",
+      eOnlyDate: "Choose the transfer date.", eOnlyTime: "Set the transfer time.",
       mTitle: "*Quote request — Majed Travel*",
       mServices: "*Services:* ",
       mArr: "*Arrival flight:*", mDep: "*Departure flight:*", mTours: "*Tours and car:*", mHotel: "*Hotel:*",
@@ -129,7 +135,10 @@
       ist: "İstanbul Havalimanı (IST)",
       saw: "Sabiha Gökçen Havalimanı (SAW)",
       notSet: "belirtilmedi",
-      svcArr: "Havalimanı karşılama", svcDep: "Dönüş transferi", svcTours: "Şoförlü araçla turlar", svcHotel: "Otel",
+      svcArr: "Havalimanı karşılama", svcDep: "Dönüş transferi", svcTours: "Şoförlü araçla turlar", svcHotel: "Otel", svcOnly: "Yalnızca transfer",
+      mOnly: "*Yalnızca transfer:*", mFromTo: "", mTo: " → ", mWhen: "Tarih ve saat: ", mBagsN: "Bavul sayısı: ",
+      eOnlyFrom: "Kalkış yerini girin (otel veya bölge).", eOnlyTo: "Varış yerini girin (otel veya bölge).",
+      eOnlyDate: "Transfer tarihini seçin.", eOnlyTime: "Transfer saatini girin.",
       mTitle: "*Teklif talebi — Majed Travel*",
       mServices: "*Hizmetler:* ",
       mArr: "*Varış uçuşu:*", mDep: "*Kalkış uçuşu:*", mTours: "*Turlar ve araç:*", mHotel: "*Otel:*",
@@ -262,7 +271,7 @@
 
   /* ---------------- show / hide ---------------- */
   function sync() {
-    ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) {
+    ['arr', 'dep', 'tours', 'hotel', 'only'].forEach(function (k) {
       var on = svc[k].checked;
       secs[k].hidden = !on;
       svc[k].closest('.sv').classList.toggle('on', on);
@@ -276,7 +285,7 @@
       b.textContent = ++n;
     });
   }
-  ['arr', 'dep', 'tours', 'hotel'].forEach(function (k) { svc[k].addEventListener('change', sync); });
+  ['arr', 'dep', 'tours', 'hotel', 'only'].forEach(function (k) { svc[k].addEventListener('change', sync); });
   $('#hCh').addEventListener('change', sync);
 
   /* ---------------- helpers ---------------- */
@@ -300,6 +309,7 @@
     if (svc.dep.checked) names.push(t.svcDep);
     if (svc.tours.checked) names.push(t.svcTours);
     if (svc.hotel.checked) names.push(t.svcHotel);
+    if (svc.only.checked) names.push(t.svcOnly);
 
     L.push(t.mTitle);
     L.push(t.mServices + names.join(' + '));
@@ -326,6 +336,13 @@
       L.push(t.mAirport + air($('#dAir').value));
       L.push(t.mFlight + (up($('#dFl').value) || t.notSet));
       L.push(t.mDepWhen + (fdate($('#dDate').value) || '-') + ' - ' + ($('#dTime').value || '-'));
+      L.push('');
+    }
+    if (svc.only.checked) {
+      L.push(t.mOnly);
+      L.push(t.mFromTo + ($('#oFrom').value.trim() || '-') + t.mTo + ($('#oTo').value.trim() || '-'));
+      L.push(t.mWhen + (fdate($('#oDate').value) || '-') + ' - ' + ($('#oTime').value || '-'));
+      L.push(t.mBagsN + ($('#oBags').value.trim() || '0'));
       L.push('');
     }
     if (svc.hotel.checked) {
@@ -361,7 +378,7 @@
   function valid() {
     var t = T();
     $('#rerr').classList.remove('show'); $('#rerr').textContent = '';
-    if (!svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked)
+    if (!svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked && !svc.only.checked)
       return err(t.eSvc, svc.arr);
 
     if (svc.tours.checked) {
@@ -382,6 +399,12 @@
       if (!okFlight($('#dFl').value)) return err(t.eDepFl, $('#dFl'));
       if (!$('#dDate').value) return err(t.eDepDate, $('#dDate'));
       if (!$('#dTime').value) return err(t.eDepTime, $('#dTime'));
+    }
+    if (svc.only.checked) {
+      if (!$('#oFrom').value.trim()) return err(t.eOnlyFrom, $('#oFrom'));
+      if (!$('#oTo').value.trim()) return err(t.eOnlyTo, $('#oTo'));
+      if (!$('#oDate').value) return err(t.eOnlyDate, $('#oDate'));
+      if (!$('#oTime').value) return err(t.eOnlyTime, $('#oTime'));
     }
     if (svc.hotel.checked) {
       if (!$('#hIn').value) return err(t.eHotelIn, $('#hIn'));
