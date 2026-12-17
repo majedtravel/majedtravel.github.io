@@ -1,8 +1,8 @@
 /* Majed Travel — service worker (offline shell + fast repeat visits) */
-var C = 'mt-v6';
+var C = 'mt-v7';
 var SHELL = ['/', '/videos/', '/manifest.webmanifest', '/assets/hero.webp',
   '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch-icon.png', '/assets/qr.png',
-  '/assets/request.css?v=3', '/hotels/request.js?v=19', '/hotels/tours.js?v=3'];
+  '/assets/request.css?v=3', '/hotels/request.js?v=20', '/hotels/tours.js?v=3'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) {
