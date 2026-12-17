@@ -30,6 +30,7 @@
       natPh: "الجنسية",
       passLbl: "رقم الجواز",
       passPh: "رقم الجواز",
+      genderLbl: "الجنس", genderChoose: "اختر الجنس", genderMale: "ذكر", genderFemale: "أنثى",
       ist: "مطار إسطنبول (IST)",
       saw: "مطار صبيحة (SAW)",
       bjv: "مطار بودروم (BJV)", ayt: "مطار أنطاليا (AYT)", tzx: "مطار طرابزون (TZX)",
@@ -71,6 +72,7 @@
       ePaxName: ": اكتب الاسم والكنية بالأحرف الإنجليزية كما في الجواز.",
       ePaxNat: ": اكتب الجنسية.",
       ePaxPass: ": رقم الجواز غير صحيح (5 إلى 15 حرفاً أو رقماً).",
+      ePaxGender: ": اختار الجنس.", eArrDest: "اكتب وجهة الوصول (فندق أو منطقة).", eDepFrom: "اكتب مكان الانطلاق (فندق أو منطقة).",
       ePhone: "اكتب رقم واتساب صحيح مع رمز الدولة، مثال: +966501234567."
     },
     en: {
@@ -88,6 +90,7 @@
       natPh: "Nationality",
       passLbl: "Passport number",
       passPh: "Passport number",
+      genderLbl: "Gender", genderChoose: "Choose gender", genderMale: "Male", genderFemale: "Female",
       ist: "Istanbul Airport (IST)",
       saw: "Sabiha Gökçen Airport (SAW)",
       bjv: "Bodrum Airport (BJV)", ayt: "Antalya Airport (AYT)", tzx: "Trabzon Airport (TZX)",
@@ -129,6 +132,7 @@
       ePaxName: ": enter full name in English letters as in the passport.",
       ePaxNat: ": enter the nationality.",
       ePaxPass: ": invalid passport number (5 to 15 letters or digits).",
+      ePaxGender: ": choose a gender.", eArrDest: "Enter the arrival destination (hotel or area).", eDepFrom: "Enter the pickup location (hotel or area).",
       ePhone: "Enter a valid WhatsApp number with country code, e.g. +966501234567."
     },
     tr: {
@@ -146,6 +150,7 @@
       natPh: "Uyruk",
       passLbl: "Pasaport numarası",
       passPh: "Pasaport numarası",
+      genderLbl: "Cinsiyet", genderChoose: "Cinsiyet seçin", genderMale: "Erkek", genderFemale: "Kadın",
       ist: "İstanbul Havalimanı (IST)",
       saw: "Sabiha Gökçen Havalimanı (SAW)",
       bjv: "Bodrum Havalimanı (BJV)", ayt: "Antalya Havalimanı (AYT)", tzx: "Trabzon Havalimanı (TZX)",
@@ -187,6 +192,7 @@
       ePaxName: ": ad ve soyadı pasaporttaki gibi İngilizce harflerle girin.",
       ePaxNat: ": uyruğu girin.",
       ePaxPass: ": geçersiz pasaport numarası (5-15 harf veya rakam).",
+      ePaxGender: ": cinsiyet seçin.", eArrDest: "Varış noktasını girin (otel veya bölge).", eDepFrom: "Alış yerini girin (otel veya bölge).",
       ePhone: "Ülke koduyla geçerli bir WhatsApp numarası girin, örn: +966501234567."
     }
   };
@@ -198,7 +204,7 @@
   function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
   /* ---------------- passengers ---------------- */
-  var PAX = [{ n: '', c: '', p: '' }];
+  var PAX = [{ n: '', c: '', g: '', p: '' }];
   function paxRows() {
     var t = T(), box = $('#pBox'), h = '';
     PAX.forEach(function (p, k) {
@@ -207,6 +213,10 @@
         '<input id="pn' + k + '" data-k="' + k + '" data-f="n" class="ltr" value="' + esc(p.n) + '" placeholder="' + esc(t.namePh) + '" autocomplete="off"></div>' +
         '<div class="sgrid2"><div class="f"><label for="pc' + k + '">' + esc(t.natLbl) + '</label>' +
         '<input id="pc' + k + '" data-k="' + k + '" data-f="c" value="' + esc(p.c) + '" placeholder="' + esc(t.natPh) + '" autocomplete="off"></div>' +
+        '<div class="f"><label for="pg' + k + '">' + esc(t.genderLbl) + '</label>' +
+        '<select id="pg' + k + '" data-k="' + k + '" data-f="g"><option value=""' + (p.g ? '' : ' selected') + '>' + esc(t.genderChoose) + '</option>' +
+        '<option value="male"' + (p.g === 'male' ? ' selected' : '') + '>' + esc(t.genderMale) + '</option>' +
+        '<option value="female"' + (p.g === 'female' ? ' selected' : '') + '>' + esc(t.genderFemale) + '</option></select></div>' +
         '<div class="f"><label for="pp' + k + '">' + esc(t.passLbl) + '</label>' +
         '<input id="pp' + k + '" data-k="' + k + '" data-f="p" class="ltr" value="' + esc(p.p) + '" placeholder="' + esc(t.passPh) + '" autocomplete="off"></div></div></div>';
     });
@@ -221,8 +231,11 @@
         else { PAX[k].c = el.value.trim(); el.value = PAX[k].c; }
       });
     });
+    box.querySelectorAll('select').forEach(function (el) {
+      el.addEventListener('change', function () { PAX[+el.dataset.k][el.dataset.f] = el.value; });
+    });
   }
-  $('#pAdd').onclick = function () { if (PAX.length < 15) { PAX.push({ n: '', c: '', p: '' }); paxRows(); } };
+  $('#pAdd').onclick = function () { if (PAX.length < 15) { PAX.push({ n: '', c: '', g: '', p: '' }); paxRows(); } };
   $('#pDel').onclick = function () { if (PAX.length > 1) { PAX.pop(); paxRows(); } };
 
   /* ---------------- bags ---------------- */
@@ -339,78 +352,78 @@
     var m = s.match(/^([A-Z]{2,3})(\d{1,4}[A-Z]?)$/) || s.match(/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/);
     return m ? m[1] + ' ' + m[2] : s;
   }
-  function okFlight(v) { return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(up(v).replace(/\s/g, '')); }
+  function flightCompact(v) { return (v || '').trim().toUpperCase().replace(/[\s-]+/g, ''); }
+  function okFlight(v) { return /^(?:[A-Z]{2,3}|[A-Z0-9]{2})\d{1,4}[A-Z]?$/.test(flightCompact(v)); }
+  function flightTR(v) { var s = flightCompact(v), m = s.match(/^([A-Z]{2,3}|[A-Z0-9]{2})(\d{1,4}[A-Z]?)$/); return m ? m[1] + '-' + m[2] : s; }
   function tourNameById(id) {
     var t = TOURS.filter(function (x) { return x.id === id; })[0];
     return t ? tourName(t) : (id === TEN ? T().ten : '');
   }
+  function tourNameByIdTR(id) {
+    var t = TOURS.filter(function (x) { return x.id === id; })[0];
+    return t ? (t.name_tr || t.name || '') : (id === TEN ? Q.tr.ten : '');
+  }
 
   /* ---------------- message ---------------- */
+  function dateTR(v) {
+    if (!v) return '-';
+    var a = v.split('-'), d = new Date(+a[0], +a[1] - 1, +a[2]);
+    function cap(x) { return x.charAt(0).toLocaleUpperCase('tr-TR') + x.slice(1); }
+    var month = cap(new Intl.DateTimeFormat('tr-TR', { month: 'long' }).format(d));
+    var day = cap(new Intl.DateTimeFormat('tr-TR', { weekday: 'long' }).format(d));
+    return (+a[2]) + ' ' + month + ' ' + a[0] + ' ' + day;
+  }
+  function airportTR(v) { return (Q.tr[(v || '').toLowerCase()] || '').replace(/\s*\([A-Z]{3}\)\s*$/, ''); }
+  function lastVowelTR(s) {
+    var x = s.toLocaleLowerCase('tr-TR'), vowels = 'aıoueiöü';
+    for (var i = x.length - 1; i >= 0; i--) if (vowels.indexOf(x.charAt(i)) >= 0) return x.charAt(i);
+    return 'a';
+  }
+  function trFrom(s) {
+    s = (s || '').trim(); if (!s) return '-';
+    var lower = s.toLocaleLowerCase('tr-TR'), special = /havalimanı$/.test(lower);
+    var v = lastVowelTR(s), low = 'aıou'.indexOf(v) >= 0;
+    var last = lower.charAt(lower.length - 1), hard = 'çfhkpsşt'.indexOf(last) >= 0;
+    return s + "'" + (special ? 'n' : '') + (low ? (hard ? 'tan' : 'dan') : (hard ? 'ten' : 'den'));
+  }
+  function trTo(s) {
+    s = (s || '').trim(); if (!s) return '-';
+    var lower = s.toLocaleLowerCase('tr-TR'), special = /havalimanı$/.test(lower);
+    var v = lastVowelTR(s), low = 'aıou'.indexOf(v) >= 0;
+    var vowelEnd = 'aıoueiöü'.indexOf(lower.charAt(lower.length - 1)) >= 0;
+    return s + "'" + (special ? 'n' : (vowelEnd ? 'y' : '')) + (low ? 'a' : 'e');
+  }
+  function routeTR(from, to) { return trFrom(from) + ' ' + trTo(to); }
   function msg() {
-    var t = T(), L = [], names = [];
-    if (svc.arr.checked) names.push(t.svcArr);
-    if (svc.dep.checked) names.push(t.svcDep);
-    if (svc.tours.checked) names.push(t.svcTours);
-    if (svc.hotel.checked) names.push(t.svcHotel);
-    if (svc.only.checked) names.push(t.svcOnly);
-
-    L.push(t.mTitle);
-    L.push(t.mServices + names.join(' + '));
-    L.push('');
-
-    if (svc.arr.checked) {
-      L.push(t.mArr);
-      L.push(t.mAirport + air($('#aAir').value));
-      L.push(t.mFlight + (up($('#aFl').value) || t.notSet));
-      L.push(t.mArrWhen + (fdate($('#aDate').value) || '-') + ' - ' + ($('#aTime').value || '-'));
-      L.push('');
-    }
+    var L = [];
+    function blank() { if (L.length && L[L.length - 1] !== '') L.push(''); }
+    function add(lines) { blank(); lines.forEach(function (x) { L.push(x); }); }
+    if (svc.arr.checked) add([dateTR($('#aDate').value), '', flightTR($('#aFl').value), '', 'iniş ' + $('#aTime').value, '', routeTR(airportTR($('#aAir').value), $('#aDest').value)]);
     if (svc.tours.checked) {
-      L.push(t.mTours);
-      var days = DAYS.filter(function (r) { return r.d && r.t; })
-        .sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
-      days.forEach(function (r, i) {
-        L.push((i + 1) + ') ' + fdate(r.d) + ' — ' + tourNameById(r.t));
-      });
-      L.push('');
+      var days = DAYS.filter(function (r) { return r.d && r.t; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+      days.forEach(function (r) { add([dateTR(r.d), '', tourNameByIdTR(r.t)]); });
     }
-    if (svc.dep.checked) {
-      L.push(t.mDep);
-      L.push(t.mAirport + air($('#dAir').value));
-      L.push(t.mFlight + (up($('#dFl').value) || t.notSet));
-      L.push(t.mDepWhen + (fdate($('#dDate').value) || '-') + ' - ' + ($('#dTime').value || '-'));
-      L.push('');
-    }
-    if (svc.only.checked) {
-      L.push(t.mOnly);
-      L.push(t.mFromTo + ($('#oFrom').value.trim() || '-') + t.mTo + ($('#oTo').value.trim() || '-'));
-      L.push(t.mWhen + (fdate($('#oDate').value) || '-') + ' - ' + ($('#oTime').value || '-'));
-      L.push(t.mBagsN + ($('#oBags').value.trim() || '0'));
-      L.push('');
-    }
+    if (svc.dep.checked) add([dateTR($('#dDate').value), '', flightTR($('#dFl').value), '', 'kalkış ' + $('#dTime').value, '', routeTR($('#dFrom').value, airportTR($('#dAir').value))]);
+    if (svc.only.checked) add([dateTR($('#oDate').value), '', 'hareket ' + $('#oTime').value, '', routeTR($('#oFrom').value, $('#oTo').value)]);
     if (svc.hotel.checked) {
-      L.push(t.mHotel);
-      if ($('#hName').value.trim()) L.push(t.mHotelName + $('#hName').value.trim());
-      L.push(t.mIn + (fdate($('#hIn').value) || t.notSet) + t.mOut + (fdate($('#hOut').value) || t.notSet));
-      L.push(t.mRooms + $('#hRooms').value + t.mAdults + $('#hAd').value + t.mChildren + $('#hCh').value + ($('#hCh').value !== '0' && $('#hAges').value.trim() ? ' (' + $('#hAges').value.trim() + ')' : ''));
-      L.push('');
+      var hotel = $('#hName').value.trim(), ages = $('#hAges').value.trim();
+      add((hotel ? [hotel] : []).concat(['Giriş: ' + dateTR($('#hIn').value), 'Çıkış: ' + dateTR($('#hOut').value),
+        $('#hRooms').value + ' oda, ' + $('#hAd').value + ' yetişkin, ' + $('#hCh').value + ' çocuk' + ($('#hCh').value !== '0' && ages ? ' (yaşlar: ' + ages + ')' : '')]));
     }
-
-    L.push(t.mPax + PAX.length + '):*');
-    PAX.forEach(function (p, i) {
-      L.push((i + 1) + ') ' + p.n.trim() + ' — ' + (p.c.trim() || '-') + t.mPassport + (p.p.trim() || '-').toUpperCase());
-    });
-    L.push('');
+    blank();
+    PAX.forEach(function (p) { L.push(p.n.trim() + ' – Uyruk: ' + p.c.trim() + ' – ' + (p.g === 'female' ? 'kadın' : 'erkek') + ' - Pasaport: ' + p.p.trim().toUpperCase()); });
+    blank();
+    L.push(PAX.length + ' kişi');
     if (!(svc.only.checked && !svc.arr.checked && !svc.dep.checked && !svc.tours.checked && !svc.hotel.checked)) {
-      L.push(t.mBags + BAGS.L + t.mSmall + BAGS.S + t.mStroller + BAGS.T + t.mWheel + BAGS.W);
-      L.push('');
+      blank();
+      L.push('Bagaj: ' + BAGS.L + ' büyük, ' + BAGS.S + ' küçük, ' + BAGS.T + ' bebek arabası, ' + BAGS.W + ' tekerlekli sandalye');
     }
-    L.push(t.mWa + $('#cPhone').value.trim());
-    if ($('#cNote').value.trim()) L.push(t.mNotes + $('#cNote').value.trim());
-    L.push('');
-    L.push(t.mPrice);
-    L.push(t.mTail);
-    return L.join('\n');
+    blank();
+    L.push('WhatsApp: ' + $('#cPhone').value.trim());
+    if ($('#cNote').value.trim()) L.push('Not: ' + $('#cNote').value.trim());
+    blank();
+    L.push('Fiyat: Talep üzerine');
+    return L.join('\n').replace(/\n{3,}/g, '\n\n').trim();
   }
 
   /* ---------------- validation ---------------- */
@@ -441,11 +454,13 @@
       if (!okFlight($('#aFl').value)) return err(t.eArrFlBad, $('#aFl'));
       if (!$('#aDate').value) return err(t.eArrDate, $('#aDate'));
       if (!$('#aTime').value) return err(t.eArrTime, $('#aTime'));
+      if (!$('#aDest').value.trim()) return err(t.eArrDest, $('#aDest'));
     }
     if (svc.dep.checked) {
       if (!okFlight($('#dFl').value)) return err(t.eDepFl, $('#dFl'));
       if (!$('#dDate').value) return err(t.eDepDate, $('#dDate'));
       if (!$('#dTime').value) return err(t.eDepTime, $('#dTime'));
+      if (!$('#dFrom').value.trim()) return err(t.eDepFrom, $('#dFrom'));
     }
     if (svc.only.checked) {
       if (!$('#oFrom').value.trim()) return err(t.eOnlyFrom, $('#oFrom'));
@@ -463,6 +478,7 @@
       var p = PAX[k], who = t.pax + (k + 1);
       if (!nr.test(p.n.trim())) return err(who + t.ePaxName, $('#pn' + k));
       if (!p.c.trim()) return err(who + t.ePaxNat, $('#pc' + k));
+      if (!p.g) return err(who + t.ePaxGender, $('#pg' + k));
       if (!pr.test(p.p.trim())) return err(who + t.ePaxPass, $('#pp' + k));
     }
     var ph = $('#cPhone').value.replace(/[\s\-()]/g, '');
