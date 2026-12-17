@@ -285,6 +285,11 @@ tr.clickable{cursor:pointer}
   .content-head .btn{font-size:11.5px}
 }
 
+.cust-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  max-width:210px;unicode-bidi:plaintext;text-align:start;line-height:1.4}
+td .mono span[dir="ltr"]{display:inline-block;unicode-bidi:isolate;direction:ltr}
+@media(max-width:640px){.cust-name{max-width:130px}}
+
 </style>
 </head>
 <body>
@@ -6783,7 +6788,7 @@ const UI = {
         <table>
           <thead><tr><th>${t('name')}</th><th>${t('phone')}</th><th>${t('serviceType')}</th><th>${t('stage')}</th><th>${t('owner')}</th><th>${t('nextFollowUp')}</th><th></th></tr></thead>
           <tbody>${list.map(c => `<tr class="clickable" data-cust="${c.id}">
-            <td><b>${this.esc(c.name)}</b><div class="muted" style="font-size:11px">${this.esc(c.code)}${c.nationality ? ' · ' + this.esc(c.nationality) : ''}</div></td>
+            <td><b class="cust-name" title="${this.esc(c.name)}">${this.esc(c.name)}</b><div class="muted" style="font-size:11px">${this.esc(c.code)}${c.nationality ? ' · ' + this.esc(c.nationality) : ''}</div></td>
             <td class="mono"><span dir="ltr" style="unicode-bidi:isolate">${c.phone ? this.esc(c.phone) : `<span class="chip bad">${t('noPhone')}</span>`}</span>${c.flag ? `<div class="muted" style="font-size:10.5px">${this.esc(c.flag)}</div>` : ''}</td>
             <td>${this.esc(c.serviceType || '—')}<div class="muted" style="font-size:11px">${this.esc((c.requestDetails || '').slice(0, 46))}</div></td>
             <td>${this.stageChip(c)}</td>
