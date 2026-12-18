@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><body><div id=out>pending</div><script>
+const files=["evergreen","superior-city","superior-bosphorus","deluxe-evergreen","deluxe-city","deluxe-bosphorus","exec-city","exec-bosphorus","luxury-suite","luxury-suite-2br","terrace-suite","corner-suite","presidential-suite","studio-res","1br-garden","1br-city","2br-city","2br-garden","2br-bosphorus","2br-bosphorus-terrace","3br-city","3br-garden","3br-bosphorus","3br-bosphorus-terrace"];
+let res=[];
+let done=0;
+files.forEach(f=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.src='/videos/media/cvk-park-bosphorus/video/'+f+'.mp4';
+v.onloadedmetadata=()=>{res.push(f+':ok:'+Math.round(v.duration)+':'+v.videoWidth+'x'+v.videoHeight);if(++done==files.length)document.getElementById('out').textContent=res.join('|');};
+v.onerror=()=>{res.push(f+':ERR');if(++done==files.length)document.getElementById('out').textContent=res.join('|');};
+document.body.appendChild(v);});
+setTimeout(()=>{document.getElementById('out').textContent=res.join('|')||'timeout';},8000);
+</script></body>
