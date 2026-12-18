@@ -1,0 +1,254 @@
+/* ===== thread.css — محادثة الطلب/الشغلة + علامة «معدّل» + دفعات رابط الدفع =====
+   ملف إضافي بس: ما بيلمس تنسيق الهيدر ولا الشريط السفلي ولا التبويبات. */
+
+/* ---------- علامة «معدّل» ---------- */
+.edited-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10.5px;font-weight:800;line-height:1.7;color:#8A6A10;
+  background:#FFF6DC;border:1px solid #EBD79A;border-radius:999px;padding:1px 8px;white-space:nowrap;
+}
+.edited-chip svg{width:11px;height:11px;fill:currentColor;flex:0 0 auto}
+.edited-chip.new{background:#FBE4A8;border-color:#D3A93F;color:#6B4F06;box-shadow:0 0 0 3px rgba(201,162,39,.16)}
+.edited-chip.big{font-size:11.5px;padding:3px 10px}
+.edit-count{font-size:10px;font-weight:700;color:var(--muted)}
+
+.card-flags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chat-flag{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--navy);
+  background:#EEF4FB;border:1px solid #D6E4F3;border-radius:999px;padding:2px 9px;cursor:pointer;font-family:inherit;
+}
+.chat-flag svg{width:12px;height:12px;fill:currentColor}
+.chat-flag b{color:var(--navy-3)}
+.chat-flag i{font-style:normal;color:#A2650B;font-size:10px}
+
+/* ---------- المحادثة ---------- */
+.chat{margin:14px 0 4px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#F2F6FA;box-shadow:var(--shadow-sm)}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff}
+.chat-head b{font-size:13px;display:flex;align-items:center;gap:6px}
+.chat-head svg{width:14px;height:14px;fill:var(--gold-2)}
+.chat-meta{font-size:10.5px;color:#B9C7DC;text-align:left}
+.chat-new{font-style:normal;color:var(--gold-2);font-weight:800}
+
+.chat-log{
+  max-height:min(48vh,380px);overflow-y:auto;overscroll-behavior:contain;
+  padding:10px 10px 4px;display:flex;flex-direction:column;gap:7px;
+  background:linear-gradient(#F4F8FB,#EBF1F7);
+}
+.chat-empty{font-size:12px;color:var(--muted);text-align:center;padding:16px 8px;line-height:1.8}
+
+.bub{
+  position:relative;max-width:88%;border-radius:14px;padding:7px 10px 6px;
+  font-size:12.8px;line-height:1.7;background:#fff;border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);overflow-wrap:anywhere;
+}
+.bub.them{margin-inline-end:auto;border-start-start-radius:5px}
+.bub.me{margin-inline-start:auto;background:#E4F2FB;border-color:#C6E2F4;border-start-end-radius:5px}
+.bub .who{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin-bottom:2px}
+.bub .who b{font-size:11px;color:var(--navy);font-weight:800}
+.bub .who time{font-size:9.5px}
+.bub .txt{white-space:pre-wrap}
+.bub.sys{max-width:100%;background:#FFFDF3;border-style:dashed;border-color:#E6DBB9;color:#6B5A2A;font-size:11.5px;text-align:center}
+.bub.sys .who{justify-content:center}
+.bub.price{background:#FFF8E1;border-color:#EBD79A}
+.price-rows{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.price-rows span{font-size:11.5px;font-weight:800;color:#6B4F06;background:#fff;border:1px solid #EBD79A;border-radius:8px;padding:1px 7px;direction:ltr}
+.bub-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+.edit-btn{
+  margin-inline-start:auto;display:inline-flex;align-items:center;gap:3px;font-family:inherit;
+  font-size:10px;font-weight:700;color:var(--muted);background:transparent;border:0;cursor:pointer;padding:2px 3px;
+}
+.edit-btn svg{width:11px;height:11px;fill:currentColor}
+.edit-btn:hover{color:var(--navy)}
+.edit-prev{font-size:10.5px;color:#8A94A8;margin-top:4px;padding-top:3px;border-top:1px dashed #E3E8EF;line-height:1.6}
+.edit-prev b{color:#7C879B;font-weight:700}
+.bub.edit{padding-bottom:8px}
+.bub .edit-input{width:100%;font-family:inherit;font-size:12.8px;line-height:1.7;border:1px solid var(--cyan);border-radius:10px;padding:6px 8px;min-height:58px;resize:vertical;background:#fff}
+.edit-actions{display:flex;gap:6px;margin-top:6px}
+
+.chat-compose{padding:8px 10px 10px;background:#fff;border-top:1px solid var(--line)}
+.chat-compose textarea{
+  width:100%;font-family:inherit;font-size:13px;line-height:1.6;color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px;resize:vertical;background:#fff;
+}
+.chat-compose textarea:focus{outline:2px solid rgba(41,171,226,.3);border-color:var(--cyan)}
+.chat-row{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap}
+.chat-price-btn{
+  font-family:inherit;font-size:11.5px;font-weight:800;color:#6B4F06;background:#FFF6DC;
+  border:1px solid #EBD79A;border-radius:999px;padding:5px 11px;cursor:pointer;
+}
+.chat-hint{font-size:10px;color:#94A0B4;margin-inline-end:auto}
+.chat-row .btn{margin-inline-start:auto}
+.chat-price-fields{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.chat-price-fields label{flex:1 1 30%;min-width:88px;display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700;color:var(--muted)}
+.chat-price-fields input,.chat-price-fields select{font-family:inherit;font-size:13px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff}
+
+/* ---------- الدفعات ---------- */
+.pay-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 10px}
+.pay-sum > div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:7px 9px}
+.pay-sum .k{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.pay-sum .v{display:block;font-size:14px;font-weight:800;color:var(--navy);direction:ltr;text-align:right;margin-top:1px}
+.pay-sum .v.rest{color:#A2650B}
+.pay-sum .v.done{color:#14724A}
+
+.pay-list{display:flex;flex-direction:column;gap:8px}
+.pay-empty{font-size:12px;color:var(--muted);background:#FFFDF6;border:1px dashed var(--line);border-radius:12px;padding:10px;line-height:1.8}
+.pay-item{border:1px solid var(--line);border-radius:14px;padding:9px 10px;background:#fff;box-shadow:var(--shadow-sm)}
+.pay-item-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pay-item-top > b{font-size:15px;color:var(--navy);direction:ltr}
+.pay-item-top .pay-date{font-size:10.5px;color:var(--muted);direction:ltr}
+.pay-item-top .sp{flex:1}
+.pay-note{font-size:11.5px;color:var(--muted);margin-top:3px}
+.pay-shots{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.pay-shots figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pay-shots img{display:block;width:100%;height:104px;object-fit:cover;object-position:top center;cursor:zoom-in}
+.pay-shots figcaption{font-size:10px;font-weight:700;color:var(--muted);padding:4px 7px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:4px;align-items:center}
+.pay-shots figure.missing{border-style:dashed;background:#FFFDF6}
+.pay-shots figure.missing::before{content:"ما في صورة";display:grid;place-items:center;height:104px;font-size:10.5px;color:#9A7B22}
+.pay-item-foot{font-size:11px;color:var(--muted);margin-top:7px;display:flex;justify-content:space-between;gap:8px}
+.pay-item-foot b{color:var(--navy);direction:ltr}
+
+.link-row{display:flex;gap:6px;align-items:center}
+.link-row input{flex:1;min-width:0}
+.link-row .btn{flex:0 0 auto}
+
+.pay-form{border:1px dashed #D9E2EC;border-radius:14px;padding:10px;background:#FAFCFE;margin-top:9px}
+.pay-form .two-col{gap:8px}
+.pay-form .field{margin-bottom:8px}
+.pay-form .field:last-of-type{margin-bottom:6px}
+.up-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.up-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;
+  font-family:inherit;font-size:11px;font-weight:800;color:var(--navy);
+  background:#fff;border:1px dashed #C9D6E4;border-radius:12px;padding:9px 6px;cursor:pointer;line-height:1.4;
+}
+.up-btn.on{border-style:solid;border-color:#8FC7A9;background:#F1FAF5;color:#14724A}
+
+/* ---------- صفحة Ödeme ---------- */
+.pay-total{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pay-total > div{background:var(--navy);color:#fff;border-radius:14px;padding:9px 10px;border:1px solid var(--navy-3)}
+.pay-total .k{display:block;font-size:10px;color:#B9C7DC;font-weight:700}
+.pay-total .v{display:block;font-size:15px;font-weight:800;color:var(--gold-2);direction:ltr;text-align:right;margin-top:1px}
+.pay-note-line{font-size:11.5px;color:var(--muted);background:#FFFDF6;border:1px solid var(--line);border-radius:12px;padding:8px 10px;line-height:1.75;margin-bottom:12px}
+
+/* ---------- معاينة الصورة ---------- */
+.lightbox{position:fixed;inset:0;z-index:95;background:rgba(6,14,26,.92);display:flex;align-items:center;justify-content:center;padding:14px}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:12px;background:#fff}
+.lightbox .x{
+  position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;
+}
+
+/* ---------- شغلة مؤكدة ---------- */
+.job-flag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--navy);background:#EEF4FB;border:1px solid #D6E4F3;border-radius:999px;padding:1px 8px;cursor:pointer;font-family:inherit;margin-inline-start:7px;vertical-align:middle}
+.job .body .edited-chip{vertical-align:middle}
+.job-flag svg{width:11px;height:11px;fill:currentColor}
+.job-flag i{font-style:normal;color:#A2650B}
+
+@media (max-width:360px){
+  .pay-sum,.pay-total{grid-template-columns:1fr 1fr}
+  .bub{max-width:94%}
+}
+
+/* ---------- من التنبيه لي: لك أو للطرف التاني ---------- */
+.alert-for{display:inline-block;font-size:9.5px;font-weight:800;border-radius:999px;padding:0 7px;margin-inline-start:6px;vertical-align:middle}
+.alert-for.me{background:#FBE4A8;color:#6B4F06;border:1px solid #D3A93F}
+.alert-for.them{background:#EEF1F6;color:#6B7789;border:1px solid #DDE3EC}
+
+/* ---------- Ödeme المبسّطة: سطر واحد فوق + سطر لكل دفعة ---------- */
+.payline{
+  display:flex;align-items:center;justify-content:center;gap:9px;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:9px 15px;
+  font-size:13px;font-weight:700;color:var(--muted);box-shadow:var(--shadow-sm);
+}
+.payline b{color:var(--navy);font-weight:800;direction:ltr;display:inline-block}
+.payline .sep{color:#C9D1DD}
+
+.srows{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.srow{
+  display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;width:100%;
+  text-align:right;font-family:inherit;font-size:13px;padding:13px 13px;background:#fff;
+  border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;
+}
+.srow:last-child{border-bottom:0}
+.srow.head{background:var(--cream);font-size:10.5px;color:var(--muted);font-weight:800;padding:8px 13px;cursor:default}
+.srow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;unicode-bidi:plaintext;text-align:start}
+.srow .pd{color:#14724A;font-weight:800;direction:ltr}
+.srow .rm{color:#A2650B;font-weight:800;direction:ltr;min-width:74px;text-align:left}
+.srow .rm.done{color:#14724A}
+.srow:active{background:#F7FAFF}
+
+/* ---------- نافذة دفعة واحدة ---------- */
+.payview{position:fixed;inset:0;z-index:92;background:rgba(6,14,26,.72);display:flex;align-items:flex-end;justify-content:center}
+.pv-card{
+  width:100%;max-width:520px;background:#fff;border-radius:20px 20px 0 0;
+  padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);
+  animation:up .2s ease;max-height:90vh;overflow:auto;
+}
+.pv-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.pv-head b{font-size:15px;font-weight:800;line-height:1.4}
+.pv-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;color:var(--muted)}
+.pv-date{font-size:11px;color:var(--muted);margin:3px 0 10px}
+.pv-note{margin:11px 0 0;font-size:12px;color:var(--muted);line-height:1.75}
+.pv-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pv-card .pay-shots img{height:190px;object-fit:contain;background:#F7F9FC}
+
+/* ---------- بانتظار رد إبراهيم ---------- */
+.card.awaiting{
+  border-color:#E9B94A;
+  background:linear-gradient(180deg,#FFFDF3 0%,#FFF9E8 100%);
+  box-shadow:0 6px 22px rgba(201,162,39,.16);
+}
+.card.awaiting::after{
+  content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--gold);
+}
+.card{position:relative}
+
+.wait-pill{
+  display:flex;align-items:center;gap:8px;width:100%;font-family:inherit;cursor:pointer;
+  background:#FFF6DC;border:1px solid #E9CF8E;border-radius:14px;padding:10px 12px;margin:0 0 10px;
+  font-size:12.5px;font-weight:800;color:#6B4F06;box-shadow:var(--shadow-sm);
+}
+.wait-pill .wp-ico{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid #E9CF8E}
+.wait-pill .wp-ico svg{width:12px;height:12px;fill:#A2650B}
+.wait-pill .wp-txt{flex:1;text-align:start}
+.wait-pill b{background:var(--gold);color:#fff;border-radius:999px;min-width:24px;text-align:center;padding:1px 8px;font-size:12px}
+.wait-pill.active{background:var(--gold);border-color:var(--gold);color:#fff}
+.wait-pill.active b{background:#fff;color:#8A6A10}
+.wait-pill.active .wp-ico{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
+.wait-pill.active .wp-ico svg{fill:#fff}
+
+/* ---------- تأكيد الفندق / السيارة ---------- */
+.ticks{display:flex;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.tick{
+  flex:1 1 44%;display:flex;align-items:center;gap:8px;font-family:inherit;text-align:start;cursor:pointer;
+  background:#fff;border:1px dashed #CBD5E1;border-radius:13px;padding:9px 10px;
+}
+.tick .box{
+  flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1.5px solid #C3CDDA;background:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;
+}
+.tick .tt{display:flex;flex-direction:column;min-width:0}
+.tick .tt b{font-size:12px;color:var(--ink)}
+.tick .tt i{font-style:normal;font-size:10px;color:#94A0B4}
+.tick.on{border-style:solid;border-color:#8FC7A9;background:#F2FAF5}
+.tick.on .box{background:#1E8E5A;border-color:#1E8E5A}
+.tick.on .tt b{color:#14724A}
+
+/* ---------- رسالة الشغلة المؤكدة ---------- */
+.bub.job-post{background:#F1F6FF;border-color:#CFDDF5}
+.bub.job-post .txt{white-space:pre-wrap;font-size:12.4px}
+
+/* ---------- «شاهدت» على الدفعة ---------- */
+.pv-seen{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:11px;flex-wrap:wrap}
+.seen-on{font-size:11.5px;font-weight:800;color:#14724A;background:#F2FAF5;border:1px solid #B7DFC7;border-radius:999px;padding:3px 10px}
+.seen-off{font-size:11.5px;font-weight:700;color:#94A0B4;background:#F7F9FC;border:1px dashed #D5DEE8;border-radius:999px;padding:3px 10px}
+
+/* المحادثة جوا كرت الكونفرما أقصر، عشان الكرت يضل معقول */
+.conf-card .chat{margin-top:11px}
+.conf-card .chat-log{max-height:240px}
+.conf-card .tick{margin-bottom:2px}
+
+/* ---- Majed's own tick: offer sent to the client ---- */
+.otick-wrap{margin:10px 0 2px}
+.otick{flex:1 1 100%;width:100%}
+.otick .tt i{line-height:1.5}
