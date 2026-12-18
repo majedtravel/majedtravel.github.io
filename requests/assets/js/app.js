@@ -8,6 +8,7 @@
   let role = 'majed';
   let tab = 'talabat';
   let filter = 'all';
+  let listFilter = 'all';
   let q = '';
   let installEvent = null;
   let started = false;
@@ -129,10 +130,9 @@
     if (!state) return;
     renderChrome();
     const v = $('#view');
-    if (tab === 'talabat') v.innerHTML = viewTalabat();
-    else if (tab === 'confirma') v.innerHTML = viewConfirma();
-    else if (tab === 'odeme') v.innerHTML = viewOdeme();
-    else v.innerHTML = viewGunluk();
+    const key = chatKeyFromHash();
+    v.innerHTML = key ? chatScreen(key) : chatsView();
+    if (key) { const log = v.querySelector('.chat-log'); if (log) log.scrollTop = log.scrollHeight; }
   }
 
   /* ---------- tab 1: requests ---------- */
@@ -264,6 +264,171 @@
     const nw = MT.thread.newEditsFor(j, role);
     const chip = MT.thread.editChip(j, role);
     return `${chip}<button type="button" class="job-flag" dir="rtl" data-act="open-job" data-id="${j.id}">${ic('note')} محادثة${n ? ` <b>${n}</b>` : ''}${nw ? ` <i>· ${nw} جديد</i>` : ''}</button>`;
+  }
+
+  /* ---------- chats home (WhatsApp style) ---------- */
+  function chatKeyFromHash() {
+    const h = (location.hash || '').replace(/^#\/?/, '');
+    const [seg, id] = h.split('/');
+    if (seg === 'c' && id) return decodeURIComponent(id);
+    if (seg === 'talab' && id) return 'r-' + id;
+    return null;
+  }
+  function objForChat(k) {
+    if (!k || k === 'pay') return null;
+    const id = k.slice(2);
+    return k.indexOf('j-') === 0 ? (state.jobs || []).find(j => j.id === id) : state.requests.find(r => r.id === id);
+  }
+  function lastMsgOf(o) {
+    const l = ((o && o.thread) || []).slice().sort((a, b) => new Date(a.at) - new Date(b.at));
+    return l.length ? l[l.length - 1] : null;
+  }
+  function unreadFor(o) {
+    if (!o) return 0;
+    const other = role === 'majed' ? 'ibrahim' : 'majed';
+    const seen = o.seen && o.seen[role];
+    return ((o.thread) || []).filter(m => m.by === other && (!seen || new Date(m.at) > new Date(seen))).length;
+  }
+  function initialOf(s) { return String(s || '?').trim().charAt(0); }
+  function avaColor(k) { let h = 0; const t = String(k); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360; return `hsl(${h} 40% 42%)`; }
+  function timeShort(iso) {
+    if (!iso) return '';
+    const d = new Date(iso), n = new Date();
+    const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
+    if (d.toDateString() === n.toDateString()) return hh + ':' + mm;
+    const y = new Date(n.getTime()); y.setDate(n.getDate() - 1);
+    if (d.toDateString() === y.toDateString()) return 'أمس';
+    return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+  function oneLine(t) { return String(t || '').replace(/\s+/g, ' ').trim().slice(0, 90); }
+  function backIc() { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4.6 16.9 12l-8.3 7.4-1.3-1.5L13.9 12 7.3 6.1z"/></svg>`; }
+  function payTotals() {
+    let rec = 0, exp = 0, n = 0;
+    (state.requests || []).forEach(r => {
+      const list = MT.thread.linkPayments(r) || [];
+      if (!list.length) return;
+      rec += MT.thread.received(r) || 0;
+      exp += MT.thread.expectedTotal(r) || 0;
+      n += list.length;
+    });
+    return { rec, exp, rem: Math.max(0, exp - rec), n };
+  }
+  function payUnread() {
+    if (role !== 'ibrahim') return 0;
+    let n = 0;
+    (state.requests || []).forEach(r => (MT.thread.linkPayments(r) || []).forEach(li => { if (!li.seen) n++; }));
+    return n;
+  }
+  function chatRow(o) {
+    const m = o.m || (o.obj ? lastMsgOf(o.obj) : null);
+    let prev = o.sub || '';
+    if (m) {
+      const body = oneLine(m.text) || (m.price ? 'سعر' : (m.kind === 'job' ? 'شغلة مؤكدة' : ''));
+      prev = (m.by === role ? 'أنت: ' : '') + body;
+    }
+    return `<a class="chrow" href="#/c/${encodeURIComponent(o.key)}">
+      <span class="ava" style="background:${o.color}">${esc(o.ava)}</span>
+      <span class="chmid">
+        <span class="chtop"><b>${esc(o.name)}</b><i class="chtime">${esc(o.at ? timeShort(o.at) : '')}</i></span>
+        <span class="chbot"><span class="chprev">${esc(prev)}</span>${o.badge ? `<i class="chbadge">${o.badge > 9 ? '9+' : o.badge}</i>` : ''}</span>
+        ${o.wait ? `<span class="chwait">بانتظار رد إبراهيم</span>` : ''}
+      </span>
+    </a>`;
+  }
+  function chatsView() {
+    const waitN = MT.thread ? MT.thread.waitingCount() : 0;
+    const pt = payTotals();
+    const rows = [];
+    if (pt.n) {
+      rows.push({ key: 'pay', name: 'الدفعات · Ödeme', ava: '€', color: '#1E8E5A', at: null, badge: payUnread(),
+        sub: `المقبوض ${MT.thread.money(pt.rec)} · الباقي ${MT.thread.money(pt.rem)}` });
+    }
+    (state.requests || []).forEach(r => {
+      const m = lastMsgOf(r);
+      rows.push({ key: 'r-' + r.id, name: r.service || (r.client && r.client.name) || r.id, ava: initialOf(r.service), color: avaColor('r-' + r.id), obj: r, m,
+        at: m ? m.at : ((r.history && r.history.length) ? r.history[r.history.length - 1].at : null),
+        badge: unreadFor(r), wait: MT.thread ? MT.thread.unanswered(r) : false });
+    });
+    (state.jobs || []).forEach(j => {
+      const m = lastMsgOf(j);
+      rows.push({ key: 'j-' + j.id, name: j.title, ava: initialOf(j.title), color: avaColor('j-' + j.id), obj: j, m,
+        at: m ? m.at : (j.date || ''),
+        sub: [j.time, j.from && j.to ? j.from + ' → ' + j.to : ''].filter(Boolean).join(' · '),
+        badge: unreadFor(j), wait: false });
+    });
+    const pinned = rows.filter(x => x.key === 'pay');
+    const rest = rows.filter(x => x.key !== 'pay').sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
+    let list = pinned.concat(rest);
+    if (listFilter === 'waiting') list = list.filter(x => x.wait || x.badge);
+    const head = `<div class="chats-head"><div><h2>المحادثات</h2><p>${rows.length} محادثة${waitN ? ' · ' + waitN + ' بانتظار رد إبراهيم' : ''}</p></div></div>`;
+    const pill = waitN ? `<div class="chats-pill"><button type="button" class="wait-pill${listFilter === 'waiting' ? ' active' : ''}" data-act="lfilter">
+        <span class="wp-ico">${ic('clock')}</span><span class="wp-txt">بانتظار رد إبراهيم</span><b>${waitN}</b></button></div>` : '';
+    const body = list.length ? list.map(chatRow).join('') : `<div class="empty"><h3>ما في محادثات هون</h3><p>ارجع لكل المحادثات من الزر فوق.</p></div>`;
+    return `<div class="chats">${head}${pill}<div class="chatlist">${body}</div></div>`;
+  }
+  function reqSub(r) {
+    const st = (cfg.statuses.find(x => x.key === r.status) || {}).chip || r.status;
+    const wait = MT.thread && MT.thread.unanswered(r);
+    return `${r.id} · ${st}${wait ? ' · بانتظار رد إبراهيم' : ''}`;
+  }
+  function jobSub(j) {
+    const k = j.kind === 'arrival' ? 'استقبال' : j.kind === 'departure' ? 'توصيل' : j.kind === 'tour' ? 'جولة' : 'نقل';
+    return [j.time, k, j.driver].filter(Boolean).join(' · ');
+  }
+  function reqCards(r) {
+    const out = [];
+    if (MT.thread) {
+      const ot = MT.thread.offerTickHtml(r, role);
+      if (ot) out.push(ot);
+    }
+    if (r.status === 'confirmed' && MT.thread) {
+      const ticks = MT.thread.ticksHtml(r, role);
+      if (ticks) out.push(`<div class="syscard"><div class="sc-t">تأكيد الشغلة</div>${ticks}</div>`);
+      const text = (r.confirma && r.confirma.text) || MT.confirma.forRequest(r, state.jobs);
+      out.push(`<div class="syscard"><div class="sc-t">نص الكونفرما</div><pre class="conf-text" id="ct-${esc(r.id)}">${esc(text)}</pre>
+        <button type="button" class="btn btn-navy btn-mini" data-act="copy-text" data-id="${esc(r.id)}" style="margin-top:6px">نسخ النص</button></div>`);
+    }
+    if (MT.thread) {
+      const pc = MT.thread.payCard(r, role);
+      if (pc) out.push(pc);
+    }
+    if (MT.thread && MT.thread.unanswered(r)) out.push(`<div class="chat-note">لسا ما ردّ إبراهيم على آخر رسالة</div>`);
+    return out.join('');
+  }
+  function jobCards(j) {
+    const bits = [];
+    if (j.date) bits.push(j.date);
+    if (j.time) bits.push(j.time);
+    if (j.from || j.to) bits.push((j.from || '') + ' → ' + (j.to || ''));
+    if (j.driver) bits.push('السائق ' + j.driver);
+    if (j.price) bits.push(j.price + ' €');
+    return `<div class="syscard"><div class="sc-t">تفاصيل الشغلة</div><p class="sc-p">${esc(bits.join(' · '))}</p></div>`;
+  }
+  function chatScreen(key) {
+    if (key === 'pay') {
+      const pt = payTotals();
+      return `<div class="chatscreen">
+        <div class="chat-top">
+          <a class="chat-back" href="#/" aria-label="رجوع">${backIc()}</a>
+          <span class="ava sm" style="background:#1E8E5A">€</span>
+          <span class="chat-ttl"><b>الدفعات · Ödeme</b><i>الدفعات اللي انقبضت عبر رابط الدفع</i></span>
+        </div>
+        <div class="paychat">${MT.thread.odemeView(role)}<p class="paychat-note">هون بس الدفعات اللي انقبضت عبر رابط الدفع. أي قبض نقدي أو تحويل بينحفظ بملف الطلب نفسه.</p></div>
+      </div>`;
+    }
+    const isJob = key.indexOf('j-') === 0;
+    const o = objForChat(key);
+    if (!o) return `<div class="empty"><h3>ما لقيت هالمحادثة</h3><p><a href="#/">رجوع للمحادثات</a></p></div>`;
+    const name = isJob ? o.title : (o.service || (o.client && o.client.name) || o.id);
+    return `<div class="chatscreen">
+      <div class="chat-top">
+        <a class="chat-back" href="#/" aria-label="رجوع">${backIc()}</a>
+        <span class="ava sm" style="background:${avaColor(key)}">${esc(initialOf(name))}</span>
+        <span class="chat-ttl"><b>${esc(name)}</b><i>${esc(isJob ? jobSub(o) : reqSub(o))}</i></span>
+        <button type="button" class="chat-info" ${isJob ? `data-act="open-job" data-id="${esc(o.id)}"` : `data-act="open" data-id="${esc(o.id)}"`}>تفاصيل</button>
+      </div>
+      ${MT.thread.html(o, isJob ? 'job' : 'req', role, { ctx: isJob ? 'jc' : 'cc', hideHead: true, extra: isJob ? jobCards(o) : reqCards(o) })}
+    </div>`;
   }
 
   /* ---------- request sheet ---------- */
@@ -497,7 +662,8 @@
       const act = t.dataset.act, id = t.dataset.id;
       const r = id ? byId(id) : null;
 
-      if (act === 'filter') { filter = t.dataset.key; render(); }
+      if (act === 'lfilter') { listFilter = listFilter === 'waiting' ? 'all' : 'waiting'; render(); }
+      else if (act === 'filter') { filter = t.dataset.key; render(); }
       else if (act === 'open' || act === 'goto') {
         if (act === 'goto') { $('#alerts').hidden = true; tab = 'talabat'; location.hash = '#/talabat'; render(); }
         openSheet(id);
@@ -614,11 +780,25 @@
   /* ---------- router ---------- */
   function route() {
     const h = (location.hash || '').replace(/^#\/?/, '');
-    const [seg, id] = h.split('/');
-    if (['talabat', 'talab', 'confirma', 'odeme', 'gunluk'].includes(seg)) {
-      tab = seg === 'talab' ? 'talabat' : seg; render();
-      if (id) openSheet(id);
+    const [seg] = h.split('/');
+    const key = chatKeyFromHash();
+    if (key) {
+      const o = objForChat(key);
+      if (o && MT.thread) {
+        const n = unreadFor(o);
+        MT.thread.markSeen(o, role);
+        if (n) save();
+      }
+      render();
+      const log = document.querySelector('.chat-log');
+      if (log) log.scrollTop = log.scrollHeight;
+      window.scrollTo(0, 0);
+      return;
     }
+    if (seg === 'odeme') { location.hash = '#/c/pay'; return; }
+    if (['talabat', 'confirma', 'gunluk'].includes(seg)) tab = seg;
+    render();
+    window.scrollTo(0, 0);
   }
 
   /* ---------- bridge for thread.js ---------- */

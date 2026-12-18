@@ -230,14 +230,15 @@
     const list = ((obj && obj.thread) || []).slice().sort((a, b) => new Date(a.at) - new Date(b.at));
     const nw = newEditsFor(obj, role);
     const last = list.length ? list[list.length - 1].at : null;
-    return `<div class="chat" data-chat="${esc(obj.id)}" data-ctx="${ctx}" data-owner="${kind}" data-id="${esc(obj.id)}">
-      <div class="chat-head">
+    const head = opts.hideHead ? '' : `<div class="chat-head">
         <b>${svg('note')} المحادثة</b>
-        <span class="chat-meta">${count(list.length, 'رسالة', 'رسالتين', 'رسائل')}${last ? ` · آخرها ${esc(ago(last))}` : ''}${nw ? ` · <i class="chat-new">${nw} تعديل جديد</i>` : ''}</span>
-      </div>
+        <span class="chat-meta">${count(list.length, 'رسالة', 'رسالتين', 'رسائل')}${last ? ' · آخرها ' + esc(ago(last)) : ''}${nw ? ' · <i class="chat-new">' + nw + ' تعديل جديد</i>' : ''}</span>
+      </div>`;
+    return `<div class="chat" data-chat="${esc(obj.id)}" data-ctx="${ctx}" data-owner="${kind}" data-id="${esc(obj.id)}">
+      ${head}
       <div class="chat-log" data-chatlog="${esc(obj.id)}" data-ctx="${ctx}">${list.length
         ? list.map(m => bubbleHtml(obj, kind, m, role, opts.editing === m.id, ctx)).join('')
-        : '<div class="chat-empty">ما في رسائل بعد — اكتب أول رسالة، والتاني بيرد بنفس الخيط.</div>'}</div>
+        : '<div class="chat-empty">ما في رسائل بعد — اكتب أول رسالة، والتاني بيرد بنفس الخيط.</div>'}${opts.extra || ''}</div>
       <form class="chat-compose" data-tact="compose" ${C} data-owner="${kind}" data-id="${esc(obj.id)}" autocomplete="off">
         <textarea name="text" rows="2" placeholder="اكتب رسالة… (بتنحفظ بالمحادثة، وتنعدل بأي وقت)"></textarea>
         <div class="chat-row">
@@ -326,6 +327,29 @@
       ${(p.receipt && !p.receipt.movedToLinkPayment) ? `<div class="pay-row" style="margin-top:10px"><span class="k">قبض خارج الرابط</span>${p.receipt.img ? `<img class="thumb" src="${esc(p.receipt.img)}" alt="" />` : ''}<span class="v">${esc(p.receipt.label || '')}</span></div>
         <div class="pay-note" style="margin-top:4px">هاد القبض نقدي/تحويل — بينحفظ بملف الطلب وبس، وما بينعرض بصفحة Ödeme.</div>` : ''}
       ${p.confirmation ? `<div class="pay-row" style="margin-top:10px"><span class="k">تأكيد الحجز</span>${p.confirmation.img ? `<img class="thumb" src="${esc(p.confirmation.img)}" alt="" />` : ''}<span class="v">${esc(p.confirmation.label)}</span></div>` : ''}`;
+  }
+
+  /* ---------- payment card inside a chat ---------- */
+  function payCard(r, role) {
+    const list = linkPayments(r);
+    const exp = expectedTotal(r);
+    if (!list.length) return '';
+    const rec = received(r), rem = remaining(r);
+    let run = 0;
+    const rows = list.map(li => {
+      run += Number(li.amount) || 0;
+      const after = Math.max(0, exp - run);
+      const name = r.service || (r.client && r.client.name) || r.id;
+      return `<button type="button" class="prow" data-tact="pay-open" data-id="${esc(r.id)}" data-pay="${esc(li.id)}">
+        <span class="nm">${esc(name)}</span><span class="pd">${esc(money(li.amount))}</span><span class="rm${after ? '' : ' done'}">${esc(money(after))}</span>
+      </button>`;
+    }).join('');
+    return `<div class="syscard paycard">
+      <div class="sc-t">الدفع عبر رابط الدفع</div>
+      <div class="payline"><span>المقبوض <b>${esc(money(rec))}</b></span><span class="sep">·</span><span>الباقي <b>${esc(money(rem))}</b></span></div>
+      ${rows}
+      <button type="button" class="btn btn-ghost btn-mini" data-act="open" data-id="${esc(r.id)}" style="margin-top:8px">${list.length ? 'الدفعات والفاتورة' : 'إضافة دفعة مقبوضة'}</button>
+    </div>`;
   }
 
   /* ---------- Ödeme tab: one line on top, one row per payment ---------- */
@@ -907,7 +931,7 @@
     migrate, html, markSeen, pushSystem, newEditsFor, editChip, lastEdit, chip,
     paySection, odemeView, payPending, openPayView, closePayView,
     unanswered, waitingCount, ticksHtml, needsHotel, needsCar, postJob, hasJobPost, jobPost, expectedTotal, received, remaining, linkPayments,
-    offerTickHtml, setOfferTick, hasPrice,
+    offerTickHtml, setOfferTick, hasPrice, payCard,
     money, readImage
   };
 })();
