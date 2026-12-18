@@ -4,80 +4,442 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f1b33">
-<title>راديسون بلو شيشلي — صور الفندق | Majed Travel</title>
-<meta name="description" content="راديسون بلو شيشلي — صور الفندق من جوّا: ستاندرد واللوبي والفطور ومرافق الفندق. تقييم قوقل 4.7 من 17,628. Majed Travel، إسطنبول.">
+<title>راديسون بلو شيشلي — طلب حجز | Majed Travel</title>
+<meta name="description" content="راديسون بلو هوتيل إسطنبول شيشلي — صور الفندق، تفاصيل الإقامة ونموذج طلب حجز يصل إلى ماجد ترافل عبر واتساب.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../assets/logo.png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+.lang-switch{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+.lang-switch button{border:1px solid var(--line);background:#fff;color:var(--mut);font:700 12px Cairo, sans-serif;border-radius:999px;padding:5px 10px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.en-name{direction:ltr;text-align:right;unicode-bidi:isolate}
+.intro-note{margin:10px 0;color:var(--mut);font-size:14px}
+.loc-button{margin-top:10px}
+.booking{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);padding:18px;box-shadow:0 12px 30px rgba(15,27,51,.08)}
+.booking-grid{display:grid;grid-template-columns:1fr;gap:13px}
+@media(min-width:650px){.booking-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-grid .wide{grid-column:1/-1}}
+.field{min-width:0;display:flex;flex-direction:column;gap:5px}
+.field label,.field legend{font-size:13px;font-weight:800;color:var(--navy)}
+.field input,.field select{width:100%;min-height:46px;padding:9px 11px;border:1px solid #cfd4dd;border-radius:11px;background:#fff;color:var(--ink);font:600 15px Cairo,system-ui,sans-serif}
+.field input:focus,.field select:focus{outline:3px solid rgba(226,187,115,.38);border-color:var(--gd)}
+.field input::placeholder{color:#8b93a1;font-weight:500}
+.fieldset{margin:0;padding:0;border:0}
+.choice-row{display:flex;gap:9px;flex-wrap:wrap}
+.choice{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;min-height:44px;font-size:14px;color:var(--ink);cursor:pointer}
+.choice input{width:17px;min-height:17px;margin:0;accent-color:var(--navy)}
+.child-ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:6px}
+.age-field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.age-field select{min-height:42px;border:1px solid #cfd4dd;border-radius:10px;background:white;padding:8px;font:600 14px Cairo,system-ui,sans-serif}
+.helper{margin:0;color:var(--mut);font-size:12px;line-height:1.55}
+.submit-request{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:13px;background:var(--wa);color:#fff;font:800 16px Cairo,system-ui,sans-serif;box-shadow:0 10px 22px rgba(15,138,71,.19);cursor:pointer}
+.submit-request:hover{filter:brightness(.96)}
+.field-label{font-size:13px;font-weight:800;color:var(--navy)}
+.price-card{margin-top:15px;padding:13px 14px;background:#fdf7e8;border:1px solid #ead6aa;border-radius:13px;color:var(--ink)}
+#price-summary[hidden]{display:none}
+.price-state{margin:0 0 8px;font-weight:800;color:var(--navy);font-size:14px}
+.nightly-breakdown{display:grid;gap:5px;color:var(--mut);font-size:13px}
+.price-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:9px;border-top:1px solid #ddc68c;font-weight:800;color:var(--navy)}
+.price-value{font-size:23px;direction:ltr;unicode-bidi:isolate;color:var(--gd);white-space:nowrap}
+[dir="ltr"] .price-card{direction:ltr}
+[dir="ltr"] .price-line,[dir="ltr"] .price-total-row{flex-direction:row}
+[dir="ltr"] .field-label{text-align:left}
+.form-feedback{min-height:1.5em;margin:8px 0 0;color:#9a3e29;font-size:13px;font-weight:700}
+.form-privacy{margin:10px 0 0;color:var(--mut);font-size:12px;text-align:center}
+.booking,.sec{scroll-margin-top:76px}
+.terms{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.terms li{position:relative;padding:11px 40px 11px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:14px}
+.terms li::before{content:"✓";position:absolute;right:13px;top:9px;color:var(--gd);font-weight:900;font-size:16px}
+[dir="ltr"] .terms li{padding:11px 12px 11px 40px}
+[dir="ltr"] .terms li::before{right:auto;left:13px}
+[dir="ltr"] .topbar{direction:ltr}
+[dir="ltr"] .lang-switch{margin-inline-start:auto}
+[dir="ltr"] .h-head,[dir="ltr"] .h-head .en-name{text-align:left}
+[dir="ltr"] .addr{direction:ltr;text-align:left}
+[dir="ltr"] .booking{direction:ltr}
+[dir="ltr"] .field label,[dir="ltr"] .field legend{text-align:left}
+[dir="ltr"] .field input,[dir="ltr"] .field select,[dir="ltr"] .age-field select{direction:ltr;text-align:left}
+[dir="ltr"] .choice-row{direction:ltr}
+[dir="ltr"] .form-privacy{text-align:left}
+@media(max-width:420px){.booking{padding:14px}.h-head h1{font-size:24px}.lang-switch button{padding:4px 8px}}
+</style>
 </head>
 <body>
 <div class="frame" aria-hidden="true"></div>
 <div class="wrap">
   <header class="topbar">
-    <a class='back' href='../'>→ رجوع</a>
-    <span class="tb-name">راديسون بلو شيشلي</span>
+    <a class="back" href="../" data-ar="→ رجوع" data-en="← Back">→ رجوع</a>
+    <span class="tb-name" data-ar="راديسون بلو شيشلي" data-en="Radisson Blu Şişli">راديسون بلو شيشلي</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
-  <div class="h-head">
-    <p class="kicker">شيشلي · إسطنبول</p>
-    <h1>راديسون بلو شيشلي</h1>
-    <p class="en">Radisson Blu Hotel, Istanbul Sisli</p>
-    <div class="h-meta">
-      <a class="rate" href="https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Hotel+Istanbul+Sisli" target="_blank" rel="noopener">★ 4.7 <i>17,628 تقييم على قوقل</i></a>
-    </div>
-    <p class="addr" dir="ltr">19 Mayıs Cd. No: 2, Şişli / İstanbul</p>
-  </div>
+  <main>
+    <section class="h-head" aria-labelledby="hotel-title">
+      <p class="kicker" data-ar="شيشلي · إسطنبول" data-en="Şişli · Istanbul">شيشلي · إسطنبول</p>
+      <h1 id="hotel-title" data-ar="راديسون بلو شيشلي" data-en="Radisson Blu Şişli">راديسون بلو شيشلي</h1>
+      <p class="en en-name">Radisson Blu Hotel, Istanbul Şişli</p>
+      <p class="addr" dir="ltr">19 Mayıs Cd. No: 2, Şişli / İstanbul</p>
+      <p class="intro-note" data-ar="اطلب تفاصيل الإقامة، وسنؤكد التوفر قبل تثبيت الحجز." data-en="Send a stay request. Availability will be confirmed before any booking is finalized.">اطلب تفاصيل الإقامة، وسنؤكد التوفر قبل تثبيت الحجز.</p>
+      <a class="btn btn-map loc-button" href="https://www.google.com/maps/search/?api=1&amp;query=Radisson+Blu+Hotel+Istanbul+Sisli" target="_blank" rel="noopener" data-ar="افتح الموقع على قوقل مابس" data-en="Open location in Google Maps">افتح الموقع على قوقل مابس</a>
+    </section>
 
-  <div class="gal-hero">
+    <div class="gal-hero">
       <button type="button" data-lb="../media/radisson-blu-sisli/01.webp">
-        <img src="../media/radisson-blu-sisli/01.webp" alt="راديسون بلو شيشلي — صورة 1">
+        <img src="../media/radisson-blu-sisli/01.webp" alt="راديسون بلو شيشلي — غرفة" loading="eager">
       </button>
-  </div>
-  <p class="vcap"><span>صور الغرفة — ستاندرد</span><span class="en" dir="ltr">Standard Room</span></p>
-  <p class="note">فندق 5 نجوم في منطقة شيشلي على شارع 19 مايس، قريب من مراكز التسوق والأعمال. غرف واسعة 34 م²، فطور بوفيه، سبا ونادٍ رياضي ومسبح، ومطعم وبار.</p>
+    </div>
 
-  <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Hotel+Istanbul+Sisli" target="_blank" rel="noopener">📍 افتح الموقع على قوقل مابس</a>
+    <section aria-labelledby="request-title">
+      <h2 id="request-title" class="sec" data-ar="نموذج طلب الحجز" data-en="Booking request">نموذج طلب الحجز</h2>
+      <form id="booking-form" class="booking" novalidate>
+        <div class="booking-grid">
+          <div class="field">
+            <label for="arrival" data-ar="تاريخ الوصول" data-en="Arrival date">تاريخ الوصول</label>
+            <input id="arrival" name="arrival" type="date" required>
+          </div>
+          <div class="field">
+            <label for="departure" data-ar="تاريخ المغادرة" data-en="Departure date">تاريخ المغادرة</label>
+            <input id="departure" name="departure" type="date" required>
+          </div>
+          <div class="field">
+            <label for="rooms" data-ar="عدد الغرف" data-en="Number of rooms">عدد الغرف</label>
+            <input id="rooms" name="rooms" type="number" min="1" step="1" inputmode="numeric" required placeholder="—">
+          </div>
+          <div class="field">
+            <label for="adults" data-ar="عدد الكبار" data-en="Number of adults">عدد الكبار</label>
+            <input id="adults" name="adults" type="number" min="1" step="1" inputmode="numeric" required placeholder="—">
+          </div>
+          <div class="field">
+            <label for="children" data-ar="عدد الأطفال" data-en="Number of children">عدد الأطفال</label>
+            <input id="children" name="children" type="number" min="0" step="1" inputmode="numeric" value="0" required>
+          </div>
+          <div class="field">
+            <label for="room-type" data-ar="نوع الغرفة أو الجناح" data-en="Room or suite type">نوع الغرفة أو الجناح</label>
+            <select id="room-type" name="room-type" required>
+              <option value="" data-ar="اختر الفئة" data-en="Choose a category">اختر الفئة</option>
+              <option value="Standard (Atrium View) Room" data-rate-id="standard_atrium" data-ar="Standard (Atrium View) Room" data-en="Standard (Atrium View) Room">Standard (Atrium View) Room</option>
+              <option value="Premium City View Room" data-rate-id="premium_city_view" data-ar="Premium City View Room" data-en="Premium City View Room">Premium City View Room</option>
+              <option value="Executive Room" data-rate-id="executive" data-ar="Executive Room" data-en="Executive Room">Executive Room</option>
+              <option value="Junior Suite King Bed Room" data-rate-id="junior_suite" data-ar="Junior Suite King Bed Room" data-en="Junior Suite King Bed Room">Junior Suite King Bed Room</option>
+              <option value="Panoramic Suite King Bed Room" data-rate-id="panoramic_suite" data-ar="Panoramic Suite King Bed Room" data-en="Panoramic Suite King Bed Room">Panoramic Suite King Bed Room</option>
+              <option value="Suite Room (1+1)" data-rate-id="suite_1_1" data-ar="Suite Room (1+1)" data-en="Suite Room (1+1)">Suite Room (1+1)</option>
+              <option value="Superior Suite Room (1+1)" data-rate-id="superior_suite_1_1" data-ar="Superior Suite Room (1+1)" data-en="Superior Suite Room (1+1)">Superior Suite Room (1+1)</option>
+            </select>
+          </div>
+          <div class="field wide" id="children-age-field">
+            <label for="child-age-1" data-ar="أعمار الأطفال" data-en="Children’s ages">أعمار الأطفال</label>
+            <div id="children-ages" class="child-ages" aria-live="polite"></div>
+            <p class="helper" data-ar="اكتب عمر كل طفل كما سيكون عند الوصول." data-en="Enter each child’s age at arrival.">اكتب عمر كل طفل كما سيكون عند الوصول.</p>
+          </div>
+          <fieldset class="field fieldset wide">
+            <legend data-ar="الفطور" data-en="Breakfast">الفطور</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="breakfast" value="with" required><span data-ar="مع الفطور" data-en="With breakfast">مع الفطور</span></label>
+              <label class="choice"><input type="radio" name="breakfast" value="without" required><span data-ar="بدون فطور" data-en="Without breakfast">بدون فطور</span></label>
+            </div>
+          </fieldset>
+          <div class="field wide">
+            <span class="field-label" data-ar="الغرف المتصلة" data-en="Connecting rooms">الغرف المتصلة</span>
+            <label class="choice"><input id="connecting-rooms" type="checkbox" name="connecting-rooms"><span data-ar="أطلب غرفاً متصلة" data-en="Request connecting rooms">أطلب غرفاً متصلة</span></label>
+          </div>
+        </div>
+        <div id="price-summary" class="price-card" hidden aria-live="polite">
+          <p id="price-state" class="price-state"></p>
+          <div id="nightly-breakdown" class="nightly-breakdown"></div>
+          <div id="price-total-row" class="price-total-row" hidden>
+            <span data-ar="إجمالي الإقامة" data-en="Stay total">إجمالي الإقامة</span>
+            <strong id="price-total" class="price-value"></strong>
+          </div>
+        </div>
+        <button id="submit-request" class="submit-request" type="submit" data-ar="أرسل طلب الحجز على واتساب" data-en="Send booking request on WhatsApp">أرسل طلب الحجز على واتساب</button>
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        <p class="form-privacy" data-ar="لن يُرسل الطلب إلا بعد ضغط الزر، وسيفتح واتساب برسالة جاهزة للمراجعة." data-en="Nothing is sent until you press the button. WhatsApp will open with the request for you to review.">لن يُرسل الطلب إلا بعد ضغط الزر، وسيفتح واتساب برسالة جاهزة للمراجعة.</p>
+      </form>
+    </section>
 
-  <h2 class="sec">صور الغرفة</h2>
-  <p class="gal-sub">ستاندرد: سرير كينغ أو سريران منفصلان، والحمّام</p>
-  <div class="gal">
-      <button type="button" data-lb="../media/radisson-blu-sisli/02.webp">
-        <img src="../media/radisson-blu-sisli/02.webp" alt="راديسون بلو شيشلي — صورة 2">
-      </button>
-      <button type="button" data-lb="../media/radisson-blu-sisli/03.webp">
-        <img src="../media/radisson-blu-sisli/03.webp" alt="راديسون بلو شيشلي — صورة 3">
-      </button>
-      <button type="button" data-lb="../media/radisson-blu-sisli/04.webp">
-        <img src="../media/radisson-blu-sisli/04.webp" alt="راديسون بلو شيشلي — صورة 4">
-      </button>
-  </div>
+    <section aria-labelledby="terms-title">
+      <h2 id="terms-title" class="sec" data-ar="الشروط والسياسات" data-en="Terms and policies">الشروط والسياسات</h2>
+      <ul class="terms">
+        <li data-ar="الأسعار شاملة الضريبة، والفطور حسب الباقة اللي بتختارها." data-en="Rates include tax; breakfast depends on the package you choose.">الأسعار شاملة الضريبة، والفطور حسب الباقة اللي بتختارها.</li>
+        <li data-ar="جميع الحجوزات قابلة للإلغاء. تُؤكَّد مهلة الإلغاء مع الفندق قبل تثبيت الحجز." data-en="All bookings are cancellable. The cancellation deadline is confirmed with the hotel before the booking is finalized.">جميع الحجوزات قابلة للإلغاء. تُؤكَّد مهلة الإلغاء مع الفندق قبل تثبيت الحجز.</li>
+        <li data-ar="عرض ديسمبر: إقامة أربع ليالٍ ودفع ثلاث ليالٍ على جميع فئات السويت، بعد تأكيد التوفر من الفندق." data-en="December offer: stay four nights and pay for three on all suite categories, subject to hotel availability confirmation.">عرض ديسمبر: إقامة أربع ليالٍ ودفع ثلاث ليالٍ على جميع فئات السويت، بعد تأكيد التوفر من الفندق.</li>
+        <li data-ar="الضيف الثالث بعمر ١٢ سنة أو أكثر يحتاج إلى سرير إضافي." data-en="A third guest aged 12 or older requires an extra bed.">الضيف الثالث بعمر ١٢ سنة أو أكثر يحتاج إلى سرير إضافي.</li>
+        <li data-ar="يُصنَّف الطفل بعمر ٧ إلى ١١ سنة ضمن فئة الأطفال." data-en="Children aged 7 to 11 are listed as children.">يُصنَّف الطفل بعمر ٧ إلى ١١ سنة ضمن فئة الأطفال.</li>
+        <li data-ar="يمكن تسجيل طفلين من عمر ٠ إلى ٦ سنوات في الغرفة نفسها." data-en="Two children aged 0 to 6 may be listed in the same room.">يمكن تسجيل طفلين من عمر ٠ إلى ٦ سنوات في الغرفة نفسها.</li>
+        <li data-ar="الغرف المتصلة تُطلب مسبقاً ويُؤكَّد توفرها من الفندق." data-en="Connecting rooms can be requested in advance; the hotel confirms availability.">الغرف المتصلة تُطلب مسبقاً ويُؤكَّد توفرها من الفندق.</li>
+        <li data-ar="دخول اللاونج متاح لفئتي Executive وSuite." data-en="Lounge access is included for Executive and Suite categories.">دخول اللاونج متاح لفئتي Executive وSuite.</li>
+        <li data-ar="يُؤكَّد التوفر من الفندق قبل الحجز." data-en="Availability is confirmed by the hotel before booking.">يُؤكَّد التوفر من الفندق قبل الحجز.</li>
+      </ul>
+    </section>
 
-  <h2 class="sec">اللوبي والفطور</h2>
-  <div class="gal">
-      <button type="button" data-lb="../media/radisson-blu-sisli/05.webp">
-        <img src="../media/radisson-blu-sisli/05.webp" alt="راديسون بلو شيشلي — صورة 5">
-      </button>
-      <button type="button" data-lb="../media/radisson-blu-sisli/06.webp">
-        <img src="../media/radisson-blu-sisli/06.webp" alt="راديسون بلو شيشلي — صورة 6">
-      </button>
-  </div>
+    <section aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="sec" data-ar="صور الغرف والفندق" data-en="Room and hotel photos">صور الغرف والفندق</h2>
+      <p class="gal-sub" data-ar="صور الغرفة والحمّام واللوبي والفطور وخارج الفندق" data-en="Room, bathroom, lobby, breakfast, and exterior">صور الغرفة والحمّام واللوبي والفطور وخارج الفندق</p>
+      <div class="gal room">
+        <button type="button" data-lb="../media/radisson-blu-sisli/02.webp"><img src="../media/radisson-blu-sisli/02.webp" alt="راديسون بلو شيشلي — غرفة" loading="lazy"></button>
+        <button type="button" data-lb="../media/radisson-blu-sisli/03.webp"><img src="../media/radisson-blu-sisli/03.webp" alt="راديسون بلو شيشلي — غرفة" loading="lazy"></button>
+        <button type="button" data-lb="../media/radisson-blu-sisli/04.webp"><img src="../media/radisson-blu-sisli/04.webp" alt="راديسون بلو شيشلي — حمّام" loading="lazy"></button>
+      </div>
+      <h3 class="sec" data-ar="اللوبي والفطور" data-en="Lobby and breakfast">اللوبي والفطور</h3>
+      <div class="gal">
+        <button type="button" data-lb="../media/radisson-blu-sisli/05.webp"><img src="../media/radisson-blu-sisli/05.webp" alt="راديسون بلو شيشلي — اللوبي" loading="lazy"></button>
+        <button type="button" data-lb="../media/radisson-blu-sisli/06.webp"><img src="../media/radisson-blu-sisli/06.webp" alt="راديسون بلو شيشلي — مطعم الفطور" loading="lazy"></button>
+      </div>
+      <h3 class="sec" data-ar="خارج الفندق" data-en="Hotel exterior">خارج الفندق</h3>
+      <div class="gal one">
+        <button type="button" data-lb="../media/radisson-blu-sisli/07.webp"><img src="../media/radisson-blu-sisli/07.webp" alt="راديسون بلو شيشلي — واجهة الفندق" loading="lazy"></button>
+      </div>
+    </section>
+  </main>
 
-  <h2 class="sec">خارج الفندق</h2>
-  <div class="gal one">
-      <button type="button" data-lb="../media/radisson-blu-sisli/07.webp">
-        <img src="../media/radisson-blu-sisli/07.webp" alt="راديسون بلو شيشلي — صورة 7">
-      </button>
-  </div>
-
-  <a class="btn btn-wa" href="https://wa.me/905411459996" target="_blank" rel="noopener">اسأل عن الفندق على واتساب</a>
-
-<footer class="foot">
-  <img src="../assets/logo.png" alt="Majed Travel">
-  <p>Majed Travel — إسطنبول</p>
-  <p><a href="https://wa.me/905411459996">واتساب</a> · <a href="https://www.majedtour.com/">majedtour.com</a></p>
-</footer>
+  <a class="btn btn-wa" href="https://wa.me/905411459996" target="_blank" rel="noopener" data-ar="اسأل عن الفندق على واتساب" data-en="Ask about the hotel on WhatsApp">اسأل عن الفندق على واتساب</a>
+  <footer class="foot">
+    <img src="../assets/logo.png" alt="Majed Travel">
+    <p>Majed Travel — إسطنبول</p>
+    <p><a href="https://wa.me/905411459996" data-ar="واتساب" data-en="WhatsApp">واتساب</a> · <a href="https://www.majedtour.com/">majedtour.com</a></p>
+  </footer>
 </div>
 <div id="lb" class="lb"><button type="button" aria-label="إغلاق">×</button><img alt=""></div>
 <script src="../assets/app.js"></script>
+<script>
+window.RADISSON_PRICES = {"currency":"EUR","periods":[{"id":"dec_18_27","start":"2026-12-18","end":"2026-12-27","categories":{"standard_atrium":{"singleBB":156,"singleRO":138,"doubleBB":174,"doubleRO":138},"premium_city_view":{"singleBB":168,"singleRO":150,"doubleBB":186,"doubleRO":150},"executive":{"singleBB":192,"singleRO":174,"doubleBB":210,"doubleRO":174},"junior_suite":{"singleBB":216,"singleRO":198,"doubleBB":234,"doubleRO":198},"panoramic_suite":{"singleBB":240,"singleRO":222,"doubleBB":258,"doubleRO":222},"suite_1_1":{"singleBB":264,"singleRO":246,"doubleBB":282,"doubleRO":246},"superior_suite_1_1":{"singleBB":276,"singleRO":258,"doubleBB":294,"doubleRO":258}}},{"id":"dec_28_jan_01","start":"2026-12-28","end":"2027-01-01","categories":{"standard_atrium":{"singleBB":204,"singleRO":186,"doubleBB":222,"doubleRO":186},"premium_city_view":{"singleBB":216,"singleRO":198,"doubleBB":234,"doubleRO":198},"executive":{"singleBB":240,"singleRO":222,"doubleBB":258,"doubleRO":222},"junior_suite":{"singleBB":264,"singleRO":246,"doubleBB":282,"doubleRO":246},"panoramic_suite":{"singleBB":288,"singleRO":270,"doubleBB":306,"doubleRO":270},"suite_1_1":{"singleBB":312,"singleRO":294,"doubleBB":330,"doubleRO":294},"superior_suite_1_1":{"singleBB":324,"singleRO":306,"doubleBB":342,"doubleRO":306}}},{"id":"jan_02_10","start":"2027-01-02","end":"2027-01-10","categories":{"standard_atrium":{"singleBB":156,"singleRO":138,"doubleBB":174,"doubleRO":138},"premium_city_view":{"singleBB":168,"singleRO":150,"doubleBB":186,"doubleRO":150},"executive":{"singleBB":192,"singleRO":174,"doubleBB":210,"doubleRO":174},"junior_suite":{"singleBB":216,"singleRO":198,"doubleBB":234,"doubleRO":198},"panoramic_suite":{"singleBB":240,"singleRO":222,"doubleBB":258,"doubleRO":222},"suite_1_1":{"singleBB":264,"singleRO":246,"doubleBB":282,"doubleRO":246},"superior_suite_1_1":{"singleBB":276,"singleRO":258,"doubleBB":294,"doubleRO":258}}},{"id":"jan_14_31","start":"2027-01-14","end":"2027-01-31","categories":{"standard_atrium":{"singleBB":156,"singleRO":138,"doubleBB":174,"doubleRO":138},"premium_city_view":{"singleBB":168,"singleRO":150,"doubleBB":186,"doubleRO":150},"executive":{"singleBB":192,"singleRO":174,"doubleBB":210,"doubleRO":174},"junior_suite":{"singleBB":216,"singleRO":198,"doubleBB":234,"doubleRO":198},"panoramic_suite":{"singleBB":240,"singleRO":222,"doubleBB":258,"doubleRO":222},"suite_1_1":{"singleBB":264,"singleRO":246,"doubleBB":282,"doubleRO":246},"superior_suite_1_1":{"singleBB":276,"singleRO":258,"doubleBB":294,"doubleRO":258}}}]};
+(() => {
+  const root = document.documentElement;
+  let lang = 'ar';
+  const form = document.getElementById('booking-form');
+  const arrival = document.getElementById('arrival');
+  const departure = document.getElementById('departure');
+  const rooms = document.getElementById('rooms');
+  const adults = document.getElementById('adults');
+  const children = document.getElementById('children');
+  const ages = document.getElementById('children-ages');
+  const feedback = document.getElementById('form-feedback');
+  const priceSummary = document.getElementById('price-summary');
+  const priceState = document.getElementById('price-state');
+  const nightlyBreakdown = document.getElementById('nightly-breakdown');
+  const priceTotalRow = document.getElementById('price-total-row');
+  const priceTotal = document.getElementById('price-total');
+  const submitButton = document.getElementById('submit-request');
+  const connectedRooms = document.getElementById('connecting-rooms');
+  const childLabel = {ar:'عمر الطفل',en:'Child age'};
+  const chooseAge = {ar:'اختر العمر',en:'Choose age'};
+  const words = {
+    ar:{error:'أكمل الحقول المطلوبة، وتأكد أن تاريخ المغادرة بعد تاريخ الوصول.',arrival:'تاريخ الوصول',departure:'تاريخ المغادرة',rooms:'عدد الغرف',adults:'عدد الكبار',children:'عدد الأطفال',childAges:'أعمار الأطفال',room:'نوع الغرفة',breakfast:'الفطور',with:'مع الفطور',without:'بدون فطور',nights:'ليالٍ',night:'ليلة',noChildren:'لا يوجد',available:'السعر حسب تفاصيل الإقامة',quote:'اطلب عرض سعر',quoteHelp:'أرسل تفاصيل الإقامة إلى ماجد لتأكيد السعر والتوفر.',total:'إجمالي الإقامة',perNight:'في الليلة',defaultButton:'أرسل طلب الحجز على واتساب',quoteButton:'أرسل طلب عرض السعر على واتساب',priceButton:'أرسل الطلب والسعر على واتساب',request:'أرجو إرسال عرض سعر حسب التفاصيل أعلاه.',connection:'غرف متصلة: نعم',noConnection:'غرف متصلة: لا',ask:'سيتم تأكيد التوفر والشروط قبل الحجز.'},
+    en:{error:'Complete the required fields and make sure departure is after arrival.',arrival:'Arrival date',departure:'Departure date',rooms:'Rooms',adults:'Adults',children:'Children',childAges:'Children’s ages',room:'Room type',breakfast:'Breakfast',with:'With breakfast',without:'Without breakfast',nights:'nights',night:'night',noChildren:'None',available:'Price for this stay',quote:'Request a quote',quoteHelp:'Send your stay details to Majed to confirm price and availability.',total:'Stay total',perNight:'per night',defaultButton:'Send booking request on WhatsApp',quoteButton:'Request a quote on WhatsApp',priceButton:'Send request and price on WhatsApp',request:'Please send a quote for the details above.',connection:'Connecting rooms: Yes',noConnection:'Connecting rooms: No',ask:'Availability and terms will be confirmed before booking.'}
+  };
+  function t(key) { return words[lang][key]; }
+  function setLanguage(next) {
+    lang = next;
+    root.lang = next;
+    root.dir = next === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      const value = el.dataset[next];
+      if (el.tagName === 'OPTION') el.textContent = value;
+      else if (el.querySelector('input')) el.querySelector('span').textContent = value;
+      else el.textContent = value;
+    });
+    document.querySelectorAll('.lang-switch button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === next)));
+    document.getElementById('lb').querySelector('button').setAttribute('aria-label', next === 'ar' ? 'إغلاق' : 'Close');
+    renderChildAges();
+    feedback.textContent = '';
+    updatePriceSummary();
+  }
+  function renderChildAges() {
+    const prior = Array.from(ages.querySelectorAll('select')).map(select => select.value);
+    const count = Math.max(0, Math.min(20, Number.parseInt(children.value || '0', 10)));
+    ages.replaceChildren();
+    for (let i=0; i<count; i++) {
+      const wrap = document.createElement('label');
+      wrap.className = 'age-field';
+      wrap.htmlFor = `child-age-${i+1}`;
+      wrap.textContent = `${childLabel[lang]} ${i+1}`;
+      const select = document.createElement('select');
+      select.id = `child-age-${i+1}`;
+      select.name = `child-age-${i+1}`;
+      select.required = true;
+      select.setAttribute('aria-label', `${childLabel[lang]} ${i+1}`);
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = chooseAge[lang];
+      select.append(placeholder);
+      for (let age=0; age<=17; age++) {
+        const option = document.createElement('option');
+        option.value = String(age);
+        option.textContent = formatNumber(age);
+        select.append(option);
+      }
+      if (prior[i]) select.value = prior[i];
+      wrap.append(select);
+      ages.append(wrap);
+      select.addEventListener('change', updatePriceSummary);
+    }
+  }
+  function todayLocal() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  }
+  function nextDay(value) {
+    if (!value) return '';
+    const [y,m,d] = value.split('-').map(Number);
+    const date = new Date(Date.UTC(y,m-1,d+1));
+    return `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,'0')}-${String(date.getUTCDate()).padStart(2,'0')}`;
+  }
+  function daysBetween(a,b) {
+    const [ay,am,ad] = a.split('-').map(Number);
+    const [by,bm,bd] = b.split('-').map(Number);
+    return Math.round((Date.UTC(by,bm-1,bd)-Date.UTC(ay,am-1,ad))/86400000);
+  }
+  function dateString(date) {
+    const [y,m,d] = date.split('-');
+    const raw = lang === 'ar' ? `${d}/${m}/${y}` : `${m}/${d}/${y}`;
+    return lang === 'ar' ? raw.replace(/[0-9]/g,digit=>String.fromCharCode(digit.charCodeAt(0)+1584)) : raw;
+  }
+  function formatNumber(value) {
+    return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-IE',{maximumFractionDigits:0}).format(value);
+  }
+  function formatEuro(amount) {
+    const number = formatNumber(amount);
+    return lang === 'ar' ? `${number} €` : `€${number}`;
+  }
+  function isSuite(category) {
+    return ['junior_suite','panoramic_suite','suite_1_1','superior_suite_1_1'].includes(category);
+  }
+  function noPrice() { return {status:'quote'}; }
+  function calculatePrice() {
+    if (!arrival.value || !departure.value || !rooms.value || !adults.value || !document.getElementById('room-type').value || !form.querySelector('input[name="breakfast"]:checked')) return {status:'incomplete'};
+    if (departure.value <= arrival.value) return {status:'incomplete'};
+    const roomCount = Number(rooms.value);
+    const adultCount = Number(adults.value);
+    const childCount = Number(children.value || '0');
+    const category = document.getElementById('room-type').selectedOptions[0]?.dataset.rateId;
+    const board = form.querySelector('input[name="breakfast"]:checked').value === 'with' ? 'BB' : 'RO';
+    const nights = daysBetween(arrival.value,departure.value);
+    const nightDates = [];
+    for (let ms=Date.UTC(...arrival.value.split('-').map((n,i)=>i===1?Number(n)-1:Number(n))); ms<Date.UTC(...departure.value.split('-').map((n,i)=>i===1?Number(n)-1:Number(n))); ms+=86400000) nightDates.push(new Date(ms).toISOString().slice(0,10));
+    if (nightDates.some(date => !window.RADISSON_PRICES.periods.some(period => period.start <= date && date <= period.end))) return noPrice();
+    if (!roomCount || !adultCount || !category || nights < 1) return {status:'incomplete'};
+    if (childCount > 0) return noPrice();
+    if (adultCount < roomCount || adultCount > roomCount*2) return noPrice();
+    const hasDecemberNight = nightDates.some(date => date.startsWith('2026-12'));
+    if (isSuite(category) && hasDecemberNight && nights >= 4) return noPrice();
+    const singleRooms = roomCount*2-adultCount;
+    const doubleRooms = adultCount-roomCount;
+    const periods = window.RADISSON_PRICES.periods;
+    const byPeriod = new Map();
+    let total = 0;
+    for (let ms=Date.UTC(...arrival.value.split('-').map((n,i)=>i===1?Number(n)-1:Number(n))); ms<Date.UTC(...departure.value.split('-').map((n,i)=>i===1?Number(n)-1:Number(n))); ms+=86400000) {
+      const date = new Date(ms).toISOString().slice(0,10);
+      const period = periods.find(p => p.start <= date && date <= p.end);
+      if (!period) return noPrice();
+      const rates = period.categories[category];
+      if (!rates) return noPrice();
+      const single = rates[`single${board}`];
+      const double = rates[`double${board}`];
+      const connectionFee = connectedRooms.checked ? roomCount*18 : 0;
+      const perNight = singleRooms*single + doubleRooms*double + connectionFee;
+      total += perNight;
+      const group = byPeriod.get(period.id) || {period,nights:0,perNight,subtotal:0};
+      group.nights += 1;
+      group.subtotal += perNight;
+      byPeriod.set(period.id,group);
+    }
+    return {status:'priced',total,nights,groups:[...byPeriod.values()]};
+  }
+  function updatePriceSummary() {
+    const result = calculatePrice();
+    nightlyBreakdown.replaceChildren();
+    priceTotalRow.hidden = true;
+    priceSummary.hidden = true;
+    priceTotal.textContent = '';
+    submitButton.textContent = t('defaultButton');
+    if (result.status === 'incomplete') return result;
+    priceSummary.hidden = false;
+    if (result.status === 'quote') {
+      priceState.textContent = t('quote');
+      priceState.className = 'price-state quote-state';
+      priceTotal.textContent = '';
+      const note = document.createElement('p');
+      note.className = 'quote-help';
+      note.textContent = t('quoteHelp');
+      nightlyBreakdown.append(note);
+      submitButton.textContent = t('quoteButton');
+      return result;
+    }
+    priceState.textContent = t('available');
+    priceState.className = 'price-state';
+    for (const group of result.groups) {
+      const line = document.createElement('div');
+      line.className = 'price-line';
+      const detail = document.createElement('span');
+      detail.textContent = lang === 'ar' ? `${formatNumber(group.nights)} ليالٍ × ${formatEuro(group.perNight)} / ليلة` : `${formatNumber(group.nights)} nights × ${formatEuro(group.perNight)} / night`;
+      const subtotal = document.createElement('strong');
+      subtotal.textContent = group.nights === 1 ? '' : formatEuro(group.subtotal);
+      line.append(detail,subtotal);
+      nightlyBreakdown.append(line);
+    }
+    priceTotal.textContent = formatEuro(result.total);
+    priceTotalRow.hidden = false;
+    submitButton.textContent = t('priceButton');
+    return result;
+  }
+  const today = todayLocal();
+  arrival.min = today;
+  departure.min = today;
+  arrival.addEventListener('change', () => {
+    departure.min = nextDay(arrival.value) || today;
+    if (departure.value && departure.value <= arrival.value) departure.value = '';
+    updatePriceSummary();
+  });
+  departure.addEventListener('change',updatePriceSummary);
+  [rooms,adults,children,document.getElementById('room-type'),connectedRooms].forEach(el => {
+    el.addEventListener('input',() => { if(el===children) renderChildAges(); updatePriceSummary(); });
+    el.addEventListener('change',() => { if(el===children) renderChildAges(); updatePriceSummary(); });
+  });
+  form.querySelectorAll('input[name="breakfast"]').forEach(el => el.addEventListener('change',updatePriceSummary));
+  document.querySelectorAll('.lang-switch button').forEach(button => button.addEventListener('click',() => setLanguage(button.dataset.lang)));
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    feedback.textContent = '';
+    if (!form.reportValidity() || !arrival.value || !departure.value || departure.value <= arrival.value) {
+      feedback.textContent = words[lang].error;
+      return;
+    }
+    const result = updatePriceSummary();
+    const childAges = Array.from(ages.querySelectorAll('select')).map(select => select.value);
+    const roomOption = document.getElementById('room-type').selectedOptions[0];
+    const roomType = roomOption.dataset[lang];
+    const breakfast = form.querySelector('input[name="breakfast"]:checked').value === 'with' ? t('with') : t('without');
+    const lines = [
+      'طلب حجز — Radisson Blu Hotel, Istanbul Şişli',
+      `${words[lang].arrival}: ${dateString(arrival.value)}`,
+      `${words[lang].departure}: ${dateString(departure.value)}`,
+      `${lang==='ar'?'عدد الليالي':'Nights'}: ${formatNumber(daysBetween(arrival.value,departure.value))}`,
+      `${words[lang].rooms}: ${formatNumber(rooms.value)}`,
+      `${words[lang].adults}: ${formatNumber(adults.value)}`,
+      `${words[lang].children}: ${formatNumber(children.value)}`,
+      `${words[lang].childAges}: ${childAges.length ? childAges.map(age=>formatNumber(age)).join('، ') : words[lang].noChildren}`,
+      `${words[lang].room}: ${roomType}`,
+      `${words[lang].breakfast}: ${breakfast}`,
+      connectedRooms.checked ? words[lang].connection : words[lang].noConnection
+    ];
+    if (result.status === 'priced') {
+      lines.push(`${words[lang].perNight}: ${result.groups.map(g=>formatEuro(g.perNight)).join(' / ')}`);
+      lines.push(`${words[lang].total}: ${formatEuro(result.total)}`);
+    } else {
+      lines.push(words[lang].request);
+    }
+    lines.push(words[lang].ask);
+    window.location.href = `https://wa.me/905411459996?text=${encodeURIComponent(lines.join('\n'))}`;
+  });
+  renderChildAges();
+  updatePriceSummary();
+})();
+
+</script>
 </body>
 </html>
