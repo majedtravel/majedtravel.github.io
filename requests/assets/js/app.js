@@ -375,8 +375,73 @@
     const k = j.kind === 'arrival' ? 'استقبال' : j.kind === 'departure' ? 'توصيل' : j.kind === 'tour' ? 'جولة' : 'نقل';
     return [j.time, k, j.driver].filter(Boolean).join(' · ');
   }
+  /* ---------- hotel photo pages (videos/hotels) ---------- */
+  const HOTEL_PAGES = [
+    { page: 'wish-more-sisli', names: ['wish more', 'ويش مور'], variants: [
+      { page: 'wish-more-family', room: ['family', 'عائلية'] },
+      { page: 'wish-more-premium', room: ['premium', 'بريميوم'] }] },
+    { page: null, names: ['anthill', 'انتهل'], variants: [
+      { page: 'anthill-city-view', room: ['city', 'مدينة'] },
+      { page: 'anthill-sea-view', room: ['sea', 'بحر'] }] },
+    { page: 'cvk-park-bosphorus', names: ['cvk'], variants: [
+      { page: 'cvk-terrace-suite', room: ['terrace', 'تراس'] }] },
+    { page: 'doubletree-oldtown', names: ['doubletree', 'دبل تري'] },
+    { page: 'sofitel-taksim', names: ['sofitel', 'سوفيتيل'] },
+    { page: 'marriott-fulya', names: ['fulya', 'فوليا'] },
+    { page: 'marriott-vadistanbul', names: ['vadistanbul', 'وادي اسطنبول'] },
+    { page: 'radisson-blu-sisli', names: ['radisson', 'راديسون'] },
+    { page: 'ramada-encore-sisli', names: ['ramada', 'رمادا'] },
+    { page: 'erboy-sirkeci', names: ['erboy', 'إربوي'] },
+    { page: 'hilton-bomonti', names: ['hilton', 'هيلتون'] },
+    { page: 'holiday-inn-bursa', names: ['holiday inn'] },
+    { page: 'karinna-uludag', names: ['karinna', 'كارينا'] },
+    { page: 'bof-uludag', names: ['bof'] },
+    { page: 'burdock-hotel-istanbul', names: ['burdock', 'بردوك'] },
+    { page: 'elysium-taksim', names: ['elysium', 'إليزيوم'] },
+    { page: 'mandala-karakoy', names: ['mandala', 'ماندالا'] },
+    { page: 'mayar', names: ['mayar', 'ميار'] },
+    { page: 'rayelin-taksim', names: ['rayelin', 'رايلين'] },
+    { page: 'root-karakoy', names: ['root'] },
+    { page: 'the-haze-karakoy', names: ['haze'] },
+    { page: 'wame-suite-nisantasi', names: ['wame', 'ويم'] },
+    { page: 'aliee-istanbul', names: ['aliee', 'عاليه'] }
+  ];
+  function normName(x) {
+    return String(x || '').toLowerCase()
+      .replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ö/g, 'o').replace(/ü/g, 'u')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^0-9a-z\u0600-\u06FF ]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function hotelUrl(pg) { return 'https://majedtravel.github.io/videos/hotels/' + pg + '.html'; }
+  function hotelPageFor(r) {
+    if (!r || r.type !== 'hotel' || !r.service) return null;
+    const svc = normName(r.service), room = normName(r.room || '');
+    for (const h of HOTEL_PAGES) {
+      if (!h.names.some(a => svc.includes(normName(a)))) continue;
+      if (h.variants) {
+        const v = h.variants.find(x => x.room.some(k => room.includes(normName(k))));
+        if (v) return hotelUrl(v.page);
+        if (!h.page) return null;
+      }
+      return h.page ? hotelUrl(h.page) : null;
+    }
+    return null;
+  }
+  function hotelLinkHtml(r) {
+    const u = hotelPageFor(r);
+    if (!u) return '';
+    return `<a class="hotel-link" href="${esc(u)}" target="_blank" rel="noopener">
+      <span class="hl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v9l4.5-4.5 3.5 3.5 3-3L20 15V6Zm4 2.5A1.8 1.8 0 1 0 8 12a1.8 1.8 0 0 0 0-3.5Z"/></svg></span>
+      <span class="hl-t"><b>صور الغرفة والفندق</b><i>تفتح صفحة الفندق على موقعنا</i></span>
+      <span class="hl-go">›</span>
+    </a>`;
+  }
+
   function reqCards(r) {
     const out = [];
+    const hl = hotelLinkHtml(r);
+    if (hl) out.push(hl);
     if (MT.thread) {
       const ot = MT.thread.offerTickHtml(r, role);
       if (ot) out.push(ot);
