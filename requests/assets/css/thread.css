@@ -326,3 +326,13 @@
 .chat-top{border-radius:0}
 body:has(.chatscreen){overflow:hidden}
 html:has(.chatscreen){overflow:hidden}
+
+/* ---- hotel photo page link inside a request chat ---- */
+.hotel-link{display:flex;align-items:center;gap:9px;margin:8px 0 2px;padding:9px 11px;background:#FFFDF5;border:1px solid #EBD9A6;border-radius:13px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm)}
+.hotel-link:active{background:#FBF4DF}
+.hotel-link .hl-ico{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#F6E7BE}
+.hotel-link .hl-ico svg{width:16px;height:16px;fill:#8A6A16}
+.hotel-link .hl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hotel-link .hl-t b{font-size:12.5px;color:#6B4F06}
+.hotel-link .hl-t i{font-style:normal;font-size:10.5px;color:#A08A4E}
+.hotel-link .hl-go{color:#B99A46;font-size:18px;line-height:1}
