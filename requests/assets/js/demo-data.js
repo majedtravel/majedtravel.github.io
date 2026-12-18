@@ -28,6 +28,16 @@
         deposit: 200,
         transfers: { arrival: 60, departure: 60, note: 'VIP Vito' },
         payment: { link: '', receipt: null, confirmation: null },
+        thread: [
+          { id: 't1041-1', at: ago(5), by: 'majed', kind: 'msg', text: 'طلب جديد: Rixos Tersane، من ٤ لـ ٧، ٣ ليال، ٢ كبار وطفل، غرفة Premium فيو بحر مع الفطور. بدي التوفر وسعر الشراء.' },
+          { id: 't1041-2', at: ago(4.6), by: 'ibrahim', kind: 'msg', text: 'وصلني، بعمل تشيك وببعتلك.' },
+          { id: 't1041-3', at: agoMin(52), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور buffet.', price: { buy: 320, per: 'night', currency: 'EUR' } },
+          { id: 't1041-4', at: agoMin(45), by: 'majed', kind: 'msg', text: 'تمام، ببيع ٣٨٥ وبجهز العرض للزبون.' },
+          { id: 't1041-5', at: agoMin(38), by: 'ibrahim', kind: 'msg', text: 'ملاحظة: الدخول من الساعة ١٤:٠٠ والخروج ١٢:٠٠. الطفل مجاني لحد ٦ سنين.', editedAt: agoMin(12), editedBy: 'ibrahim', edits: [{ at: agoMin(12), by: 'ibrahim', from: 'ملاحظة: الدخول من الساعة ١٥:٠٠ والخروج ١٢:٠٠.', to: 'ملاحظة: الدخول من الساعة ١٤:٠٠ والخروج ١٢:٠٠. الطفل مجاني لحد ٦ سنين.' }] },
+          { id: 't1041-6', at: agoMin(30), by: 'majed', kind: 'sys', text: 'أشّر: بعثت العرض للزبون' },
+        ],
+        offerTick: { at: agoMin(30), by: 'majed' },
+        seen: { majed: agoMin(20), ibrahim: agoMin(5) },
         history: [
           { at: ago(5), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
           { at: ago(5), actor: 'majed', kind: 'status', from: null, to: 'sent_to_ibrahim', text: 'أُرسل لإبراهيم' },
@@ -48,6 +58,12 @@
         deposit: 300,
         transfers: { arrival: 60, departure: 65, note: 'VIP Vito' },
         payment: { link: '', receipt: null, confirmation: null },
+        thread: [
+          { id: 't1042-1', at: ago(8), by: 'majed', kind: 'msg', text: 'Wish More Şişli، ٤ ليال، ٢ كبار وطفلين، غرفتين Corner Suite.' },
+          { id: 't1042-2', at: ago(6), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور.', price: { buy: 210, per: 'night', currency: 'EUR' } },
+          { id: 't1042-3', at: ago(3), by: 'majed', kind: 'msg', text: 'بعت للزبون عرض ٢٦٥. بس بدي أتأكد: السريران الإضافيان مجانيين ولا بيندفع عليهم؟' }
+        ],
+        seen: { majed: ago(3), ibrahim: ago(4) },
         history: [
           { at: ago(8), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
           { at: ago(8), actor: 'majed', kind: 'status', from: null, to: 'sent_to_ibrahim', text: 'أُرسل لإبراهيم' },
@@ -85,6 +101,14 @@
         transfers: { arrival: 60, departure: 60, note: '' },
         payment: { link: '', receipt: null, confirmation: null },
         editedAt: agoMin(25),
+        editedBy: 'majed',
+        thread: [
+          { id: 't1044-1', at: ago(4), by: 'majed', kind: 'msg', text: 'Sofitel Taksim، ١٠–١٣، ٢ بالغين، Superior مع فطور.' },
+          { id: 't1044-2', at: ago(2.4), by: 'ibrahim', kind: 'msg', text: 'شفت الطلب، بعتلك السعر بعد شوي.' },
+          { id: 't1044-3', at: agoMin(26), by: 'majed', kind: 'msg', text: 'انتبه: التواريخ صارت ٩–١٢ مش ١٠–١٣. عدّلتها بالطلب.' },
+          { id: 't1044-4', at: agoMin(25), by: 'majed', kind: 'sys', text: 'تعديل على الطلب: التواريخ ١٠–١٣ صارت ٩–١٢' }
+        ],
+        seen: { majed: agoMin(25), ibrahim: ago(2.3) },
         history: [
           { at: ago(4), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
           { at: ago(4), actor: 'majed', kind: 'status', from: null, to: 'sent_to_ibrahim', text: 'أُرسل لإبراهيم' },
@@ -104,7 +128,27 @@
         sale: { perNight: 240, currency: 'EUR' },
         deposit: 300,
         transfers: { arrival: 60, departure: 60, note: 'VIP Vito' },
-        payment: { link: 'https://pay.majedtravel.example/1045', linkSentAt: ago(18), receipt: { label: 'RECPT-1301 · 300 EUR', at: ago(16), img: 'assets/img/demo-receipt.png' }, confirmation: { label: 'تأكيد الحجز — Anthill', at: ago(15), img: 'assets/img/demo-booking.png' }, state: 'paid' },
+        payment: {
+          link: 'https://pay.majedtravel.example/1045', linkSentAt: ago(18),
+          expectedTotal: 1080,
+          linkPayments: [
+            { id: 'lp-1045-1', at: ago(16), amount: 300, note: 'دفعة مقدمة عبر الرابط', by: 'majed',
+              screenshot: { img: 'assets/img/demo-pay-link.png', at: ago(16) },
+              invoice: { img: 'assets/img/demo-invoice.png', at: ago(16), number: 'bkng7080' } }
+          ],
+          confirmation: { label: 'تأكيد الحجز — Anthill', at: ago(15), img: 'assets/img/demo-booking.png' },
+          state: 'paid'
+        },
+        thread: [
+          { id: 't1045-1', at: ago(26), by: 'majed', kind: 'msg', text: 'Anthill Bomonti، ٤ ليال، ٢+١، 2 Bedroom Deluxe، مع استقبال وتوديع.' },
+          { id: 't1045-2', at: ago(23), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور.', price: { buy: 190, per: 'night', currency: 'EUR' } },
+          { id: 't1045-3', at: ago(20), by: 'majed', kind: 'msg', text: 'الزبون أكّد. بعتتله رابط الدفع لدفعة ٣٠٠.' },
+          { id: 't1045-4', at: ago(16), by: 'majed', kind: 'msg', text: 'انقبضت ٣٠٠ عبر الرابط، الباقي ٧٨٠ على الوصول.' },
+          { id: 't1045-5', at: ago(15), by: 'ibrahim', kind: 'msg', text: 'تمام، الحجز مثبت والكونفرما جاهزة.' },
+          { id: 't1045-6', at: ago(14), by: 'majed', kind: 'job', text: 'شغلة مؤكدة — Anthill Residence Bomonti\nالتواريخ: 4 ليال، 2 Bedroom Deluxe مع فطور\nالأشخاص: ٢ كبار + ١ طفل\nاستقبال من IST + توديع\nالمطلوب تأكيده: الفندق' }
+        ],
+        seen: { majed: ago(15), ibrahim: ago(15) },
+        confirmaTicks: { hotel: { at: ago(14), by: 'ibrahim' } },
         history: [
           { at: ago(26), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
           { at: ago(26), actor: 'majed', kind: 'status', from: null, to: 'sent_to_ibrahim', text: 'أُرسل لإبراهيم' },
@@ -127,6 +171,12 @@
         deposit: 0,
         transfers: { arrival: 0, departure: 0, note: '' },
         payment: { link: 'https://pay.majedtravel.example/1046', linkSentAt: ago(6), receipt: null, confirmation: null, state: 'link' },
+        thread: [
+          { id: 't1046-1', at: ago(30), by: 'majed', kind: 'msg', text: 'Vito ٤ أيام: استقبال + ٣ أيام جولات + توديع. ٤ أشخاص وشنط.' },
+          { id: 't1046-2', at: ago(27), by: 'ibrahim', kind: 'price', text: 'الإجمالي ٣٨٠.', price: { sell: 380, per: 'total', currency: 'EUR' } },
+          { id: 't1046-3', at: ago(24), by: 'majed', kind: 'msg', text: 'الزبون أكّد. نزّلتها شغلة مؤكدة — أكّد السيارة من تبويب الكونفرما.' }
+        ],
+        seen: { majed: ago(24), ibrahim: ago(25) },
         history: [
           { at: ago(30), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
           { at: ago(30), actor: 'majed', kind: 'status', from: null, to: 'sent_to_ibrahim', text: 'أُرسل لإبراهيم' },
@@ -207,7 +257,25 @@
         sale: { perNight: 185, currency: 'EUR' },
         deposit: 555,
         transfers: { arrival: 60, departure: 60, note: 'VIP Vito' },
-        payment: { link: 'https://pay.majedtravel.example/1050', linkSentAt: ago(20), receipt: { label: 'RECPT-1305 · 555 EUR', at: ago(18), img: 'assets/img/demo-receipt.png' }, confirmation: { label: 'تأكيد الحجز — Grand Hyatt', at: ago(17), img: 'assets/img/demo-booking.png' }, state: 'paid' },
+        payment: {
+          link: 'https://pay.majedtravel.example/1050', linkSentAt: ago(20),
+          expectedTotal: 555,
+          linkPayments: [
+            { id: 'lp-1050-1', at: ago(18), amount: 555, note: 'دفع كامل عبر الرابط', by: 'majed',
+              screenshot: { img: 'assets/img/demo-pay-link.png', at: ago(18) },
+              invoice: { img: 'assets/img/demo-invoice.png', at: ago(18), number: 'bkng7073' } }
+          ],
+          confirmation: { label: 'تأكيد الحجز — Grand Hyatt', at: ago(17), img: 'assets/img/demo-booking.png' },
+          state: 'paid'
+        },
+        thread: [
+          { id: 't1050-1', at: ago(46), by: 'majed', kind: 'msg', text: 'Grand Hyatt، ٣ ليال، Grand King مع فطور.' },
+          { id: 't1050-2', at: ago(43), by: 'ibrahim', kind: 'price', text: 'السعر لليلة.', price: { buy: 140, per: 'night', currency: 'EUR' } },
+          { id: 't1050-3', at: ago(30), by: 'majed', kind: 'msg', text: 'دفع كامل ٥٥٥ عبر الرابط، والفاتورة محفوظة بصفحة الدفعات.' },
+          { id: 't1050-4', at: ago(17), by: 'ibrahim', kind: 'msg', text: 'وصلني تأكيد الحجز، بعتلك الكونفرما.' }
+        ],
+        seen: { majed: ago(17), ibrahim: ago(3) },
+        confirmaTicks: { hotel: { at: ago(16), by: 'ibrahim' } },
         confirma: { doneAt: ago(3), doneBy: 'ibrahim' },
         history: [
           { at: ago(46), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
@@ -222,9 +290,20 @@
     ];
 
     const jobs = [
-      { id: 'JOB-1', requestId: 'REQ-1047', date: tomorrow, time: '02:40', kind: 'arrival', title: 'Havalimanı karşılama', from: 'İstanbul Havalimanı (IST)', to: 'Anthill Residence Bomonti', flight: 'TK 1234', pax: 3, price: 60, driver: 'Amjad' },
+      { id: 'JOB-1', requestId: 'REQ-1047', date: tomorrow, time: '02:40', kind: 'arrival', title: 'Havalimanı karşılama', from: 'İstanbul Havalimanı (IST)', to: 'Anthill Residence Bomonti', flight: 'TK 1234', pax: 3, price: 60, driver: 'Amjad',
+        thread: [
+          { id: 'tj1-1', at: ago(9), by: 'majed', kind: 'msg', text: 'الاستقبال بكرا ٠٢:٤٠ على TK 1234، أمجد بيكون بالمطار.' },
+          { id: 'tj1-2', at: ago(8), by: 'ibrahim', kind: 'msg', text: 'تمام، بذكّره قبل بساعة.' },
+          { id: 'tj1-3', at: agoMin(95), by: 'majed', kind: 'msg', text: 'نقطة اللقاء: مخرج ١١ عند الكوفي شوب، معه لوحة باسم الزبون.', editedAt: agoMin(70), editedBy: 'majed', edits: [{ at: agoMin(70), by: 'majed', from: 'نقطة اللقاء: مخرج ٩.', to: 'نقطة اللقاء: مخرج ١١ عند الكوفي شوب، معه لوحة باسم الزبون.' }] }
+        ],
+        seen: { majed: agoMin(70), ibrahim: ago(8) } },
       { id: 'JOB-2', requestId: 'REQ-1046', date: tomorrow, time: '09:30', kind: 'tour', title: '10 saatlik günlük tur', from: 'Rixos Tersane İstanbul', to: 'İstanbul', flight: '', pax: 4, price: 150, driver: 'Amjad' },
-      { id: 'JOB-3', requestId: 'REQ-1045', date: tomorrow, time: '10:00', kind: 'departure', title: 'Otelden havalimanına', from: 'Anthill Residence Bomonti', to: 'İstanbul Havalimanı (IST)', flight: 'TK 1985 · 13:25', pax: 3, price: 60, driver: 'Amjad' },
+      { id: 'JOB-3', requestId: 'REQ-1045', date: tomorrow, time: '10:00', kind: 'departure', title: 'Otelden havalimanına', from: 'Anthill Residence Bomonti', to: 'İstanbul Havalimanı (IST)', flight: 'TK 1985 · 13:25', pax: 3, price: 60, driver: 'Amjad',
+        thread: [
+          { id: 'tj3-1', at: ago(7), by: 'ibrahim', kind: 'msg', text: 'التوصيل ١٠:٠٠ من الفندق، بمشي معهم عالمطار.' },
+          { id: 'tj3-2', at: agoMin(180), by: 'majed', kind: 'msg', text: 'الحركة من الفندق ١٠:٠٠ بدل ٠٩:٣٠ عشان الشنط، والرحلة ١٣:٢٥.', editedAt: agoMin(150), editedBy: 'majed', edits: [{ at: agoMin(150), by: 'majed', from: 'الحركة من الفندق ٠٩:٣٠، والرحلة ١٣:٢٥.', to: 'الحركة من الفندق ١٠:٠٠ بدل ٠٩:٣٠ عشان الشنط، والرحلة ١٣:٢٥.' }] }
+        ],
+        seen: { majed: agoMin(150), ibrahim: agoMin(170) } },
       { id: 'JOB-4', requestId: 'REQ-1042', date: tomorrow, time: '18:00', kind: 'departure', title: 'Otelden Sabiha Gökçen’e', from: 'Wish More Hotel Şişli', to: 'Sabiha Gökçen (SAW)', flight: 'PC 741 · 21:10', pax: 4, price: 65, driver: 'Amjad' }
     ];
 

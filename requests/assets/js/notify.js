@@ -11,6 +11,16 @@
 (function () {
   const H = 3600 * 1000;
 
+  function agoTxt(iso) {
+    const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (min < 1) return 'الآن';
+    if (min < 60) return `قبل ${min} دقيقة`;
+    const h = Math.floor(min / 60);
+    if (h < 24) return `قبل ${h} ساعة`;
+    const d = Math.floor(h / 24);
+    return d === 1 ? 'قبل يوم' : `قبل ${d} أيام`;
+  }
+
   function stamp(req, status) {
     const h = (req.history || []).filter(x => x.to === status && x.at).pop();
     return h ? h.at : null;
@@ -52,13 +62,53 @@
         }
       }
 
+      /* anything edited inside the conversation: tell the other person right away */
+      (req.thread || []).forEach(m => {
+        if (!m.editedAt || !m.editedBy) return;
+        const target = m.editedBy === 'majed' ? 'ibrahim' : 'majed';
+        const who = (cfg.roles[m.editedBy] && cfg.roles[m.editedBy].label) || m.editedBy;
+        out.push({ key: `${req.id}:medit:${m.id}:${m.editedAt}`, level: 'edit', requestId: req.id, target,
+          title: 'انعدّل شي بالمحادثة', body: `${req.service} — ${who} عدّل ${m.kind === 'price' ? 'السعر' : 'رسالة'} ${agoTxt(m.editedAt)}`,
+          since: m.editedAt, msgId: m.id });
+      });
+
       if (req.editedAt && req.status !== 'cancelled') {
-        const viewed = stamp(req, 'viewed_by_ibrahim');
-        if (viewed && new Date(req.editedAt) > new Date(viewed)) {
-          out.push({ key: `${req.id}:edit:${req.editedAt}`, level: 'edit', requestId: req.id, target: 'ibrahim',
-            title: 'انعدّل الطلب بعد ما شاهدته', body: `${req.service} — افتح الطلب تشوف التعديل`, since: req.editedAt });
-        }
+        /* whoever did not make the change is the one who must be shown it */
+        const by = req.editedBy || 'majed';
+        const target = by === 'ibrahim' ? 'majed' : 'ibrahim';
+        const who = (cfg.roles[by] && cfg.roles[by].label) || by;
+        out.push({ key: `${req.id}:edit:${req.editedAt}`, level: 'edit', requestId: req.id, target,
+          title: 'انعدّل الطلب', body: `${req.service} — ${who} عدّل الطلب ${agoTxt(req.editedAt)}`, since: req.editedAt });
       }
+
+      /* «بعثت العرض للزبون»: Majed ticks it, Ibrahim is told */
+      if (req.offerTick && req.offerTick.at) {
+        const v = req.offerTick;
+        out.push({ key: `${req.id}:otick:${v.at}`, level: 'edit', requestId: req.id, target: 'ibrahim',
+          title: 'العرض انبعث للزبون', body: `${req.service} — ماجد أشّر إنه بعث العرض للزبون ${agoTxt(v.at)}`, since: v.at });
+      }
+
+      /* hotel / car confirmation ticks: the other side is told */
+      Object.keys(req.confirmaTicks || {}).forEach(k => {
+        const v = req.confirmaTicks[k];
+        if (!v || !v.at) return;
+        const target = v.by === 'majed' ? 'ibrahim' : 'majed';
+        const who = (cfg.roles[v.by] && cfg.roles[v.by].label) || v.by;
+        out.push({ key: `${req.id}:tick:${k}:${v.at}`, level: 'edit', requestId: req.id, target,
+          title: k === 'hotel' ? 'تأكيد الفندق' : 'تأكيد السيارة',
+          body: `${req.service} — ${who} أكّد ${k === 'hotel' ? 'الفندق' : 'السيارة'} ${agoTxt(v.at)}`, since: v.at });
+      });
+    });
+
+    (state.jobs || []).forEach(j => {
+      (j.thread || []).forEach(m => {
+        if (!m.editedAt || !m.editedBy) return;
+        const target = m.editedBy === 'majed' ? 'ibrahim' : 'majed';
+        const who = (cfg.roles[m.editedBy] && cfg.roles[m.editedBy].label) || m.editedBy;
+        out.push({ key: `${j.id}:medit:${m.id}:${m.editedAt}`, level: 'edit', requestId: j.requestId, target,
+          title: 'انعدّلت شغلة بكرا', body: `${j.title} · ${j.time} — ${who} عدّل ${m.kind === 'price' ? 'السعر' : 'رسالة'} ${agoTxt(m.editedAt)}`,
+          since: m.editedAt, jobId: j.id });
+      });
     });
 
     return out.sort((a, b) => new Date(b.since) - new Date(a.since));
