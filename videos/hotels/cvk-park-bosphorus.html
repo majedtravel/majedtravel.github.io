@@ -34,6 +34,13 @@
 .room .specs{margin:0 0 10px;font-size:12.5px;color:var(--mut)}
 .room .vcard figcaption .ar{font-size:12px}
 .room-photos{margin:0 0 10px}
+.sharebar{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.sh{flex:1 1 46%;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;
+  border-radius:12px;font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--gd);cursor:pointer}
+.sh-wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.sh-copy{background:#fff;color:var(--gd)}
+.sh-copy.done{background:var(--gd);color:#fff}
+.sh-room{margin-top:8px;min-height:40px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -64,10 +71,14 @@
 
   <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=CVK+Park+Bosphorus+Hotel+Istanbul" target="_blank" rel="noopener">📍 افتح الموقع على قوقل مابس</a>
 
+  <div class="sharebar">
+    <a class="sh sh-wa" href="https://wa.me/?text=%D8%B4%D9%88%D9%81%20%D8%B5%D9%88%D8%B1%20%D9%88%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A%2F%2Fmajedtravel.github.io%2Fvideos%2Fhotels%2Fcvk-park-bosphorus.html" target="_blank" rel="noopener">شارك الصفحة على واتساب</a>
+    <button type="button" class="sh sh-copy" data-copy="https://majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html">انسخ رابط الصفحة</button>
+  </div>
   <h2 class="sec">الغرف والسويتات</h2>
   <p class="gal-sub">كل غرفة أو سويت مع فيديوها — اضغط على الصورة وبيشتغل الفيديو</p>
   <div class="rooms">
-      <article class="room">
+      <article class="room" id="evergreen">
         <h3>سوبيريور إطلالة حديقة</h3>
         <p class="ren" dir="ltr">Superior Evergreen Room</p>
         <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة على الحديقة العمودية</p>
@@ -78,8 +89,9 @@
           </button>
           <figcaption><span class="ar">فيديو سوبيريور إطلالة حديقة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D9%88%D8%A8%D9%8A%D8%B1%D9%8A%D9%88%D8%B1%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23evergreen" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="superior-city">
         <h3>سوبيريور إطلالة مدينة</h3>
         <p class="ren" dir="ltr">Superior City Room</p>
         <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة مدينة</p>
@@ -90,8 +102,9 @@
           </button>
           <figcaption><span class="ar">فيديو سوبيريور إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D9%88%D8%A8%D9%8A%D8%B1%D9%8A%D9%88%D8%B1%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23superior-city" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="superior-bosphorus">
         <h3>سوبيريور إطلالة بوسفور</h3>
         <p class="ren" dir="ltr">Superior Bosphorus View Room</p>
         <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة بوسفور</p>
@@ -106,8 +119,9 @@
           </button>
           <figcaption><span class="ar">فيديو سوبيريور إطلالة بوسفور</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D9%88%D8%A8%D9%8A%D8%B1%D9%8A%D9%88%D8%B1%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23superior-bosphorus" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="deluxe-evergreen">
         <h3>ديلوكس إطلالة حديقة</h3>
         <p class="ren" dir="ltr">Deluxe Evergreen Room</p>
         <p class="specs">40 م² · سرير كينغ أو سريران توأم · إطلالة على الحديقة العمودية</p>
@@ -118,8 +132,9 @@
           </button>
           <figcaption><span class="ar">فيديو ديلوكس إطلالة حديقة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%AF%D9%8A%D9%84%D9%88%D9%83%D8%B3%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23deluxe-evergreen" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="deluxe-city">
         <h3>ديلوكس إطلالة مدينة</h3>
         <p class="ren" dir="ltr">Deluxe City View Room</p>
         <p class="specs">40 م² · سرير كينغ أو سريران توأم · إطلالة مدينة</p>
@@ -130,8 +145,9 @@
           </button>
           <figcaption><span class="ar">فيديو ديلوكس إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%AF%D9%8A%D9%84%D9%88%D9%83%D8%B3%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23deluxe-city" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="deluxe-bosphorus">
         <h3>ديلوكس إطلالة بوسفور</h3>
         <p class="ren" dir="ltr">Deluxe Bosphorus View Room</p>
         <p class="specs">42 م² · سرير كينغ أو سريران توأم · إطلالة بوسفور</p>
@@ -142,8 +158,9 @@
           </button>
           <figcaption><span class="ar">فيديو ديلوكس إطلالة بوسفور</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%AF%D9%8A%D9%84%D9%88%D9%83%D8%B3%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23deluxe-bosphorus" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="exec-city">
         <h3>إكزيكيوتيف إطلالة مدينة</h3>
         <p class="ren" dir="ltr">Executive City View Room</p>
         <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة مدينة</p>
@@ -154,8 +171,9 @@
           </button>
           <figcaption><span class="ar">فيديو إكزيكيوتيف إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%A5%D9%83%D8%B2%D9%8A%D9%83%D9%8A%D9%88%D8%AA%D9%8A%D9%81%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23exec-city" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="exec-bosphorus">
         <h3>إكزيكيوتيف إطلالة بوسفور</h3>
         <p class="ren" dir="ltr">Executive Bosphorus View Room</p>
         <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة بوسفور</p>
@@ -166,8 +184,9 @@
           </button>
           <figcaption><span class="ar">فيديو إكزيكيوتيف إطلالة بوسفور</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%A5%D9%83%D8%B2%D9%8A%D9%83%D9%8A%D9%88%D8%AA%D9%8A%D9%81%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23exec-bosphorus" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="luxury-suite">
         <h3>سويت لاكشري إطلالة مدينة</h3>
         <p class="ren" dir="ltr">Luxury Suite City View</p>
         <p class="specs">65 م² · سرير كينغ · إطلالة مدينة</p>
@@ -178,8 +197,9 @@
           </button>
           <figcaption><span class="ar">فيديو سويت لاكشري إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D9%88%D9%8A%D8%AA%20%D9%84%D8%A7%D9%83%D8%B4%D8%B1%D9%8A%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23luxury-suite" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="luxury-suite-2br">
         <h3>سويت لاكشري غرفتين نوم</h3>
         <p class="ren" dir="ltr">Luxury Suite 2 Bedroom</p>
         <p class="specs">سرير كينغ وغرفة نوم ثانية</p>
@@ -190,8 +210,9 @@
           </button>
           <figcaption><span class="ar">فيديو سويت لاكشري غرفتين نوم</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D9%88%D9%8A%D8%AA%20%D9%84%D8%A7%D9%83%D8%B4%D8%B1%D9%8A%20%D8%BA%D8%B1%D9%81%D8%AA%D9%8A%D9%86%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23luxury-suite-2br" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="terrace-suite">
         <h3>سويت إطلالة بوسفور مع تراس</h3>
         <p class="ren" dir="ltr">Terrace Bosphorus Suite</p>
         <p class="specs">60 م² · سرير كينغ · تراس بإطلالة بوسفور</p>
@@ -202,8 +223,9 @@
           </button>
           <figcaption><span class="ar">فيديو سويت إطلالة بوسفور مع تراس</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D9%88%D9%8A%D8%AA%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%D9%85%D8%B9%20%D8%AA%D8%B1%D8%A7%D8%B3%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23terrace-suite" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="corner-suite">
         <h3>كورنر سويت إطلالة بوسفور</h3>
         <p class="ren" dir="ltr">Corner Bosphorus Suite</p>
         <p class="specs">108 م² · سرير كينغ · إطلالة بوسفور</p>
@@ -214,8 +236,9 @@
           </button>
           <figcaption><span class="ar">فيديو كورنر سويت إطلالة بوسفور</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D9%83%D9%88%D8%B1%D9%86%D8%B1%20%D8%B3%D9%88%D9%8A%D8%AA%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23corner-suite" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="presidential-suite">
         <h3>السويت الرئاسي</h3>
         <p class="ren" dir="ltr">Presidential Suite</p>
         <p class="specs">850 م² · سرير كينغ وسريران توأم</p>
@@ -226,6 +249,7 @@
           </button>
           <figcaption><span class="ar">فيديو السويت الرئاسي</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AA%20%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23presidential-suite" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
   </div>
 
@@ -281,7 +305,7 @@
   <h2 class="sec">الشقق الفندقية</h2>
   <p class="gal-sub">CVK Park Bosphorus Residences — كل شقة مع فيديوها</p>
   <div class="rooms">
-      <article class="room">
+      <article class="room" id="studio-res">
         <h3>ستوديو</h3>
         <p class="ren" dir="ltr">Studio</p>
         <p class="specs">50–56 م² · سرير كينغ</p>
@@ -292,8 +316,9 @@
           </button>
           <figcaption><span class="ar">فيديو ستوديو</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%23studio-res" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="1br-garden">
         <h3>شقة غرفة نوم — إطلالة حديقة</h3>
         <p class="ren" dir="ltr">One Bedroom Residence Garden View</p>
         <p class="specs">100 م² · غرفة نوم وصالة ومطبخ</p>
@@ -304,8 +329,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة غرفة نوم — إطلالة حديقة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D8%BA%D8%B1%D9%81%D8%A9%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%231br-garden" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="1br-city">
         <h3>شقة غرفة نوم — إطلالة مدينة</h3>
         <p class="ren" dir="ltr">One Bedroom Residence City View</p>
         <p class="specs">70 م² · غرفة نوم وصالة ومطبخ</p>
@@ -316,8 +342,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة غرفة نوم — إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D8%BA%D8%B1%D9%81%D8%A9%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%231br-city" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="2br-city">
         <h3>شقة غرفتين نوم — إطلالة مدينة</h3>
         <p class="ren" dir="ltr">Two Bedroom Residence with City View</p>
         <p class="specs">120 م² · غرفتا نوم وصالة ومطبخ</p>
@@ -328,8 +355,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D8%BA%D8%B1%D9%81%D8%AA%D9%8A%D9%86%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%232br-city" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="2br-garden">
         <h3>شقة غرفتين نوم — إطلالة حديقة</h3>
         <p class="ren" dir="ltr">Two Bedroom Residence with Garden View</p>
         <p class="specs">120 م² · غرفتا نوم وصالة ومطبخ</p>
@@ -340,8 +368,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة حديقة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D8%BA%D8%B1%D9%81%D8%AA%D9%8A%D9%86%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%232br-garden" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="2br-bosphorus">
         <h3>شقة غرفتين نوم — إطلالة بوسفور</h3>
         <p class="ren" dir="ltr">Two Bedroom Residence with Bosphorus View</p>
         <p class="specs">120 م² · غرفتا نوم وصالة ومطبخ</p>
@@ -352,8 +381,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة بوسفور</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D8%BA%D8%B1%D9%81%D8%AA%D9%8A%D9%86%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%232br-bosphorus" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="2br-bosphorus-terrace">
         <h3>شقة غرفتين نوم — إطلالة بوسفور مع تراس</h3>
         <p class="ren" dir="ltr">Two Bedroom Residence Bosphorus View with Terrace</p>
         <p class="specs">165 م² · غرفتا نوم وتراس</p>
@@ -364,8 +394,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة بوسفور مع تراس</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D8%BA%D8%B1%D9%81%D8%AA%D9%8A%D9%86%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%D9%85%D8%B9%20%D8%AA%D8%B1%D8%A7%D8%B3%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%232br-bosphorus-terrace" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="3br-city">
         <h3>شقة 3 غرف نوم — إطلالة مدينة</h3>
         <p class="ren" dir="ltr">Three Bedroom Residence with City View</p>
         <p class="specs">160 م² · ثلاث غرف نوم وصالة</p>
@@ -376,8 +407,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة مدينة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%203%20%D8%BA%D8%B1%D9%81%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%233br-city" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="3br-garden">
         <h3>شقة 3 غرف نوم — إطلالة حديقة</h3>
         <p class="ren" dir="ltr">Three Bedroom Residence with Garden View</p>
         <p class="specs">145 م² · ثلاث غرف نوم وصالة</p>
@@ -388,8 +420,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة حديقة</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%203%20%D8%BA%D8%B1%D9%81%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%AD%D8%AF%D9%8A%D9%82%D8%A9%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%233br-garden" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="3br-bosphorus">
         <h3>شقة 3 غرف نوم — إطلالة بوسفور</h3>
         <p class="ren" dir="ltr">Three Bedroom Residence with Bosphorus View</p>
         <p class="specs">160 م² · ثلاث غرف نوم وصالة</p>
@@ -400,8 +433,9 @@
           </button>
           <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة بوسفور</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%203%20%D8%BA%D8%B1%D9%81%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%233br-bosphorus" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
-      <article class="room">
+      <article class="room" id="3br-bosphorus-terrace">
         <h3>شقة 3 غرف نوم — إطلالة بوسفور مع تراس</h3>
         <p class="ren" dir="ltr">Three Bedroom Residence Bosphorus View with terrace</p>
         <p class="specs">160 م² · ثلاث غرف نوم وتراس</p>
@@ -412,9 +446,14 @@
           </button>
           <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة بوسفور مع تراس</span></figcaption>
         </figure>
+        <a class="sh sh-wa sh-room" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%203%20%D8%BA%D8%B1%D9%81%20%D9%86%D9%88%D9%85%20%E2%80%94%20%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9%20%D8%A8%D9%88%D8%B3%D9%81%D9%88%D8%B1%20%D9%85%D8%B9%20%D8%AA%D8%B1%D8%A7%D8%B3%20%E2%80%94%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A//majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html%233br-bosphorus-terrace" target="_blank" rel="noopener">شارك هالغرفة على واتساب</a>
       </article>
   </div>
 
+  <div class="sharebar">
+    <a class="sh sh-wa" href="https://wa.me/?text=%D8%B4%D9%88%D9%81%20%D8%B5%D9%88%D8%B1%20%D9%88%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%81%D9%86%D8%AF%D9%82%20CVK%20Park%20Bosphorus%20%D9%85%D9%86%20%D9%85%D8%A7%D8%AC%D8%AF%20%D8%AA%D8%B1%D8%A7%D9%81%D9%84%3A%20https%3A%2F%2Fmajedtravel.github.io%2Fvideos%2Fhotels%2Fcvk-park-bosphorus.html" target="_blank" rel="noopener">شارك الصفحة على واتساب</a>
+    <button type="button" class="sh sh-copy" data-copy="https://majedtravel.github.io/videos/hotels/cvk-park-bosphorus.html">انسخ رابط الصفحة</button>
+  </div>
   <a class="btn btn-wa" href="https://wa.me/905411459996" target="_blank" rel="noopener">اسأل عن الفندق على واتساب</a>
 
 <footer class="foot">
@@ -439,6 +478,15 @@
     var p=v.play(); if(p&&p.catch){p.catch(function(){});}
   },false);
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.sh-copy'); if(!b) return;
+  var t=b.getAttribute('data-copy');
+  function done(){b.classList.add('done');var o=b.textContent;b.textContent='تم النسخ';setTimeout(function(){b.classList.remove('done');b.textContent=o;},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+  function fallback(){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(x){}document.body.removeChild(i);done();}
+},false);
 </script>
 <script src="../assets/app.js"></script>
 </body>
