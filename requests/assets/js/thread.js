@@ -234,11 +234,13 @@
         <b>${svg('note')} المحادثة</b>
         <span class="chat-meta">${count(list.length, 'رسالة', 'رسالتين', 'رسائل')}${last ? ' · آخرها ' + esc(ago(last)) : ''}${nw ? ' · <i class="chat-new">' + nw + ' تعديل جديد</i>' : ''}</span>
       </div>`;
+    const log = `<div class="chat-log" data-chatlog="${esc(obj.id)}" data-ctx="${ctx}">${opts.pre || ''}${list.length
+        ? list.map(m => bubbleHtml(obj, kind, m, role, opts.editing === m.id, ctx)).join('')
+        : '<div class="chat-empty">ما في رسائل بعد — اكتب أول رسالة، والتاني بيرد بنفس الخيط.</div>'}${opts.extra || ''}</div>`;
+    if (opts.logOnly) return `<div class="chat" data-chat="${esc(obj.id)}" data-ctx="${ctx}" data-logonly="1">${log}</div>`;
     return `<div class="chat" data-chat="${esc(obj.id)}" data-ctx="${ctx}" data-owner="${kind}" data-id="${esc(obj.id)}">
       ${head}
-      <div class="chat-log" data-chatlog="${esc(obj.id)}" data-ctx="${ctx}">${list.length
-        ? list.map(m => bubbleHtml(obj, kind, m, role, opts.editing === m.id, ctx)).join('')
-        : '<div class="chat-empty">ما في رسائل بعد — اكتب أول رسالة، والتاني بيرد بنفس الخيط.</div>'}${opts.extra || ''}</div>
+      ${log}
       <form class="chat-compose" data-tact="compose" ${C} data-owner="${kind}" data-id="${esc(obj.id)}" autocomplete="off">
         <textarea name="text" rows="2" placeholder="اكتب رسالة… (بتنحفظ بالمحادثة، وتنعدل بأي وقت)"></textarea>
         <div class="chat-row">
@@ -438,7 +440,7 @@
     const log = host.querySelector('.chat-log');
     const atBottom = log ? (log.scrollTop + log.clientHeight >= log.scrollHeight - 30) : true;
     const wrap = document.createElement('div');
-    wrap.innerHTML = html(obj, kind, role, { editing: editing, ctx: c });
+    wrap.innerHTML = html(obj, kind, role, { editing: editing, ctx: c, logOnly: host.dataset.logonly === '1' });
     host.replaceWith(wrap.firstElementChild);
     const nl = document.querySelector(`[data-chatlog="${obj.id}"][data-ctx="${c}"]`);
     if (nl && atBottom) nl.scrollTop = nl.scrollHeight;
@@ -637,6 +639,16 @@
   }
 
   /* ---------- events ---------- */
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-tact="cmp-target"]');
+    if (!sel) return;
+    const form = sel.closest('form[data-tact="compose"]');
+    if (!form) return;
+    form.dataset.id = sel.value;
+    form.dataset.owner = sel.dataset.chat === 'gunluk' ? 'job' : 'req';
+    if (MT.app && MT.app.setComposeTarget) MT.app.setComposeTarget(sel.dataset.chat, sel.value);
+  });
+
   document.addEventListener('submit', async (e) => {
     const cf = e.target.closest('form[data-tact="compose"]');
     if (cf) {
@@ -742,6 +754,24 @@
   document.addEventListener('click', async (e) => {
     const z = e.target.closest('[data-tact="zoom"]');
     if (z) { openLightbox(z.getAttribute('src')); return; }
+
+    const rt = e.target.closest('[data-tact="reply-to"]');
+    if (rt) {
+      const chat = rt.dataset.chat || 'oteller';
+      const form = document.querySelector('.chat-compose.merged');
+      const sel = form && form.querySelector('[data-tact="cmp-target"]');
+      if (form && sel) {
+        sel.value = rt.dataset.id;
+        form.dataset.id = rt.dataset.id;
+        form.dataset.owner = chat === 'gunluk' ? 'job' : 'req';
+        if (MT.app && MT.app.setComposeTarget) MT.app.setComposeTarget(chat, rt.dataset.id);
+        const ta = form.querySelector('textarea');
+        if (ta) { ta.focus(); ta.scrollIntoView({ block: 'center' }); }
+        const opt = sel.options[sel.selectedIndex];
+        toast('صار الرد على: ' + (opt ? opt.text : ''));
+      }
+      return;
+    }
 
     const ot = e.target.closest('[data-otick]');
     if (ot) {

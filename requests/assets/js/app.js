@@ -131,8 +131,12 @@
     renderChrome();
     const v = $('#view');
     const key = chatKeyFromHash();
+    const prev = v.querySelector('.merged');
+    if (prev) mergedScroll = prev.scrollTop;
+    if (key !== lastChatKey) { mergedScroll = null; lastChatKey = key; }
     v.innerHTML = key ? chatScreen(key) : chatsView();
-    if (key) { const log = v.querySelector('.chat-log'); if (log) log.scrollTop = log.scrollHeight; }
+    const m = v.querySelector('.merged');
+    if (m) m.scrollTop = mergedScroll != null ? mergedScroll : m.scrollHeight;
   }
 
   /* ---------- tab 1: requests ---------- */
@@ -266,22 +270,48 @@
     return `${chip}<button type="button" class="job-flag" dir="rtl" data-act="open-job" data-id="${j.id}">${ic('note')} محادثة${n ? ` <b>${n}</b>` : ''}${nw ? ` <i>· ${nw} جديد</i>` : ''}</button>`;
   }
 
-  /* ---------- chats home (WhatsApp style) ---------- */
+  /* ---------- four chats, like Majed's WhatsApp groups ---------- */
+  const CHATS = [
+    { key: 'oteller',  name: 'Oteller',   ava: 'O', color: '#7A3E6E', sub: 'طلبات الفنادق' },
+    { key: 'konfirma', name: 'Konfirma',  ava: 'K', color: '#1E8E5A', sub: 'تأكيدات الحجوزات' },
+    { key: 'pay',      name: 'Ödeme',     ava: '€', color: '#166F4A', sub: 'الدفعات عبر رابط الدفع' },
+    { key: 'gunluk',   name: 'günlük iş', ava: 'G', color: '#2C5F8A', sub: 'شغل اليوم' }
+  ];
+  const composeTarget = {};
+  let mergedScroll = null;
+  let lastChatKey = null;
+
   function chatKeyFromHash() {
     const h = (location.hash || '').replace(/^#\/?/, '');
     const [seg, id] = h.split('/');
-    if (seg === 'c' && id) return decodeURIComponent(id);
-    if (seg === 'talab' && id) return 'r-' + id;
-    return null;
+    if (seg !== 'c' || !id) return null;
+    const k = decodeURIComponent(id);
+    if (CHATS.some(c => c.key === k)) return k;
+    if (k === 'pay') return 'pay';
+    if (k.indexOf('j-') === 0) return 'gunluk';
+    if (k.indexOf('r-') === 0) {
+      const r = state.requests.find(x => x.id === k.slice(2));
+      return r && r.status === 'confirmed' ? 'konfirma' : 'oteller';
+    }
+    return 'oteller';
   }
-  function objForChat(k) {
-    if (!k || k === 'pay') return null;
-    const id = k.slice(2);
-    return k.indexOf('j-') === 0 ? (state.jobs || []).find(j => j.id === id) : state.requests.find(r => r.id === id);
+  function itemsFor(key) {
+    if (key === 'oteller') return (state.requests || []).filter(r => r.type === 'hotel');
+    if (key === 'konfirma') return (state.requests || []).filter(r => r.status === 'confirmed');
+    if (key === 'gunluk') return (state.jobs || []).slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+    return [];
   }
+  function itemName(o) { return o.title || o.service || (o.client && o.client.name) || o.id; }
   function lastMsgOf(o) {
     const l = ((o && o.thread) || []).slice().sort((a, b) => new Date(a.at) - new Date(b.at));
     return l.length ? l[l.length - 1] : null;
+  }
+  function lastAtOf(o) {
+    const m = lastMsgOf(o);
+    if (m) return m.at;
+    if (o.history && o.history.length) return o.history[o.history.length - 1].at;
+    if (o.date) return new Date(o.date + 'T' + (o.time || '00:00') + ':00').toISOString();
+    return null;
   }
   function unreadFor(o) {
     if (!o) return 0;
@@ -302,6 +332,7 @@
   }
   function oneLine(t) { return String(t || '').replace(/\s+/g, ' ').trim().slice(0, 90); }
   function backIc() { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4.6 16.9 12l-8.3 7.4-1.3-1.5L13.9 12 7.3 6.1z"/></svg>`; }
+  function roleLabel() { return (cfg.roles[role] && cfg.roles[role].label) || role; }
   function payTotals() {
     let rec = 0, exp = 0, n = 0;
     (state.requests || []).forEach(r => {
@@ -319,62 +350,12 @@
     (state.requests || []).forEach(r => (MT.thread.linkPayments(r) || []).forEach(li => { if (!li.seen) n++; }));
     return n;
   }
-  function chatRow(o) {
-    const m = o.m || (o.obj ? lastMsgOf(o.obj) : null);
-    let prev = o.sub || '';
-    if (m) {
-      const body = oneLine(m.text) || (m.price ? 'سعر' : (m.kind === 'job' ? 'شغلة مؤكدة' : ''));
-      prev = (m.by === role ? 'أنت: ' : '') + body;
-    }
-    return `<a class="chrow" href="#/c/${encodeURIComponent(o.key)}">
-      <span class="ava" style="background:${o.color}">${esc(o.ava)}</span>
-      <span class="chmid">
-        <span class="chtop"><b>${esc(o.name)}</b><i class="chtime">${esc(o.at ? timeShort(o.at) : '')}</i></span>
-        <span class="chbot"><span class="chprev">${esc(prev)}</span>${o.badge ? `<i class="chbadge">${o.badge > 9 ? '9+' : o.badge}</i>` : ''}</span>
-        ${o.wait ? `<span class="chwait">بانتظار رد إبراهيم</span>` : ''}
-      </span>
-    </a>`;
+  function lastPayAt() {
+    let at = null;
+    (state.requests || []).forEach(r => (MT.thread.linkPayments(r) || []).forEach(li => { if (!at || new Date(li.at) > new Date(at)) at = li.at; }));
+    return at;
   }
-  function chatsView() {
-    const waitN = MT.thread ? MT.thread.waitingCount() : 0;
-    const pt = payTotals();
-    const rows = [];
-    if (pt.n) {
-      rows.push({ key: 'pay', name: 'الدفعات · Ödeme', ava: '€', color: '#1E8E5A', at: null, badge: payUnread(),
-        sub: `المقبوض ${MT.thread.money(pt.rec)} · الباقي ${MT.thread.money(pt.rem)}` });
-    }
-    (state.requests || []).forEach(r => {
-      const m = lastMsgOf(r);
-      rows.push({ key: 'r-' + r.id, name: r.service || (r.client && r.client.name) || r.id, ava: initialOf(r.service), color: avaColor('r-' + r.id), obj: r, m,
-        at: m ? m.at : ((r.history && r.history.length) ? r.history[r.history.length - 1].at : null),
-        badge: unreadFor(r), wait: MT.thread ? MT.thread.unanswered(r) : false });
-    });
-    (state.jobs || []).forEach(j => {
-      const m = lastMsgOf(j);
-      rows.push({ key: 'j-' + j.id, name: j.title, ava: initialOf(j.title), color: avaColor('j-' + j.id), obj: j, m,
-        at: m ? m.at : (j.date || ''),
-        sub: [j.time, j.from && j.to ? j.from + ' → ' + j.to : ''].filter(Boolean).join(' · '),
-        badge: unreadFor(j), wait: false });
-    });
-    const pinned = rows.filter(x => x.key === 'pay');
-    const rest = rows.filter(x => x.key !== 'pay').sort((a, b) => new Date(b.at || 0) - new Date(a.at || 0));
-    let list = pinned.concat(rest);
-    if (listFilter === 'waiting') list = list.filter(x => x.wait || x.badge);
-    const head = `<div class="chats-head"><div><h2>المحادثات</h2><p>${rows.length} محادثة${waitN ? ' · ' + waitN + ' بانتظار رد إبراهيم' : ''}</p></div></div>`;
-    const pill = waitN ? `<div class="chats-pill"><button type="button" class="wait-pill${listFilter === 'waiting' ? ' active' : ''}" data-act="lfilter">
-        <span class="wp-ico">${ic('clock')}</span><span class="wp-txt">بانتظار رد إبراهيم</span><b>${waitN}</b></button></div>` : '';
-    const body = list.length ? list.map(chatRow).join('') : `<div class="empty"><h3>ما في محادثات هون</h3><p>ارجع لكل المحادثات من الزر فوق.</p></div>`;
-    return `<div class="chats">${head}${pill}<div class="chatlist">${body}</div></div>`;
-  }
-  function reqSub(r) {
-    const st = (cfg.statuses.find(x => x.key === r.status) || {}).chip || r.status;
-    const wait = MT.thread && MT.thread.unanswered(r);
-    return `${r.id} · ${st}${wait ? ' · بانتظار رد إبراهيم' : ''}`;
-  }
-  function jobSub(j) {
-    const k = j.kind === 'arrival' ? 'استقبال' : j.kind === 'departure' ? 'توصيل' : j.kind === 'tour' ? 'جولة' : 'نقل';
-    return [j.time, k, j.driver].filter(Boolean).join(' · ');
-  }
+
   /* ---------- hotel photo pages (videos/hotels) ---------- */
   const HOTEL_PAGES = [
     { page: 'wish-more-sisli', names: ['wish more', 'ويش مور'], variants: [
@@ -438,62 +419,162 @@
     </a>`;
   }
 
-  function reqCards(r) {
+  /* ---------- cards inside a chat ---------- */
+  function reqCardHtml(o, key) {
+    const pax = o.pax ? [o.pax.adults ? o.pax.adults + ' كبار' : '', o.pax.children ? o.pax.children + ' أطفال' : '', o.pax.rooms > 1 ? o.pax.rooms + ' غرف' : ''].filter(Boolean).join(' · ') : '';
+    const buy = o.supplier ? o.supplier.perNight : null;
+    const sell = o.sale ? (o.sale.perNight || o.sale.total) : (o.price || null);
+    const price = (buy || sell) ? `${buy ? 'شراء ' + buy + ' €' : ''}${buy && sell ? ' · ' : ''}${sell ? 'بيع ' + sell + ' €' : ''}` : '';
+    return `<div class="reqcard">
+      <div class="rc-top">${pill(o.status)}<span class="rc-date" dir="ltr">${esc(fmtRange(o))}</span></div>
+      <div class="rc-meta">${esc(o.room || '')}${o.room && pax ? ' · ' : ''}${esc(pax)}</div>
+      ${price ? `<div class="rc-price">${esc(price)}</div>` : ''}
+      ${hotelLinkHtml(o)}
+      <div class="rc-act">
+        <button type="button" class="btn btn-ghost btn-mini" data-act="open" data-id="${esc(o.id)}">تفاصيل الطلب</button>
+        <button type="button" class="btn btn-ghost btn-mini" data-tact="reply-to" data-id="${esc(o.id)}" data-chat="${key}">ردّ على هالطلب</button>
+      </div>
+    </div>`;
+  }
+  function jobCardHtml(j) {
+    const k = j.kind === 'arrival' ? 'استقبال' : j.kind === 'departure' ? 'توصيل' : j.kind === 'tour' ? 'جولة' : 'نقل';
+    const bits = [j.time, k, j.from && j.to ? j.from + ' → ' + j.to : '', j.flight || '', j.driver ? 'السائق ' + j.driver : '', j.price ? j.price + ' €' : ''].filter(Boolean);
+    return `<div class="reqcard jobcard">
+      <div class="rc-top"><span class="tag">${esc(k)}</span><span class="rc-date" dir="ltr">${esc(j.date || '')}</span></div>
+      <div class="rc-meta" dir="ltr">${esc(bits.join(' · '))}</div>
+      <div class="rc-act"><button type="button" class="btn btn-ghost btn-mini" data-act="open-job" data-id="${esc(j.id)}">تفاصيل الشغلة</button>
+      <button type="button" class="btn btn-ghost btn-mini" data-tact="reply-to" data-id="${esc(j.id)}" data-chat="gunluk">ردّ</button></div>
+    </div>`;
+  }
+  function otelExtras(o) {
     const out = [];
-    const hl = hotelLinkHtml(r);
-    if (hl) out.push(hl);
-    if (MT.thread) {
-      const ot = MT.thread.offerTickHtml(r, role);
-      if (ot) out.push(ot);
-    }
-    if (r.status === 'confirmed' && MT.thread) {
-      const ticks = MT.thread.ticksHtml(r, role);
-      if (ticks) out.push(`<div class="syscard"><div class="sc-t">تأكيد الشغلة</div>${ticks}</div>`);
-      const text = (r.confirma && r.confirma.text) || MT.confirma.forRequest(r, state.jobs);
-      out.push(`<div class="syscard"><div class="sc-t">نص الكونفرما</div><pre class="conf-text" id="ct-${esc(r.id)}">${esc(text)}</pre>
-        <button type="button" class="btn btn-navy btn-mini" data-act="copy-text" data-id="${esc(r.id)}" style="margin-top:6px">نسخ النص</button></div>`);
-    }
-    if (MT.thread) {
-      const pc = MT.thread.payCard(r, role);
-      if (pc) out.push(pc);
-    }
-    if (MT.thread && MT.thread.unanswered(r)) out.push(`<div class="chat-note">لسا ما ردّ إبراهيم على آخر رسالة</div>`);
+    if (!MT.thread) return '';
+    const ot = MT.thread.offerTickHtml(o, role);
+    if (ot) out.push(ot);
+    const pc = MT.thread.payCard(o, role);
+    if (pc) out.push(pc);
+    if (MT.thread.unanswered(o)) out.push(`<div class="chat-note">لسا ما ردّ إبراهيم على آخر رسالة</div>`);
     return out.join('');
   }
-  function jobCards(j) {
-    const bits = [];
-    if (j.date) bits.push(j.date);
-    if (j.time) bits.push(j.time);
-    if (j.from || j.to) bits.push((j.from || '') + ' → ' + (j.to || ''));
-    if (j.driver) bits.push('السائق ' + j.driver);
-    if (j.price) bits.push(j.price + ' €');
-    return `<div class="syscard"><div class="sc-t">تفاصيل الشغلة</div><p class="sc-p">${esc(bits.join(' · '))}</p></div>`;
+  function konfirmaExtras(o) {
+    if (!MT.thread) return '';
+    const out = [];
+    const ticks = MT.thread.ticksHtml(o, role);
+    if (ticks) out.push(`<div class="syscard"><div class="sc-t">تأكيد الشغلة</div>${ticks}</div>`);
+    const text = (o.confirma && o.confirma.text) || MT.confirma.forRequest(o, state.jobs);
+    out.push(`<div class="syscard"><div class="sc-t">نص الكونفرما</div><pre class="conf-text" id="ct-${esc(o.id)}">${esc(text)}</pre>
+      <button type="button" class="btn btn-navy btn-mini" data-act="copy-text" data-id="${esc(o.id)}" style="margin-top:6px">نسخ النص</button></div>`);
+    const pc = MT.thread.payCard(o, role);
+    if (pc) out.push(pc);
+    return out.join('');
   }
-  function chatScreen(key) {
-    if (key === 'pay') {
-      const pt = payTotals();
-      return `<div class="chatscreen">
-        <div class="chat-top">
-          <a class="chat-back" href="#/" aria-label="رجوع">${backIc()}</a>
-          <span class="ava sm" style="background:#1E8E5A">€</span>
-          <span class="chat-ttl"><b>الدفعات · Ödeme</b><i>الدفعات اللي انقبضت عبر رابط الدفع</i></span>
-        </div>
-        <div class="paychat">${MT.thread.odemeView(role)}<p class="paychat-note">هون بس الدفعات اللي انقبضت عبر رابط الدفع. أي قبض نقدي أو تحويل بينحفظ بملف الطلب نفسه.</p></div>
-      </div>`;
-    }
-    const isJob = key.indexOf('j-') === 0;
-    const o = objForChat(key);
-    if (!o) return `<div class="empty"><h3>ما لقيت هالمحادثة</h3><p><a href="#/">رجوع للمحادثات</a></p></div>`;
-    const name = isJob ? o.title : (o.service || (o.client && o.client.name) || o.id);
+  function groupHtml(key, o) {
+    const isJob = key === 'gunluk';
+    const kind = isJob ? 'job' : 'req';
+    const pre = isJob ? jobCardHtml(o) : reqCardHtml(o, key);
+    const extra = isJob ? '' : (key === 'konfirma' ? konfirmaExtras(o) : otelExtras(o));
+    const wait = !isJob && MT.thread && MT.thread.unanswered(o);
+    return `<div class="grp">
+      <div class="grp-head">
+        <span class="grp-ava" style="background:${avaColor(o.id)}">${esc(initialOf(itemName(o)))}</span>
+        <span class="grp-nm">${esc(itemName(o))}</span>
+        <span class="grp-id">${esc(o.id)}</span>
+        ${wait ? '<span class="chwait">بانتظار رد إبراهيم</span>' : ''}
+      </div>
+      ${MT.thread.html(o, kind, role, { ctx: 'm', logOnly: true, pre, extra })}
+    </div>`;
+  }
+  function composerHtml(key, items) {
+    if (!items.length) return '';
+    const sel = composeTarget[key];
+    const cur = items.find(x => x.id === sel) || items[items.length - 1];
+    composeTarget[key] = cur.id;
+    return `<form class="chat-compose merged" data-tact="compose" data-owner="${key === 'gunluk' ? 'job' : 'req'}" data-id="${esc(cur.id)}" data-ctx="m" autocomplete="off">
+      <div class="cmp-target">
+        <span class="cmp-lbl">بتكتب عن</span>
+        <select name="target" data-tact="cmp-target" data-chat="${key}">
+          ${items.map(o => `<option value="${esc(o.id)}"${o.id === cur.id ? ' selected' : ''}>${esc(itemName(o))}</option>`).join('')}
+        </select>
+      </div>
+      <textarea name="text" rows="2" placeholder="اكتب رسالة… (بتنحفظ بالمحادثة، وتنعدل بأي وقت)"></textarea>
+      <div class="chat-row">
+        <button type="button" class="chat-price-btn" data-tact="price-toggle">💰 إضافة سعر</button>
+        <span class="chat-hint">بتنكتب باسم ${esc(roleLabel())}</span>
+        <button type="submit" class="btn btn-gold btn-mini">إرسال</button>
+      </div>
+      <div class="chat-price-fields" hidden>
+        <label>سعر الشراء<input name="buy" type="number" inputmode="decimal" min="0" step="1" placeholder="0" /></label>
+        <label>سعر البيع<input name="sell" type="number" inputmode="decimal" min="0" step="1" placeholder="0" /></label>
+        <label>على<select name="per"><option value="night">الليلة</option><option value="total">الإجمالي</option></select></label>
+      </div>
+    </form>`;
+  }
+  function mergedChat(key) {
+    const meta = CHATS.find(c => c.key === key) || CHATS[0];
+    const items = itemsFor(key).slice().sort((a, b) => new Date(lastAtOf(a) || 0) - new Date(lastAtOf(b) || 0));
+    const waitN = key === 'oteller' ? items.filter(o => MT.thread && MT.thread.unanswered(o)).length : 0;
+    const sub = key === 'oteller' ? `${items.length} طلب${waitN ? ' · ' + waitN + ' بانتظار الرد' : ''}`
+      : key === 'konfirma' ? `${items.length} مؤكد`
+      : key === 'gunluk' ? `${items.length} مهمة` : meta.sub;
+    const stream = items.length ? items.map(o => groupHtml(key, o)).join('')
+      : `<div class="empty"><h3>ما في شي هون بعد</h3><p>${esc(meta.sub)}</p></div>`;
     return `<div class="chatscreen">
       <div class="chat-top">
         <a class="chat-back" href="#/" aria-label="رجوع">${backIc()}</a>
-        <span class="ava sm" style="background:${avaColor(key)}">${esc(initialOf(name))}</span>
-        <span class="chat-ttl"><b>${esc(name)}</b><i>${esc(isJob ? jobSub(o) : reqSub(o))}</i></span>
-        <button type="button" class="chat-info" ${isJob ? `data-act="open-job" data-id="${esc(o.id)}"` : `data-act="open" data-id="${esc(o.id)}"`}>تفاصيل</button>
+        <span class="ava sm" style="background:${meta.color}">${meta.ava}</span>
+        <span class="chat-ttl"><b>${esc(meta.name)}</b><i>${esc(sub)}</i></span>
       </div>
-      ${MT.thread.html(o, isJob ? 'job' : 'req', role, { ctx: isJob ? 'jc' : 'cc', hideHead: true, extra: isJob ? jobCards(o) : reqCards(o) })}
+      <div class="merged" id="merged">${stream}</div>
+      ${composerHtml(key, items)}
     </div>`;
+  }
+  function payChat() {
+    const pt = payTotals();
+    return `<div class="chatscreen">
+      <div class="chat-top">
+        <a class="chat-back" href="#/" aria-label="رجوع">${backIc()}</a>
+        <span class="ava sm" style="background:#166F4A">€</span>
+        <span class="chat-ttl"><b>Ödeme · الدفعات</b><i>الدفعات اللي انقبضت عبر رابط الدفع</i></span>
+      </div>
+      <div class="merged paychat">${MT.thread.odemeView(role)}<p class="paychat-note">هون بس الدفعات اللي انقبضت عبر رابط الدفع. أي قبض نقدي أو تحويل بينحفظ بملف الطلب نفسه.</p></div>
+    </div>`;
+  }
+  function chatRow(o) {
+    return `<a class="chrow" href="#/c/${encodeURIComponent(o.key)}">
+      <span class="ava" style="background:${o.color}">${esc(o.ava)}</span>
+      <span class="chmid">
+        <span class="chtop"><b>${esc(o.name)}</b><i class="chtime">${esc(o.at ? timeShort(o.at) : '')}</i></span>
+        <span class="chbot"><span class="chprev">${esc(o.sub || '')}</span>${o.badge ? `<i class="chbadge">${o.badge > 9 ? '9+' : o.badge}</i>` : ''}</span>
+        ${o.waitText ? `<span class="chwait">${esc(o.waitText)}</span>` : ''}
+      </span>
+    </a>`;
+  }
+  function chatsView() {
+    const rows = CHATS.map(c => {
+      if (c.key === 'pay') {
+        const pt = payTotals();
+        return { key: 'pay', name: 'الدفعات · Ödeme', ava: '€', color: c.color, at: lastPayAt(), badge: payUnread(),
+          sub: pt.n ? `المقبوض ${MT.thread.money(pt.rec)} · الباقي ${MT.thread.money(pt.rem)}` : 'ما في دفعات بعد' };
+      }
+      const items = itemsFor(c.key);
+      const last = items.map(o => ({ o, m: lastMsgOf(o) })).filter(x => x.m).sort((a, b) => new Date(b.m.at) - new Date(a.m.at))[0];
+      const badge = items.reduce((n, o) => n + unreadFor(o), 0);
+      const waitN = items.filter(o => MT.thread && MT.thread.unanswered(o)).length;
+      let prev = c.sub;
+      if (last) prev = (last.m.by === role ? 'أنت: ' : '') + (oneLine(last.m.text) || (last.m.price ? 'سعر' : ''));
+      else if (items.length) prev = items.length + (c.key === 'gunluk' ? ' مهمة' : ' طلب');
+      return { key: c.key, name: c.name, ava: c.ava, color: c.color, at: last ? last.m.at : null, badge, sub: prev,
+        waitText: (c.key === 'oteller' && waitN) ? waitN + ' بانتظار الرد' : '' };
+    });
+    const waitAll = itemsFor('oteller').filter(o => MT.thread && MT.thread.unanswered(o)).length;
+    return `<div class="chats">
+      <div class="chats-head"><div><h2>المحادثات</h2><p>أربع محادثات · ماجد وإبراهيم${waitAll ? ' · ' + waitAll + ' طلب بانتظار الرد' : ''}</p></div></div>
+      <div class="chatlist">${rows.map(chatRow).join('')}</div>
+    </div>`;
+  }
+  function chatScreen(key) {
+    if (key === 'pay') return payChat();
+    return mergedChat(key);
   }
 
   /* ---------- request sheet ---------- */
@@ -848,15 +929,14 @@
     const [seg] = h.split('/');
     const key = chatKeyFromHash();
     if (key) {
-      const o = objForChat(key);
-      if (o && MT.thread) {
-        const n = unreadFor(o);
-        MT.thread.markSeen(o, role);
+      if (MT.thread && key !== 'pay') {
+        const items = itemsFor(key);
+        const n = items.reduce((s, o) => s + unreadFor(o), 0);
+        items.forEach(o => MT.thread.markSeen(o, role));
         if (n) save();
       }
+      mergedScroll = null;
       render();
-      const log = document.querySelector('.chat-log');
-      if (log) log.scrollTop = log.scrollHeight;
       window.scrollTo(0, 0);
       return;
     }
@@ -879,6 +959,7 @@
         if (form) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }, 140);
     },
+    setComposeTarget: (chatKey, id) => { composeTarget[chatKey] = id; },
     refresh: () => { refreshAlerts(); render(); },
     refreshSheet: () => {
       const sh = $('#sheet');
