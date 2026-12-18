@@ -47,7 +47,7 @@
   function statusCount(k) { return state.requests.filter(r => r.status === k).length; }
   function activeCount() { return state.requests.filter(r => !['confirmed', 'cancelled'].includes(r.status)).length; }
   function confPending() { return state.requests.filter(r => r.status === 'confirmed' && !(r.confirma && r.confirma.doneAt)).length; }
-  function payPending() { return state.requests.filter(r => r.status === 'confirmed' && (!r.payment || r.payment.state !== 'paid')).length; }
+  function payPending() { return MT.thread ? MT.thread.payPending() : 0; }
   function tomorrowISO() { const d = new Date(); d.setDate(d.getDate() + 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   function tomorrowJobs() { return (state.jobs || []).filter(j => j.date === tomorrowISO()); }
   function byId(id) { return state.requests.find(r => r.id === id); }
@@ -94,8 +94,11 @@
   /* ---------- persist ---------- */
   async function save() { await S.save(state); }
   function log(req, actor, kind, text, from, to) {
+    const at = new Date().toISOString();
     req.history = req.history || [];
-    req.history.push({ at: new Date().toISOString(), actor, kind, text, from: from || null, to: to || null });
+    req.history.push({ at, actor, kind, text, from: from || null, to: to || null });
+    /* every entry also lands in the conversation so the thread is the whole story */
+    if (MT.thread && MT.thread.pushSystem) MT.thread.pushSystem(req, actor, text);
   }
   function setStatus(req, to, actor) {
     if (req.status === to) return;
@@ -147,7 +150,8 @@
     if (role === 'ibrahim' && r.status === 'viewed_by_ibrahim')
       actions = `<button class="btn btn-gold btn-mini" data-act="open" data-id="${r.id}">أضف السعر</button>` + actions;
 
-    return `<article class="card ${r.status === 'cancelled' ? 'is-cancelled' : ''}" id="card-${r.id}">
+    const waiting = MT.thread ? MT.thread.unanswered(r) : false;
+    return `<article class="card ${r.status === 'cancelled' ? 'is-cancelled' : ''}${waiting ? ' awaiting' : ''}" id="card-${r.id}">
       <div class="card-head">
         <div class="type-ico">${typeIc(r.type)}</div>
         <div class="card-title">
@@ -163,8 +167,18 @@
       </div>
       ${r.notes ? `<div class="notes">${esc(r.notes)}</div>` : ''}
       ${price}
+      ${cardFlags(r)}
       <div class="card-foot">${actions}</div>
     </article>`;
+  }
+
+  function cardFlags(r) {
+    const n = (r.thread || []).length;
+    const nw = MT.thread ? MT.thread.newEditsFor(r, role) : 0;
+    const chip = MT.thread ? MT.thread.editChip(r, role) : '';
+    const chat = n ? `<button type="button" class="chat-flag" data-act="open-chat" data-id="${r.id}">${ic('note')} محادثة <b>${n}</b>${nw ? ` <i>· ${nw} تعديل جديد</i>` : ''}</button>` : '';
+    if (!chip && !chat) return '';
+    return `<div class="card-flags">${chip}${chat}</div>`;
   }
 
   function viewTalabat() {
@@ -172,11 +186,20 @@
       .concat(cfg.statuses.map(s => ({ key: s.key, label: s.chip, n: statusCount(s.key) })))
       .filter(c => c.key === 'all' || c.n > 0);
     const list = state.requests
-      .filter(r => filter === 'all' ? true : r.status === filter)
+      .filter(r => filter === 'all' ? true
+        : filter === 'waiting' ? (r.status !== 'cancelled' && MT.thread.unanswered(r))
+        : r.status === filter)
       .filter(r => !q || (r.service + ' ' + r.id + ' ' + (r.client ? r.client.name : '') + ' ' + (r.notes || '')).toLowerCase().includes(q.toLowerCase()))
       .sort((a, b) => new Date(b.history[b.history.length - 1].at) - new Date(a.history[a.history.length - 1].at));
 
+    const waitN = MT.thread ? MT.thread.waitingCount() : 0;
+    const waitPill = waitN ? `<button type="button" class="wait-pill${filter === 'waiting' ? ' active' : ''}" data-act="filter" data-key="waiting">
+        <span class="wp-ico">${ic('clock')}</span>
+        <span class="wp-txt">بانتظار رد إبراهيم</span>
+        <b>${waitN}</b>
+      </button>` : '';
     return `<div class="page-head"><div><h2>الطلبات</h2><p>${activeCount()} طلب شغّال · ${statusCount('confirmed')} مؤكد</p></div></div>
+      ${waitPill}
       <div class="chips">${chips.map(c => `<button class="chip ${filter === c.key ? 'active' : ''}" data-act="filter" data-key="${c.key}">${esc(c.label)} <b>${c.n}</b></button>`).join('')}</div>
       <div class="search">${ic('note')}<input id="q" type="search" placeholder="دوّر باسم الفندق أو رقم الطلب" value="${esc(q)}" /></div>
       ${list.length ? list.map(requestCard).join('') : `<div class="empty"><h3>ما في طلبات بهالحالة</h3><p>جرّب تبويب ثاني أو امسح البحث.</p></div>`}`;
@@ -196,6 +219,9 @@
           <h3>${esc(r.service)}<br><span dir="ltr" style="font-weight:600;font-size:11px;color:#61708A">${esc(fmtRange(r))} · ${esc(r.id)}</span></h3>
           ${done ? `<span class="done-flag">تم · ${esc(cfg.roles[r.confirma.doneBy] ? cfg.roles[r.confirma.doneBy].label : r.confirma.doneBy)} · ${esc(clock(r.confirma.doneAt))}</span>` : pill('confirmed')}
         </div>
+        ${MT.thread.ticksHtml(r, role)}
+        ${(role === 'majed' && MT.thread && !MT.thread.hasJobPost(r)) ? `<button type="button" class="btn btn-gold btn-mini" data-tact="post-job" data-id="${r.id}" style="margin:8px 0 0">أنزل الشغلة المؤكدة عالمحادثة</button>` : ''}
+        ${MT.thread ? MT.thread.html(r, 'req', role, { ctx: 'c' }) : ''}
         <pre class="conf-text" id="ct-${r.id}">${esc(text)}</pre>
         <div class="conf-actions">
           <button class="btn btn-navy btn-mini" data-act="copy-text" data-id="${r.id}">نسخ النص</button>
@@ -208,28 +234,7 @@
 
   /* ---------- tab 3: ödeme ---------- */
   function viewOdeme() {
-    const list = state.requests.filter(r => r.status === 'confirmed');
-    if (!list.length) return `<div class="empty"><h3>ما في مدفوعات</h3><p>بتطلع هنا بعد تأكيد أول حجز.</p></div>`;
-    const rows = r => {
-      const pay = r.payment || {};
-      const stateCls = pay.state === 'paid' ? 'paid' : pay.state === 'link' ? 'link' : 'wait';
-      const stateTxt = pay.state === 'paid' ? 'مدفوع' : pay.state === 'link' ? 'الرابط مرسل' : 'بانتظار';
-      const linkRow = pay.link
-        ? `<div class="pay-row"><span class="k">رابط الدفع</span><span class="v">${esc(pay.link)}</span><button class="btn btn-ghost btn-mini" data-act="copy-link" data-id="${r.id}">نسخ</button></div>`
-        : `<div class="pay-row missing"><span class="k">رابط الدفع</span><span class="v ar">ما انبعت بعد</span><button class="btn btn-ghost btn-mini" data-act="add-link" data-id="${r.id}">أضف</button></div>`;
-      const rec = pay.receipt
-        ? `<div class="pay-row"><span class="k">وصل الاستلام</span>${pay.receipt.img ? `<img class="thumb" src="${pay.receipt.img}" alt="" />` : ''}<span class="v">${esc(pay.receipt.label)}</span></div>`
-        : `<div class="pay-row missing"><span class="k">وصل الاستلام</span><span class="v ar">ما في وصل</span></div>`;
-      const conf = pay.confirmation
-        ? `<div class="pay-row"><span class="k">تأكيد الحجز</span>${pay.confirmation.img ? `<img class="thumb" src="${pay.confirmation.img}" alt="" />` : ''}<span class="v">${esc(pay.confirmation.label)}</span></div>`
-        : `<div class="pay-row missing"><span class="k">تأكيد الحجز</span><span class="v ar">ما في صورة تأكيد</span></div>`;
-      return `<article class="pay-card">
-        <div class="pay-top"><div class="type-ico">${typeIc(r.type)}</div><h3>${esc(r.service)}</h3><span class="pay-state ${stateCls}">${stateTxt}</span></div>
-        <p style="margin:-2px 0 9px;font-size:11.5px;color:#61708A"><span dir="ltr">${esc(fmtRange(r))}</span> · ${esc(r.id)} · ${esc(r.client.name)}</p>
-        <div class="pay-rows">${linkRow}${rec}${conf}</div>
-      </article>`;
-    };
-    return `<div class="page-head"><div><h2>Ödeme linki</h2><p>رابط الدفع والوصل وصورة تأكيد الحجز لكل حجز</p></div></div>` + list.map(rows).join('');
+    return MT.thread ? MT.thread.odemeView(role) : '';
   }
 
   /* ---------- tab 4: günlük iş ---------- */
@@ -245,11 +250,20 @@
           <p>${esc(j.from)} → ${esc(j.to)}${j.flight ? ' · ' + esc(j.flight) : ''}</p>
           <p>${j.pax} kişi${j.driver ? ' · ' + esc(j.driver) : ''}${j.price ? ' · ' + j.price + ' €' : ''}</p>
           <span class="tag" dir="rtl">${j.kind === 'arrival' ? 'استقبال' : j.kind === 'departure' ? 'توصيل' : j.kind === 'tour' ? 'جولة' : 'نقل'}</span>
+          ${jobFlag(j)}
         </div></div>`).join('')
       : `<div class="empty"><h3>ما في شغل بكرا</h3><p>أول ما يتأكد حجز بتاريخ بكرا بيطلع هون.</p></div>`;
     return head + `<div style="height:12px"></div>` + list + `
       <div class="msg-box"><h3>${ic('note')} الرسالة الجاهزة (تركي)</h3><pre id="daily-msg">${esc(msg)}</pre>
         <button class="btn btn-gold btn-mini" data-act="copy-daily">نسخ الرسالة</button></div>`;
+  }
+
+  function jobFlag(j) {
+    if (!MT.thread) return '';
+    const n = (j.thread || []).length;
+    const nw = MT.thread.newEditsFor(j, role);
+    const chip = MT.thread.editChip(j, role);
+    return `${chip}<button type="button" class="job-flag" dir="rtl" data-act="open-job" data-id="${j.id}">${ic('note')} محادثة${n ? ` <b>${n}</b>` : ''}${nw ? ` <i>· ${nw} جديد</i>` : ''}</button>`;
   }
 
   /* ---------- request sheet ---------- */
@@ -263,7 +277,7 @@
     return `
       <h2 class="detail-title" id="sheet-title">${esc(r.service)}</h2>
       <p class="detail-sub">${esc(r.id)} · ${esc(t.label)} · <span dir="ltr">${esc(fmtRange(r))}</span></p>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${pill(r.status)}${done ? `<span class="done-flag">تم · ${esc(cfg.roles[r.confirma.doneBy] ? cfg.roles[r.confirma.doneBy].label : '')}</span>` : ''}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${pill(r.status)}${done ? `<span class="done-flag">تم · ${esc(cfg.roles[r.confirma.doneBy] ? cfg.roles[r.confirma.doneBy].label : '')}</span>` : ''}${MT.thread ? MT.thread.editChip(r, role, true) : ''}</div>
       <dl class="dl">
         <dt>الزبون</dt><dd>${esc(r.client.name)} · <span dir="ltr">${esc(r.client.phone)}</span></dd>
         <dt>إيميل</dt><dd dir="ltr" style="text-align:right">${esc(r.client.email)}</dd>
@@ -273,6 +287,12 @@
         ${r.sale ? `<dt>البيع</dt><dd>${r.sale.perNight ? `<span dir="ltr">${r.sale.perNight} €</span> / ليلة` : `<span dir="ltr">${(r.sale.total || 0)} €</span> إجمالي`}</dd>` : ''}
         ${r.deposit ? `<dt>الدفعة</dt><dd><span dir="ltr">${r.deposit} €</span></dd>` : ''}
       </dl>
+
+      ${MT.thread ? MT.thread.html(r, 'req', role, { ctx: 's' }) : ''}
+
+      ${MT.thread && MT.thread.offerTickHtml ? MT.thread.offerTickHtml(r, role) : ''}
+
+      ${(r.status === 'confirmed' && MT.thread) ? `<div class="sect">تأكيد الشغلة</div>${MT.thread.ticksHtml(r, role)}` : ''}
 
       <div class="sect">تغيير الحالة</div>
       <div class="two-col">
@@ -292,13 +312,7 @@
       <div class="field"><label>ملاحظات</label><textarea id="ed-notes">${esc(r.notes || '')}</textarea></div>
       <button class="btn btn-ghost" data-act="save-edit" data-id="${r.id}">حفظ التعديل</button>
 
-      <div class="sect">المدفوعات</div>
-      <div class="field"><label>رابط الدفع</label><input id="pay-link" dir="ltr" placeholder="https://…" value="${esc(pay.link || '')}" /></div>
-      <div class="two-col">
-        <div class="field"><label>وصل الاستلام</label><input id="pay-receipt" placeholder="RECPT-… · المبلغ" value="${esc(pay.receipt ? pay.receipt.label : '')}" /></div>
-        <div class="field"><label>تأكيد الحجز</label><input id="pay-conf" placeholder="اسم صورة التأكيد" value="${esc(pay.confirmation ? pay.confirmation.label : '')}" /></div>
-      </div>
-      <button class="btn btn-ghost" data-act="save-pay" data-id="${r.id}">حفظ المدفوعات</button>
+      ${MT.thread ? MT.thread.paySection(r, role) : ''}
 
       <div class="sect">نص الكونفرما</div>
       <pre class="conf-text" style="border:1px solid var(--line);border-radius:12px">${esc(conf)}</pre>
@@ -316,12 +330,56 @@
     `;
   }
 
-  function openSheet(id) {
+  function jobSheetHtml(j) {
+    const r = j.requestId ? byId(j.requestId) : null;
+    const kindTxt = j.kind === 'arrival' ? 'استقبال' : j.kind === 'departure' ? 'توصيل' : j.kind === 'tour' ? 'جولة' : 'نقل';
+    return `
+      <h2 class="detail-title" id="sheet-title">${esc(j.title)}</h2>
+      <p class="detail-sub">${esc(j.id)}${r ? ' · ' + esc(r.id) : ''} · <span dir="ltr">${esc(j.date)} · ${esc(j.time)}</span></p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="status-pill" data-status="confirmed">${kindTxt}</span>${MT.thread ? MT.thread.editChip(j, role, true) : ''}</div>
+      <dl class="dl">
+        <dt>الوقت</dt><dd dir="ltr" style="text-align:right">${esc(j.time)}</dd>
+        <dt>المسار</dt><dd dir="ltr" style="text-align:right">${esc(j.from || '—')} → ${esc(j.to || '—')}</dd>
+        ${j.flight ? `<dt>الرحلة</dt><dd dir="ltr" style="text-align:right">${esc(j.flight)}</dd>` : ''}
+        <dt>الأشخاص</dt><dd>${j.pax || '—'}</dd>
+        <dt>السائق</dt><dd>${esc(j.driver || '—')}</dd>
+        <dt>السعر</dt><dd dir="ltr" style="text-align:right">${j.price ? j.price + ' €' : '—'}</dd>
+      </dl>
+
+      ${MT.thread ? MT.thread.html(j, 'job', role) : ''}
+
+      <div class="sect">تعديل الشغلة</div>
+      <div class="two-col">
+        <div class="field"><label>الوقت</label><input id="job-time" type="time" value="${esc(j.time || '')}" /></div>
+        <div class="field"><label>السعر (€)</label><input id="job-price" type="number" min="0" value="${j.price || ''}" /></div>
+      </div>
+      <div class="field"><label>السائق</label><input id="job-driver" value="${esc(j.driver || '')}" /></div>
+      <button class="btn btn-ghost" data-act="save-job" data-id="${j.id}">حفظ التعديل</button>
+      <div class="sheet-actions">${r ? `<button class="btn btn-navy btn-mini" data-act="open" data-id="${r.id}">ملف الطلب</button>` : ''}</div>
+      <div style="height:6px"></div>`;
+  }
+
+  function openSheet(id, keepSeen) {
     const r = byId(id);
     if (!r) return;
     $('#sheet-body').innerHTML = sheetHtml(r);
-    $('#sheet').hidden = false;
+    const sh = $('#sheet');
+    sh.hidden = false; sh.dataset.id = id; sh.dataset.kind = 'req';
     document.body.style.overflow = 'hidden';
+    const lg = document.querySelector(`[data-chatlog="${id}"][data-ctx="s"]`);
+    if (lg) lg.scrollTop = lg.scrollHeight;
+    if (!keepSeen && MT.thread) { MT.thread.markSeen(r, role); save(); }
+  }
+  function openJobSheet(id) {
+    const j = (state.jobs || []).find(x => x.id === id);
+    if (!j) return;
+    $('#sheet-body').innerHTML = jobSheetHtml(j);
+    const sh = $('#sheet');
+    sh.hidden = false; sh.dataset.id = id; sh.dataset.kind = 'job';
+    document.body.style.overflow = 'hidden';
+    const lgj = document.querySelector(`[data-chatlog="${id}"][data-ctx="s"]`);
+    if (lgj) lgj.scrollTop = lgj.scrollHeight;
+    if (MT.thread) { MT.thread.markSeen(j, role); save(); }
   }
   function closeSheet() {
     $('#sheet').hidden = true;
@@ -340,12 +398,16 @@
       body.innerHTML = `<div class="empty"><h3>ما في تنبيهات</h3><p>كل الطلبات ماشية بوقتها.</p></div>`;
       return;
     }
-    body.innerHTML = alerts.map(a => {
-      const r = byId(a.requestId);
+    const mine = alerts.filter(a => a.target === role);
+    const theirs = alerts.filter(a => a.target !== role);
+    body.innerHTML = mine.concat(theirs).map(a => {
       const icon = a.level === 'edit' ? ic('edit') : ic('warn');
+      const forMe = a.target === role;
       return `<div class="alert-item" data-level="${a.level}">
         <div class="ico">${icon}</div>
-        <div class="txt"><b>${esc(a.title)}</b><p>${esc(a.body)}</p><time>${esc(ago(a.since))}</time>
+        <div class="txt"><b>${esc(a.title)}</b>
+          <span class="alert-for ${forMe ? 'me' : 'them'}">${forMe ? 'لك' : 'للطرف التاني'}</span>
+          <p>${esc(a.body)}</p><time>${esc(ago(a.since))}</time>
           <div style="margin-top:6px"><button class="link-btn" data-act="goto" data-id="${a.requestId}">افتح الطلب ←</button></div>
         </div>
       </div>`;
@@ -412,6 +474,7 @@
         role = roleBtn.dataset.role;
         state.settings.role = role;
         await save(); render(); refreshAlerts();
+        try { await MT.alerts.dispatch(state); } catch (_) {}
         toast(role === 'majed' ? 'وضع ماجد' : 'وضع إبراهيم');
         return;
       }
@@ -440,6 +503,29 @@
         openSheet(id);
         setTimeout(() => { const c = $('#card-' + id); if (c) c.classList.add('flash'); }, 60);
       }
+      else if (act === 'open-chat') {
+        openSheet(id);
+        setTimeout(() => { const c = document.querySelector(`[data-chat="${id}"][data-ctx="s"]`); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 90);
+      }
+      else if (act === 'open-job') { openJobSheet(id); }
+      else if (act === 'save-job') {
+        const j = (state.jobs || []).find(x => x.id === id);
+        if (!j) return;
+        const nt = $('#job-time').value || j.time;
+        const np = Number($('#job-price').value) || 0;
+        const nd = $('#job-driver').value || '';
+        if (nt !== j.time || np !== j.price || nd !== (j.driver || '')) {
+          const bits = [];
+          if (nt !== j.time) bits.push(`الوقت ${j.time} ← ${nt}`);
+          if (np !== j.price) bits.push(`السعر ${j.price || '—'} ← ${np || '—'}`);
+          if (nd !== (j.driver || '')) bits.push(`السائق ${j.driver || '—'} ← ${nd || '—'}`);
+          j.time = nt; j.price = np; j.driver = nd;
+          j.editedAt = new Date().toISOString(); j.editedBy = role;
+          if (MT.thread) MT.thread.pushSystem(j, role, 'تعديل الشغلة: ' + bits.join(' · '));
+          await save(); refreshAlerts(); render(); openJobSheet(id);
+          toast('انحفظ التعديل — انحط «معدّل» ووصل تنبيه للطرف التاني');
+        } else { toast('ما تغيّر شي'); }
+      }
       else if (act === 'send-client') { setStatus(r, 'sent_to_client', role); await save(); closeSheet(); render(); toast('تم — الطلب صار «أُرسل للزبون»'); }
       else if (act === 'confirm') { setStatus(r, 'confirmed', role); await save(); closeSheet(); render(); toast('تم التأكيد — صار بالكونفرما'); }
       else if (act === 'cancel') { setStatus(r, 'cancelled', role); await save(); closeSheet(); render(); toast('أُلغي الطلب'); }
@@ -451,28 +537,24 @@
       }
       else if (act === 'save-edit') {
         const before = JSON.stringify([r.dates, r.notes, r.supplier, r.sale]);
+        const oldIn = r.dates.in, oldOut = r.dates.out, oldNotes = r.notes || '';
+        const oldSup = r.supplier ? r.supplier.perNight : null, oldSale = r.sale ? r.sale.perNight : null;
         r.dates.in = $('#ed-in').value || r.dates.in;
         r.dates.out = $('#ed-out').value || r.dates.out;
         r.notes = $('#ed-notes').value;
         if ($('#ed-sup')) r.supplier = { perNight: Number($('#ed-sup').value) || 0, currency: 'EUR' };
         if ($('#ed-sale')) r.sale = { perNight: Number($('#ed-sale').value) || 0, currency: 'EUR' };
         if (JSON.stringify([r.dates, r.notes, r.supplier, r.sale]) !== before) {
+          const bits = [];
+          if (r.dates.in !== oldIn || r.dates.out !== oldOut) bits.push(`التواريخ ${oldIn}→${oldOut} صارت ${r.dates.in}→${r.dates.out}`);
+          if (r.supplier && r.supplier.perNight !== oldSup) bits.push(`سعر الشراء ${oldSup == null ? '—' : oldSup} ← ${r.supplier.perNight}`);
+          if (r.sale && r.sale.perNight !== oldSale) bits.push(`سعر البيع ${oldSale == null ? '—' : oldSale} ← ${r.sale.perNight}`);
+          if ((r.notes || '') !== oldNotes) bits.push('تعديل الملاحظات');
           r.editedAt = new Date().toISOString();
-          log(r, role, 'edit', 'تعديل على الطلب');
+          r.editedBy = role;
+          log(r, role, 'edit', 'تعديل على الطلب: ' + bits.join(' · '));
         }
         await save(); refreshAlerts(); openSheet(id); toast('انحفظ التعديل');
-      }
-      else if (act === 'save-pay') {
-        r.payment = r.payment || {};
-        const link = $('#pay-link').value.trim();
-        const rec = $('#pay-receipt').value.trim();
-        const cf = $('#pay-conf').value.trim();
-        r.payment.link = link;
-        if (rec) r.payment.receipt = Object.assign({ at: new Date().toISOString(), img: 'assets/img/demo-receipt.png' }, r.payment.receipt, { label: rec });
-        if (cf) r.payment.confirmation = Object.assign({ at: new Date().toISOString(), img: 'assets/img/demo-booking.png' }, r.payment.confirmation, { label: cf });
-        r.payment.state = (r.payment.receipt && r.payment.confirmation) ? 'paid' : (link ? 'link' : 'wait');
-        log(r, role, 'payment', 'تحديث بيانات الدفع');
-        await save(); openSheet(id); render(); toast('انحفظت المدفوعات');
       }
       else if (act === 'copy-link') { copy(r.payment.link, 'انتسخ رابط الدفع'); }
       else if (act === 'copy-text') { copy((r.confirma && r.confirma.text) || MT.confirma.forRequest(r, state.jobs), 'انتسخ نص الكونفرما'); }
@@ -489,6 +571,7 @@
       }
       else if (act === 'reset-demo') {
         state = await S.resetDemo(); role = 'majed'; filter = 'all'; q = '';
+        if (MT.thread && MT.thread.migrate(state)) await S.save(state);
         $('#install').hidden = true; document.body.style.overflow = '';
         refreshAlerts(); render(); toast('رجعنا البيانات التجريبية');
       }
@@ -538,11 +621,37 @@
     }
   }
 
+  /* ---------- bridge for thread.js ---------- */
+  MT.app = {
+    role: () => role,
+    /* from the Ödeme row viewer: open the request and load that payment into the edit form */
+    openPaymentEdit: (reqId, payId) => {
+      openSheet(reqId, true);
+      setTimeout(() => {
+        const btn = document.querySelector(`[data-tact="pay-edit"][data-id="${reqId}"][data-pay="${payId}"]`);
+        if (btn) btn.click();
+        const form = document.querySelector(`form[data-tact="pay-form"][data-id="${reqId}"]`);
+        if (form) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 140);
+    },
+    refresh: () => { refreshAlerts(); render(); },
+    refreshSheet: () => {
+      const sh = $('#sheet');
+      if (sh.hidden || !sh.dataset.id) return;
+      const scroller = sh.querySelector('.sheet');
+      const top = scroller ? scroller.scrollTop : 0;
+      if (sh.dataset.kind === 'job') openJobSheet(sh.dataset.id); else openSheet(sh.dataset.id, true);
+      const s2 = $('#sheet').querySelector('.sheet');
+      if (s2) s2.scrollTop = top;
+    }
+  };
+
   /* ---------- boot ---------- */
   async function start() {
     if (started) return;
     started = true;
     state = await S.load();
+    if (MT.thread && MT.thread.migrate(state)) await S.save(state);
     role = (state.settings && state.settings.role) || 'majed';
     S.subscribe((next, meta) => { if (meta.source === 'remote-tab') { state = next; role = state.settings.role || role; render(); refreshAlerts(); } });
     refreshAlerts();
