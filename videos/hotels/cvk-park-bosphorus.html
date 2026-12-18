@@ -27,6 +27,13 @@
 .vcard figcaption{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:5px;text-align:center;line-height:1.45}
 .vcard figcaption .ar{font-size:12.5px;color:var(--mut)}
 .vcard figcaption .en{unicode-bidi:isolate;direction:ltr;font-weight:700;font-size:11.5px;color:var(--gd);letter-spacing:.02em}
+.rooms{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.room{background:#fff;border:1px solid rgba(15,27,51,.10);border-radius:16px;padding:14px 14px 10px;box-shadow:0 4px 14px rgba(15,27,51,.05)}
+.room h3{margin:0;font-size:17px;color:var(--gd);line-height:1.35}
+.room .ren{margin:1px 0 6px;font-size:12px;color:var(--mut);font-weight:600}
+.room .specs{margin:0 0 10px;font-size:12.5px;color:var(--mut)}
+.room .vcard figcaption .ar{font-size:12px}
+.room-photos{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -57,15 +64,169 @@
 
   <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=CVK+Park+Bosphorus+Hotel+Istanbul" target="_blank" rel="noopener">📍 افتح الموقع على قوقل مابس</a>
 
-  <h2 class="sec">صور الغرفة</h2>
-  <p class="gal-sub">سوبيريور إطلالة بوسفور: الغرفة والحمّام</p>
-  <div class="gal">
-      <button type="button" data-lb="../media/cvk-park-bosphorus/02.webp">
-        <img src="../media/cvk-park-bosphorus/02.webp" alt="سي في كي بارك بوسفور — صورة 2">
-      </button>
-      <button type="button" data-lb="../media/cvk-park-bosphorus/03.webp">
-        <img src="../media/cvk-park-bosphorus/03.webp" alt="سي في كي بارك بوسفور — صورة 3">
-      </button>
+  <h2 class="sec">الغرف والسويتات</h2>
+  <p class="gal-sub">كل غرفة أو سويت مع فيديوها — اضغط على الصورة وبيشتغل الفيديو</p>
+  <div class="rooms">
+      <article class="room">
+        <h3>سوبيريور إطلالة حديقة</h3>
+        <p class="ren" dir="ltr">Superior Evergreen Room</p>
+        <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة على الحديقة العمودية</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/evergreen.mp4" aria-label="شغّل فيديو سوبيريور إطلالة حديقة">
+            <img src="../media/cvk-park-bosphorus/video/evergreen.jpg" alt="سوبيريور إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو سوبيريور إطلالة حديقة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>سوبيريور إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">Superior City Room</p>
+        <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة مدينة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/superior-city.mp4" aria-label="شغّل فيديو سوبيريور إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/superior-city.jpg" alt="سوبيريور إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو سوبيريور إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>سوبيريور إطلالة بوسفور</h3>
+        <p class="ren" dir="ltr">Superior Bosphorus View Room</p>
+        <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة بوسفور</p>
+        <div class="gal room-photos">
+          <button type="button" data-lb="../media/cvk-park-bosphorus/02.webp"><img src="../media/cvk-park-bosphorus/02.webp" alt="سوبيريور إطلالة بوسفور — الحمّام"></button>
+          <button type="button" data-lb="../media/cvk-park-bosphorus/03.webp"><img src="../media/cvk-park-bosphorus/03.webp" alt="سوبيريور إطلالة بوسفور — الغرفة"></button>
+        </div>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/superior-bosphorus.mp4" aria-label="شغّل فيديو سوبيريور إطلالة بوسفور">
+            <img src="../media/cvk-park-bosphorus/video/superior-bosphorus.jpg" alt="سوبيريور إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو سوبيريور إطلالة بوسفور</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>ديلوكس إطلالة حديقة</h3>
+        <p class="ren" dir="ltr">Deluxe Evergreen Room</p>
+        <p class="specs">40 م² · سرير كينغ أو سريران توأم · إطلالة على الحديقة العمودية</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/deluxe-evergreen.mp4" aria-label="شغّل فيديو ديلوكس إطلالة حديقة">
+            <img src="../media/cvk-park-bosphorus/video/deluxe-evergreen.jpg" alt="ديلوكس إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو ديلوكس إطلالة حديقة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>ديلوكس إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">Deluxe City View Room</p>
+        <p class="specs">40 م² · سرير كينغ أو سريران توأم · إطلالة مدينة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/deluxe-city.mp4" aria-label="شغّل فيديو ديلوكس إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/deluxe-city.jpg" alt="ديلوكس إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو ديلوكس إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>ديلوكس إطلالة بوسفور</h3>
+        <p class="ren" dir="ltr">Deluxe Bosphorus View Room</p>
+        <p class="specs">42 م² · سرير كينغ أو سريران توأم · إطلالة بوسفور</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/deluxe-bosphorus.mp4" aria-label="شغّل فيديو ديلوكس إطلالة بوسفور">
+            <img src="../media/cvk-park-bosphorus/video/deluxe-bosphorus.jpg" alt="ديلوكس إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو ديلوكس إطلالة بوسفور</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>إكزيكيوتيف إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">Executive City View Room</p>
+        <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة مدينة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/exec-city.mp4" aria-label="شغّل فيديو إكزيكيوتيف إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/exec-city.jpg" alt="إكزيكيوتيف إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو إكزيكيوتيف إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>إكزيكيوتيف إطلالة بوسفور</h3>
+        <p class="ren" dir="ltr">Executive Bosphorus View Room</p>
+        <p class="specs">35 م² · سرير كينغ أو سريران توأم · إطلالة بوسفور</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/exec-bosphorus.mp4" aria-label="شغّل فيديو إكزيكيوتيف إطلالة بوسفور">
+            <img src="../media/cvk-park-bosphorus/video/exec-bosphorus.jpg" alt="إكزيكيوتيف إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو إكزيكيوتيف إطلالة بوسفور</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>سويت لاكشري إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">Luxury Suite City View</p>
+        <p class="specs">65 م² · سرير كينغ · إطلالة مدينة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/luxury-suite.mp4" aria-label="شغّل فيديو سويت لاكشري إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/luxury-suite.jpg" alt="سويت لاكشري إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو سويت لاكشري إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>سويت لاكشري غرفتين نوم</h3>
+        <p class="ren" dir="ltr">Luxury Suite 2 Bedroom</p>
+        <p class="specs">سرير كينغ وغرفة نوم ثانية</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/luxury-suite-2br.mp4" aria-label="شغّل فيديو سويت لاكشري غرفتين نوم">
+            <img src="../media/cvk-park-bosphorus/video/luxury-suite-2br.jpg" alt="سويت لاكشري غرفتين نوم — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو سويت لاكشري غرفتين نوم</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>سويت إطلالة بوسفور مع تراس</h3>
+        <p class="ren" dir="ltr">Terrace Bosphorus Suite</p>
+        <p class="specs">60 م² · سرير كينغ · تراس بإطلالة بوسفور</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/terrace-suite.mp4" aria-label="شغّل فيديو سويت إطلالة بوسفور مع تراس">
+            <img src="../media/cvk-park-bosphorus/video/terrace-suite.jpg" alt="سويت إطلالة بوسفور مع تراس — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو سويت إطلالة بوسفور مع تراس</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>كورنر سويت إطلالة بوسفور</h3>
+        <p class="ren" dir="ltr">Corner Bosphorus Suite</p>
+        <p class="specs">108 م² · سرير كينغ · إطلالة بوسفور</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/corner-suite.mp4" aria-label="شغّل فيديو كورنر سويت إطلالة بوسفور">
+            <img src="../media/cvk-park-bosphorus/video/corner-suite.jpg" alt="كورنر سويت إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو كورنر سويت إطلالة بوسفور</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>السويت الرئاسي</h3>
+        <p class="ren" dir="ltr">Presidential Suite</p>
+        <p class="specs">850 م² · سرير كينغ وسريران توأم</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/presidential-suite.mp4" aria-label="شغّل فيديو السويت الرئاسي">
+            <img src="../media/cvk-park-bosphorus/video/presidential-suite.jpg" alt="السويت الرئاسي — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو السويت الرئاسي</span></figcaption>
+        </figure>
+      </article>
   </div>
 
   <h2 class="sec">اللوبي والاستقبال</h2>
@@ -213,86 +374,141 @@
       </figure>
   </div>
 
-  <h2 class="sec">فيديوهات الشقق الفندقية</h2>
-  <p class="gal-sub">CVK Park Bosphorus Residences — شقق بغرف نوم وصالة ومطبخ</p>
-  <div class="vgrid">
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/studio-res.mp4" aria-label="شغّل فيديو ستوديو">
-          <img src="../media/cvk-park-bosphorus/video/studio-res.jpg" alt="ستوديو — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">ستوديو</span><span class="en" dir="ltr">Studio</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/1br-garden.mp4" aria-label="شغّل فيديو شقة غرفة نوم — إطلالة حديقة">
-          <img src="../media/cvk-park-bosphorus/video/1br-garden.jpg" alt="شقة غرفة نوم — إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة غرفة نوم — إطلالة حديقة</span><span class="en" dir="ltr">One Bedroom Residence Garden View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/1br-city.mp4" aria-label="شغّل فيديو شقة غرفة نوم — إطلالة مدينة">
-          <img src="../media/cvk-park-bosphorus/video/1br-city.jpg" alt="شقة غرفة نوم — إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة غرفة نوم — إطلالة مدينة</span><span class="en" dir="ltr">One Bedroom Residence City View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-city.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة مدينة">
-          <img src="../media/cvk-park-bosphorus/video/2br-city.jpg" alt="شقة غرفتين نوم — إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة غرفتين نوم — إطلالة مدينة</span><span class="en" dir="ltr">Two Bedroom Residence with City View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-garden.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة حديقة">
-          <img src="../media/cvk-park-bosphorus/video/2br-garden.jpg" alt="شقة غرفتين نوم — إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة غرفتين نوم — إطلالة حديقة</span><span class="en" dir="ltr">Two Bedroom Residence with Garden View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-bosphorus.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة بوسفور">
-          <img src="../media/cvk-park-bosphorus/video/2br-bosphorus.jpg" alt="شقة غرفتين نوم — إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة غرفتين نوم — إطلالة بوسفور</span><span class="en" dir="ltr">Two Bedroom Residence with Bosphorus View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-bosphorus-terrace.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة بوسفور مع تراس">
-          <img src="../media/cvk-park-bosphorus/video/2br-bosphorus-terrace.jpg" alt="شقة غرفتين نوم — إطلالة بوسفور مع تراس — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة غرفتين نوم — إطلالة بوسفور مع تراس</span><span class="en" dir="ltr">Two Bedroom Residence Bosphorus View with Terrace</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-city.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة مدينة">
-          <img src="../media/cvk-park-bosphorus/video/3br-city.jpg" alt="شقة 3 غرف نوم — إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة 3 غرف نوم — إطلالة مدينة</span><span class="en" dir="ltr">Three Bedroom Residence with City View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-garden.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة حديقة">
-          <img src="../media/cvk-park-bosphorus/video/3br-garden.jpg" alt="شقة 3 غرف نوم — إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة 3 غرف نوم — إطلالة حديقة</span><span class="en" dir="ltr">Three Bedroom Residence with Garden View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-bosphorus.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة بوسفور">
-          <img src="../media/cvk-park-bosphorus/video/3br-bosphorus.jpg" alt="شقة 3 غرف نوم — إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة 3 غرف نوم — إطلالة بوسفور</span><span class="en" dir="ltr">Three Bedroom Residence with Bosphorus View</span></figcaption>
-      </figure>
-      <figure class="vcard">
-        <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-bosphorus-terrace.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة بوسفور مع تراس">
-          <img src="../media/cvk-park-bosphorus/video/3br-bosphorus-terrace.jpg" alt="شقة 3 غرف نوم — إطلالة بوسفور مع تراس — فيديو" width="640" height="360" loading="lazy" decoding="async">
-          <span class="vic" aria-hidden="true"></span>
-        </button>
-        <figcaption><span class="ar">شقة 3 غرف نوم — إطلالة بوسفور مع تراس</span><span class="en" dir="ltr">Three Bedroom Residence Bosphorus View with terrace</span></figcaption>
-      </figure>
+  <h2 class="sec">الشقق الفندقية</h2>
+  <p class="gal-sub">CVK Park Bosphorus Residences — كل شقة مع فيديوها</p>
+  <div class="rooms">
+      <article class="room">
+        <h3>ستوديو</h3>
+        <p class="ren" dir="ltr">Studio</p>
+        <p class="specs">50–56 م² · سرير كينغ</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/studio-res.mp4" aria-label="شغّل فيديو ستوديو">
+            <img src="../media/cvk-park-bosphorus/video/studio-res.jpg" alt="ستوديو — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو ستوديو</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة غرفة نوم — إطلالة حديقة</h3>
+        <p class="ren" dir="ltr">One Bedroom Residence Garden View</p>
+        <p class="specs">100 م² · غرفة نوم وصالة ومطبخ</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/1br-garden.mp4" aria-label="شغّل فيديو شقة غرفة نوم — إطلالة حديقة">
+            <img src="../media/cvk-park-bosphorus/video/1br-garden.jpg" alt="شقة غرفة نوم — إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة غرفة نوم — إطلالة حديقة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة غرفة نوم — إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">One Bedroom Residence City View</p>
+        <p class="specs">70 م² · غرفة نوم وصالة ومطبخ</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/1br-city.mp4" aria-label="شغّل فيديو شقة غرفة نوم — إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/1br-city.jpg" alt="شقة غرفة نوم — إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة غرفة نوم — إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة غرفتين نوم — إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">Two Bedroom Residence with City View</p>
+        <p class="specs">120 م² · غرفتا نوم وصالة ومطبخ</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-city.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/2br-city.jpg" alt="شقة غرفتين نوم — إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة غرفتين نوم — إطلالة حديقة</h3>
+        <p class="ren" dir="ltr">Two Bedroom Residence with Garden View</p>
+        <p class="specs">120 م² · غرفتا نوم وصالة ومطبخ</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-garden.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة حديقة">
+            <img src="../media/cvk-park-bosphorus/video/2br-garden.jpg" alt="شقة غرفتين نوم — إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة حديقة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة غرفتين نوم — إطلالة بوسفور</h3>
+        <p class="ren" dir="ltr">Two Bedroom Residence with Bosphorus View</p>
+        <p class="specs">120 م² · غرفتا نوم وصالة ومطبخ</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-bosphorus.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة بوسفور">
+            <img src="../media/cvk-park-bosphorus/video/2br-bosphorus.jpg" alt="شقة غرفتين نوم — إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة بوسفور</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة غرفتين نوم — إطلالة بوسفور مع تراس</h3>
+        <p class="ren" dir="ltr">Two Bedroom Residence Bosphorus View with Terrace</p>
+        <p class="specs">165 م² · غرفتا نوم وتراس</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/2br-bosphorus-terrace.mp4" aria-label="شغّل فيديو شقة غرفتين نوم — إطلالة بوسفور مع تراس">
+            <img src="../media/cvk-park-bosphorus/video/2br-bosphorus-terrace.jpg" alt="شقة غرفتين نوم — إطلالة بوسفور مع تراس — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة غرفتين نوم — إطلالة بوسفور مع تراس</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة 3 غرف نوم — إطلالة مدينة</h3>
+        <p class="ren" dir="ltr">Three Bedroom Residence with City View</p>
+        <p class="specs">160 م² · ثلاث غرف نوم وصالة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-city.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة مدينة">
+            <img src="../media/cvk-park-bosphorus/video/3br-city.jpg" alt="شقة 3 غرف نوم — إطلالة مدينة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة مدينة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة 3 غرف نوم — إطلالة حديقة</h3>
+        <p class="ren" dir="ltr">Three Bedroom Residence with Garden View</p>
+        <p class="specs">145 م² · ثلاث غرف نوم وصالة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-garden.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة حديقة">
+            <img src="../media/cvk-park-bosphorus/video/3br-garden.jpg" alt="شقة 3 غرف نوم — إطلالة حديقة — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة حديقة</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة 3 غرف نوم — إطلالة بوسفور</h3>
+        <p class="ren" dir="ltr">Three Bedroom Residence with Bosphorus View</p>
+        <p class="specs">160 م² · ثلاث غرف نوم وصالة</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-bosphorus.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة بوسفور">
+            <img src="../media/cvk-park-bosphorus/video/3br-bosphorus.jpg" alt="شقة 3 غرف نوم — إطلالة بوسفور — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة بوسفور</span></figcaption>
+        </figure>
+      </article>
+      <article class="room">
+        <h3>شقة 3 غرف نوم — إطلالة بوسفور مع تراس</h3>
+        <p class="ren" dir="ltr">Three Bedroom Residence Bosphorus View with terrace</p>
+        <p class="specs">160 م² · ثلاث غرف نوم وتراس</p>
+        <figure class="vcard">
+          <button type="button" class="vplay" data-src="../media/cvk-park-bosphorus/video/3br-bosphorus-terrace.mp4" aria-label="شغّل فيديو شقة 3 غرف نوم — إطلالة بوسفور مع تراس">
+            <img src="../media/cvk-park-bosphorus/video/3br-bosphorus-terrace.jpg" alt="شقة 3 غرف نوم — إطلالة بوسفور مع تراس — فيديو" width="640" height="360" loading="lazy" decoding="async">
+            <span class="vic" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ar">فيديو شقة 3 غرف نوم — إطلالة بوسفور مع تراس</span></figcaption>
+        </figure>
+      </article>
   </div>
 
   <a class="btn btn-wa" href="https://wa.me/905411459996" target="_blank" rel="noopener">اسأل عن الفندق على واتساب</a>
