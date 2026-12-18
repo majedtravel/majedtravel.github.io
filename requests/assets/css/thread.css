@@ -336,3 +336,28 @@ html:has(.chatscreen){overflow:hidden}
 .hotel-link .hl-t b{font-size:12.5px;color:#6B4F06}
 .hotel-link .hl-t i{font-style:normal;font-size:10.5px;color:#A08A4E}
 .hotel-link .hl-go{color:#B99A46;font-size:18px;line-height:1}
+
+/* ---- four merged chats ---- */
+.chatscreen .merged{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 14px;background:linear-gradient(#F4F8FB,#EBF1F7)}
+.grp{margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.grp-head{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#F7FAFD;border-bottom:1px solid var(--line)}
+.grp-ava{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.grp-nm{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-id{font-size:10.5px;color:#8A97AB;flex:0 0 auto}
+.grp .chat{margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;flex:none;display:block}
+.grp .chat-log{padding:8px 8px 10px;max-height:none;overflow:visible;flex:none;min-height:0;border-radius:0}
+.reqcard{margin:0 0 8px;background:#FFFDF5;border:1px solid #EBD9A6;border-radius:12px;padding:9px 10px}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc-date{font-size:11px;color:#8A97AB}
+.rc-meta{font-size:12px;color:var(--ink);margin-top:5px;line-height:1.6}
+.rc-price{font-size:12px;font-weight:800;color:#8A6A16;margin-top:4px}
+.reqcard .hotel-link{margin:7px 0 0}
+.rc-act{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.jobcard{background:#F7FAFD;border-color:#DCE6F1}
+.cmp-target{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.cmp-lbl{font-size:11px;color:var(--muted);flex:0 0 auto}
+.cmp-target select{flex:1;min-width:0;font-family:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.chat-compose.merged{padding:9px 10px 10px;border-radius:0}
+.chatscreen .chat-compose.merged{flex:0 0 auto}
+.cmp-lbl{white-space:nowrap}
+.cmp-target select{flex:1 1 auto}
