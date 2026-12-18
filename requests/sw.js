@@ -1,12 +1,13 @@
 /* service worker — app shell cache, offline fallback */
-const V = 'mt-talabat-v1';
+const V = 'mt-talabat-v2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
-  './assets/css/app.css',
+  './assets/css/app.css', './assets/css/thread.css',
   './assets/js/config.js', './assets/js/demo-data.js', './assets/js/storage.js',
-  './assets/js/confirma.js', './assets/js/notify.js', './assets/js/app.js',
+  './assets/js/confirma.js', './assets/js/notify.js', './assets/js/thread.js', './assets/js/app.js',
   './assets/fonts/cairo-arabic.woff2', './assets/fonts/cairo-latin.woff2',
-  './assets/img/logo.png', './assets/img/icon-192.png', './assets/img/icon-512.png'
+  './assets/img/logo.png', './assets/img/icon-192.png', './assets/img/icon-512.png',
+  './assets/img/demo-pay-link.png', './assets/img/demo-invoice.png'
 ];
 
 self.addEventListener('install', (e) => {
