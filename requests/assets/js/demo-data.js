@@ -23,7 +23,7 @@
         room: 'Premium Room · deniz manzaralı', board: 'BB',
         notes: 'الوصول TK 1234 الساعة 02:40 — يفضّل غرفة في طابق عالٍ.',
         status: 'price_received',
-        supplier: { perNight: 320, currency: 'EUR' },
+        supplier: { perNight: 313, currency: 'EUR' },
         sale: { perNight: 385, currency: 'EUR' },
         deposit: 200,
         transfers: { arrival: 60, departure: 60, note: 'VIP Vito' },
@@ -31,7 +31,7 @@
         thread: [
           { id: 't1041-1', at: ago(5), by: 'majed', kind: 'msg', text: 'طلب جديد: Rixos Tersane، من ٤ لـ ٧، ٣ ليال، ٢ كبار وطفل، غرفة Premium فيو بحر مع الفطور. بدي التوفر وسعر الشراء.' },
           { id: 't1041-2', at: ago(4.6), by: 'ibrahim', kind: 'msg', text: 'وصلني، بعمل تشيك وببعتلك.' },
-          { id: 't1041-3', at: agoMin(52), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور buffet.', price: { buy: 320, per: 'night', currency: 'EUR' } },
+          { id: 't1041-3', at: agoMin(52), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور buffet.', price: { buy: 313, per: 'night', currency: 'EUR' } },
           { id: 't1041-4', at: agoMin(45), by: 'majed', kind: 'msg', text: 'تمام، ببيع ٣٨٥ وبجهز العرض للزبون.' },
           { id: 't1041-5', at: agoMin(38), by: 'ibrahim', kind: 'msg', text: 'ملاحظة: الدخول من الساعة ١٤:٠٠ والخروج ١٢:٠٠. الطفل مجاني لحد ٦ سنين.', editedAt: agoMin(12), editedBy: 'ibrahim', edits: [{ at: agoMin(12), by: 'ibrahim', from: 'ملاحظة: الدخول من الساعة ١٥:٠٠ والخروج ١٢:٠٠.', to: 'ملاحظة: الدخول من الساعة ١٤:٠٠ والخروج ١٢:٠٠. الطفل مجاني لحد ٦ سنين.' }] },
           { id: 't1041-6', at: agoMin(30), by: 'majed', kind: 'sys', text: 'أشّر: بعثت العرض للزبون' },
@@ -42,7 +42,7 @@
           { at: ago(5), actor: 'majed', kind: 'created', text: 'أُنشئ الطلب' },
           { at: ago(5), actor: 'majed', kind: 'status', from: null, to: 'sent_to_ibrahim', text: 'أُرسل لإبراهيم' },
           { at: ago(4.3), actor: 'ibrahim', kind: 'status', from: 'sent_to_ibrahim', to: 'viewed_by_ibrahim', text: 'شاهده إبراهيم' },
-          { at: agoMin(50), actor: 'ibrahim', kind: 'status', from: 'viewed_by_ibrahim', to: 'price_received', text: 'وصل السعر: 320 EUR لليلة' }
+          { at: agoMin(50), actor: 'ibrahim', kind: 'status', from: 'viewed_by_ibrahim', to: 'price_received', text: 'وصل السعر: 313 EUR لليلة' }
         ]
       },
       {
@@ -53,14 +53,14 @@
         room: 'Corner Suite · 2 غرف نوم وصالة', board: 'BB',
         notes: 'عائلتان مع أطفال — سريران إضافيان.',
         status: 'sent_to_client',
-        supplier: { perNight: 210, currency: 'EUR' },
+        supplier: { perNight: 227, currency: 'EUR' },
         sale: { perNight: 265, currency: 'EUR' },
         deposit: 300,
         transfers: { arrival: 60, departure: 65, note: 'VIP Vito' },
         payment: { link: '', receipt: null, confirmation: null },
         thread: [
           { id: 't1042-1', at: ago(8), by: 'majed', kind: 'msg', text: 'Wish More Şişli، ٤ ليال، ٢ كبار وطفلين، غرفتين Corner Suite.' },
-          { id: 't1042-2', at: ago(6), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور.', price: { buy: 210, per: 'night', currency: 'EUR' } },
+          { id: 't1042-2', at: ago(6), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور.', price: { buy: 227, per: 'night', currency: 'EUR' } },
           { id: 't1042-3', at: ago(3), by: 'majed', kind: 'msg', text: 'بعت للزبون عرض ٢٦٥. بس بدي أتأكد: السريران الإضافيان مجانيين ولا بيندفع عليهم؟' }
         ],
         seen: { majed: ago(3), ibrahim: ago(4) },
@@ -124,7 +124,7 @@
         room: '2 Bedroom Deluxe · غرفتا نوم وصالة', board: 'BB',
         notes: 'استقبال من IST في يوم الوصول + توديع.',
         status: 'confirmed',
-        supplier: { perNight: 190, currency: 'EUR' },
+        supplier: { perNight: 191, currency: 'EUR' },
         sale: { perNight: 240, currency: 'EUR' },
         deposit: 300,
         transfers: { arrival: 60, departure: 60, note: 'VIP Vito' },
@@ -141,7 +141,7 @@
         },
         thread: [
           { id: 't1045-1', at: ago(26), by: 'majed', kind: 'msg', text: 'Anthill Bomonti، ٤ ليال، ٢+١، 2 Bedroom Deluxe، مع استقبال وتوديع.' },
-          { id: 't1045-2', at: ago(23), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور.', price: { buy: 190, per: 'night', currency: 'EUR' } },
+          { id: 't1045-2', at: ago(23), by: 'ibrahim', kind: 'price', text: 'متوفر مع الفطور.', price: { buy: 191, per: 'night', currency: 'EUR' } },
           { id: 't1045-3', at: ago(20), by: 'majed', kind: 'msg', text: 'الزبون أكّد. بعتتله رابط الدفع لدفعة ٣٠٠.' },
           { id: 't1045-4', at: ago(16), by: 'majed', kind: 'msg', text: 'انقبضت ٣٠٠ عبر الرابط، الباقي ٧٨٠ على الوصول.' },
           { id: 't1045-5', at: ago(15), by: 'ibrahim', kind: 'msg', text: 'تمام، الحجز مثبت والكونفرما جاهزة.' },
@@ -212,7 +212,7 @@
         room: '2+1 · غرفتا نوم وصالة', board: 'RO',
         notes: 'فطور +20€ للشخص. تفضيل فيو الغابة.',
         status: 'replied_client',
-        supplier: { perNight: 130, currency: 'EUR' },
+        supplier: { perNight: 137, currency: 'EUR' },
         sale: { perNight: 175, currency: 'EUR' },
         deposit: 0,
         transfers: { arrival: 60, departure: 60, note: '' },
@@ -233,7 +233,7 @@
         room: 'Deluxe', board: 'BB',
         notes: 'أُلغي — الزبون اختار فندقاً آخر.',
         status: 'cancelled',
-        supplier: { perNight: 200, currency: 'EUR' },
+        supplier: { perNight: 205, currency: 'EUR' },
         sale: { perNight: 250, currency: 'EUR' },
         deposit: 0,
         transfers: { arrival: 0, departure: 0, note: '' },
@@ -253,7 +253,7 @@
         room: 'Grand King', board: 'BB',
         notes: 'دفع كامل — وصل الاستلام وتأكيد الحجز على الجهاز.',
         status: 'confirmed',
-        supplier: { perNight: 140, currency: 'EUR' },
+        supplier: { perNight: 147, currency: 'EUR' },
         sale: { perNight: 185, currency: 'EUR' },
         deposit: 555,
         transfers: { arrival: 60, departure: 60, note: 'VIP Vito' },
@@ -270,7 +270,7 @@
         },
         thread: [
           { id: 't1050-1', at: ago(46), by: 'majed', kind: 'msg', text: 'Grand Hyatt، ٣ ليال، Grand King مع فطور.' },
-          { id: 't1050-2', at: ago(43), by: 'ibrahim', kind: 'price', text: 'السعر لليلة.', price: { buy: 140, per: 'night', currency: 'EUR' } },
+          { id: 't1050-2', at: ago(43), by: 'ibrahim', kind: 'price', text: 'السعر لليلة.', price: { buy: 147, per: 'night', currency: 'EUR' } },
           { id: 't1050-3', at: ago(30), by: 'majed', kind: 'msg', text: 'دفع كامل ٥٥٥ عبر الرابط، والفاتورة محفوظة بصفحة الدفعات.' },
           { id: 't1050-4', at: ago(17), by: 'ibrahim', kind: 'msg', text: 'وصلني تأكيد الحجز، بعتلك الكونفرما.' }
         ],
