@@ -1,5 +1,5 @@
 /* service worker — app shell cache, offline fallback */
-const V = 'mt-talabat-v4';
+const V = 'mt-talabat-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/app.css', './assets/css/thread.css',
