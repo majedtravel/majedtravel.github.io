@@ -16,6 +16,19 @@
 <link rel="apple-touch-startup-image" href="assets/splash-1170x2532.jpg" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="assets/splash-1290x2796.jpg" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* language from the URL (?lang=ar|en|tr) or the stored choice, applied before first paint */
+(function(){try{
+  var m=/[?&]lang=(ar|en|tr)(?:&|$)/.exec(location.search||''),l=m&&m[1];
+  if(!l){try{var s=JSON.parse(localStorage.getItem('mtc')||'{}');l=s&&s.lang}catch(e){}}
+  if(!{ar:1,en:1,tr:1}[l])l='ar';
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar')?'rtl':'ltr';
+  if(l!=='ar')h.className=(h.className?h.className+' ':'')+'i18n-wait';  /* the HTML is already Arabic */
+  setTimeout(function(){h.className=h.className.replace(/\s*i18n-wait/,'')},1500);
+}catch(e){}})();
+</script>
+<style>html.i18n-wait body{visibility:hidden}</style>
 <style>
 :root{--navy:#0f1b33;--gold:#e2bb73;--gd:#a9792b;--iv:#f6f3ee;--ink:#14213a;--mut:#5b6578;--line:#e3dccd;--wa:#0f8a47;--bl:#14589a;color-scheme:light}
 *{box-sizing:border-box;margin:0}
@@ -463,6 +476,9 @@ g.dataset.l=S.lang}
 function localDateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function R(){
 I();
+document.documentElement.className=document.documentElement.className.replace(/\s*i18n-wait/,'');
+/* the anchor is measured while the page is still hidden, so land on it again once it is visible */
+if(location.hash){var _go=function(){try{var el=document.querySelector(location.hash);if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset;window.scrollTo({top:y,left:0,behavior:'instant'});}catch(e){}};_go();setTimeout(_go,80);setTimeout(_go,400);addEventListener('load',function(){setTimeout(_go,0)});}
 $('#seg').innerHTML=L().map((n,i)=>`<button class="${i==S.lvl?'on':''}" aria-pressed="${i==S.lvl}" onclick="S.lvl=${i};R()"><span class="im" role="button" tabindex="0" aria-label="${CN[i]}" onclick="event.stopPropagation();S.lvl=${i};R();openV(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();S.lvl=${i};R();openV(${i})}"><img src="${IM[i][0]}" alt="${CN[i]} - ${t_('ext')}"><img src="${IM[i][1]}" alt="${CN[i]} - ${t_('int')}"><span class="ply" aria-hidden="true"></span></span><span class="cn">${CN[i]}</span><span class="smp">${t_('sample')}</span><span class="prc">${prc(i)}</span></button>`).join('');
 $('#fl').innerHTML=['all','in','out'].map(k=>`<button class="${S.f==k?'on':''}" aria-pressed="${S.f==k}" onclick="S.f='${k}';R()">${t_(k)}</button>`).join('');
 $('#grid').innerHTML=T.filter(t=>S.f=='all'||t.g==S.f).map(t=>{const s=S.sel[t.id],d=s?s.d:(S.cd[t.id]||''),mn=localDateISO(new Date());return `<article class="c${s?' on':''}"><div class="ch"><h3>${nn(t.n)}</h3>${t.w?'<span class="bd">'+t_('wed')+'</span>':''}</div><ul class="pl">${t.pl.map(x=>`<li>${nn(x)}</li>`).join('')}</ul>${t.a?`<label class="ao"><input type="checkbox" ${(s?s.a:S.pa[t.id])?'checked':''} onchange="ad('${t.id}',this.checked)"><span>${nn(t.a.n)}</span><b>+${t.a.p}€</b></label>`:''}<label class="dl">${t_('tdate')}<input type="date" min="${mn}" value="${d}" onchange="sd('${t.id}',this.value)"></label>${wm(t,d)}<div class="cf"><div class="pr"><b>${tp(t)}€</b><small>${L()[S.lvl]}, ${t_('h10')}</small></div><button onclick="tg('${t.id}')">${s?t_('rem'):t_('add')}</button></div></article>`}).join('');
