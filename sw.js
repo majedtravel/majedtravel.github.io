@@ -1,5 +1,5 @@
 /* Majed Travel — service worker (offline shell + fast repeat visits) */
-var C = 'mt-v10';
+var C = 'mt-v11';
 var SHELL = ['/', '/videos/', '/manifest.webmanifest', '/assets/hero.webp',
   '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch-icon.png', '/assets/qr.png',
   '/assets/request.css?v=3', '/hotels/request.js?v=23', '/hotels/tours.js?v=3'];
