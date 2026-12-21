@@ -120,3 +120,13 @@ a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inher
 .lb img{max-width:100%;max-height:86vh;border-radius:10px;border:1px solid rgba(226,187,115,.55)}
 .lb button{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(226,187,115,.6);
   background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+
+/* share button + toast */
+.shb{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-weight:700;font-size:14px;
+  color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.shb svg{width:15px;height:15px;flex:0 0 auto}
+.shb:active{transform:scale(.97)}
+.shtoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:#0f1b33;color:#fff;font-family:inherit;
+  font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;z-index:200;
+  transition:opacity .2s ease,transform .2s ease;box-shadow:0 10px 26px rgba(15,27,51,.28);white-space:nowrap}
+.shtoast.on{opacity:1;transform:translate(-50%,0)}
