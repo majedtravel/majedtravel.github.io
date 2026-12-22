@@ -65,6 +65,9 @@
     document.querySelectorAll('.vcap .en').forEach(function (el) {
       el.style.display = (lang === 'ar') ? '' : 'none';
     });
+    document.querySelectorAll('.room .ren').forEach(function (el) {
+      el.style.display = (lang === 'ar') ? '' : 'none';
+    });
 
     var sh = document.querySelector('.shb span');
     if (sh) sh.textContent = t('share');
