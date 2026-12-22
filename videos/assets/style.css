@@ -130,3 +130,66 @@ a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inher
   font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;z-index:200;
   transition:opacity .2s ease,transform .2s ease;box-shadow:0 10px 26px rgba(15,27,51,.28);white-space:nowrap}
 .shtoast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- top bar actions: share + language switch ---------- */
+.tb-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.tb-actions .shb{margin-inline-start:0}
+.lang-switch{display:flex;align-items:center;gap:3px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px}
+.lang-switch button{border:0;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;
+  font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;cursor:pointer;min-width:26px}
+.lang-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media(max-width:520px){
+  .topbar{flex-wrap:wrap;row-gap:8px}
+  .topbar .tb-actions{flex:1 1 100%;justify-content:space-between;margin-top:2px}
+  .topbar .tb-name{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+}
+
+/* ---------- shared room / unit cards ---------- */
+.rooms{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.room{background:#fff;border:1px solid rgba(15,27,51,.10);border-radius:16px;padding:14px 14px 12px;
+  box-shadow:0 4px 14px rgba(15,27,51,.05)}
+.room h3{margin:0;font-size:17px;color:var(--gd);line-height:1.35}
+.room .ren{margin:1px 0 6px;font-size:12px;color:var(--mut);font-weight:600;direction:ltr;text-align:start}
+.room .specs{margin:0 0 10px;font-size:12.5px;color:var(--mut)}
+.room-photos{margin:0 0 10px}
+.rname{margin:26px 0 2px;font-size:18px;font-weight:800;color:var(--navy)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:640px){.vgrid{grid-template-columns:repeat(3,1fr);gap:10px}}
+.vcard{margin:0;min-width:0}
+.vplay{position:relative;display:block;width:100%;padding:0;border:0;background:#0f1b33;border-radius:12px;
+  overflow:hidden;aspect-ratio:16/9;cursor:pointer;box-shadow:0 6px 16px rgba(15,27,51,.12)}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.vplay:active img{transform:scale(1.03)}
+.vplay .vic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vplay .vic::before{content:"";width:48px;height:48px;border-radius:50%;background:rgba(15,27,51,.58);
+  border:2px solid rgba(226,187,115,.95);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.vplay .vic::after{content:"";position:absolute;width:0;height:0;border-style:solid;
+  border-width:9px 0 9px 15px;border-color:transparent transparent transparent #e2bb73;margin-inline-end:-4px}
+.vcard video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#000;object-fit:contain}
+.vcard figcaption{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:5px;text-align:center;line-height:1.45}
+.vcard figcaption .ar{font-size:12.5px;color:var(--mut)}
+
+/* ---------- big unit button + share row ---------- */
+.btn-room{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;
+  font-weight:800;font-size:15.5px;text-decoration:none;margin:12px 0 0;background:var(--wa);color:#fff;
+  border:1.5px solid var(--wa);box-shadow:0 10px 22px rgba(15,138,71,.18)}
+.sharebar{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.sh{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 14px;border-radius:12px;
+  font-family:inherit;font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid #1f8f4e;
+  background:#1f8f4e;color:#fff;cursor:pointer;flex:1 1 46%}
+.sh-wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.sh-copy{background:#fff;color:var(--navy);border-color:var(--line)}
+.sh-copy.done{background:var(--gd);border-color:var(--gd);color:#fff}
+.rname::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);
+  margin-inline-end:8px;vertical-align:middle}
+.rname{scroll-margin-top:96px}
+
+/* ---------- footer ---------- */
+.foot .tursab{direction:ltr;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  margin-top:10px;font-size:12px;color:var(--mut);letter-spacing:.02em}
+.foot .tursab b{color:var(--gd);font-weight:800;letter-spacing:.06em}
+
+/* in-card share is secondary to the unit's big button */
+.room .sh-wa{background:#fff;color:var(--navy);border-color:var(--line);box-shadow:none}
+.lang-switch button{min-width:30px;padding:5px 9px}
