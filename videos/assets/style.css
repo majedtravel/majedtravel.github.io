@@ -109,6 +109,7 @@ a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inher
 .gal-hero img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
 .gal.room button{aspect-ratio:4/3}
 .gal.room button:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:16/9}
+.gal.room-photos button:only-child{grid-column:1 / -1;aspect-ratio:16/9}
 .gal.one{grid-template-columns:1fr}
 .gal.one button{aspect-ratio:auto}
 .gal.one img{height:auto}
