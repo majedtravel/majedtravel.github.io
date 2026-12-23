@@ -49,6 +49,14 @@
       var v = el.getAttribute('data-' + lang + '-aria');
       if (v !== null) el.setAttribute('aria-label', v);
     });
+    document.querySelectorAll('[data-ar-html]').forEach(function (el) {
+      var v = el.getAttribute('data-' + lang + '-html');
+      if (v !== null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) {
+      var v = el.getAttribute('data-' + lang + '-ph');
+      if (v !== null) el.setAttribute('placeholder', v);
+    });
 
     /* hide the English name line when the heading already shows the same name */
     var h1 = document.querySelector('.h-head h1');
@@ -80,6 +88,8 @@
 
     var toastEl = document.getElementById('shtoast');
     if (toastEl) toastEl.textContent = '';
+
+    try { document.dispatchEvent(new CustomEvent('mt:lang', { detail: lang })); } catch (e) {}
   }
 
   function setLang(lang) {
