@@ -322,3 +322,11 @@ body{font-feature-settings:"locl" 0;font-variant-numeric:lining-nums tabular-num
 .go-rooms{transition:opacity .2s ease,transform .2s ease}
 @media(max-width:360px){.go-rooms{width:68px;height:68px;font-size:10.5px}}
 #rooms{scroll-margin-top:80px}
+/* six-photo facilities gallery: last photo runs full width */
+.hotel-gal button:last-child{grid-column:1/-1;aspect-ratio:16/9}
+/* reveal buttons: plus badge, full width inside the photo grid */
+.btn-more .plus{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+  border-radius:50%;background:var(--gold);color:#fff;font-size:14px;font-weight:800;line-height:1;flex:0 0 auto}
+.btn-more .lbl{font-weight:800}
+.hotel-gal .btn-more{grid-column:1/-1;aspect-ratio:auto;height:46px;margin:2px 0 0}
+.hotel-gal button:nth-child(6){grid-column:1/-1;aspect-ratio:16/9}

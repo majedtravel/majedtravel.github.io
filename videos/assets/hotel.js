@@ -25,7 +25,9 @@
       priceNote: 'الأسعار عند الطلب — نبعتلك السعر على واتساب.',
       askRoom: 'اسأل عن هالغرفة على واتساب',
       sendAll: 'أرسل الطلب على واتساب',
-      more: 'اعرض باقي الغرف ({n})'
+      more: 'شاهد المزيد من الغرف',
+      moreRooms: 'شاهد المزيد من الغرف',
+      morePhotos: 'المزيد من الصور'
     },
     en: {
       hello: 'Hello, I would like to book',
@@ -48,7 +50,9 @@
       priceNote: 'Prices on request — we send the price on WhatsApp.',
       askRoom: 'Ask about this room on WhatsApp',
       sendAll: 'Send the request on WhatsApp',
-      more: 'Show the other {n} rooms'
+      more: 'See more rooms',
+      moreRooms: 'See more rooms',
+      morePhotos: 'More photos'
     },
     tr: {
       hello: 'Merhaba, rezervasyon yapmak istiyorum:',
@@ -71,7 +75,9 @@
       priceNote: 'Fiyatlar talep üzerine — fiyatı WhatsApp\'tan gönderiyoruz.',
       askRoom: 'Bu oda için WhatsApp\'tan sorun',
       sendAll: 'Talebi WhatsApp\'tan gönder',
-      more: 'Diğer {n} odayı göster'
+      more: 'Daha fazla oda gör',
+      moreRooms: 'Daha fazla oda gör',
+      morePhotos: 'Daha fazla fotoğraf'
     }
   };
 
@@ -317,6 +323,22 @@
   }
 
 
+
+  function makeMoreBtn(label, onclick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn-more';
+    var p = document.createElement('span'); p.className = 'plus'; p.textContent = '+';
+    var t = document.createElement('span'); t.className = 'lbl'; t.textContent = label;
+    b.appendChild(p); b.appendChild(t);
+    b.addEventListener('click', onclick);
+    return b;
+  }
+  function relabel(btn, label) {
+    if (!btn) return;
+    var t = btn.querySelector('.lbl');
+    if (t) t.textContent = label; else btn.textContent = label;
+  }
+
   /* ---------- rooms: first two cards, then reveal the rest ---------- */
   var moreBtn = null, roomCards = [];
 
@@ -331,10 +353,10 @@
     });
   }
 
-  function moreLabel() { return fill(L().more, { n: Math.max(0, roomCards.length - 2) }); }
+  function moreLabel() { return L().more; }
 
   function expandRooms() {
-    [].slice.call(document.querySelectorAll('.is-hide')).forEach(function (el) { el.classList.remove('is-hide'); });
+    [].slice.call(document.querySelectorAll('.room.is-hide, h2.sec.is-hide')).forEach(function (el) { el.classList.remove('is-hide'); });
     if (moreBtn && moreBtn.parentNode) moreBtn.parentNode.removeChild(moreBtn);
     moreBtn = null;
   }
@@ -344,12 +366,47 @@
     if (roomCards.length <= 2) return;
     roomCards.slice(2).forEach(function (c) { c.classList.add('is-hide'); });
     hideEmptyGroupHeads();
-    moreBtn = document.createElement('button');
-    moreBtn.type = 'button';
-    moreBtn.className = 'btn-more';
-    moreBtn.textContent = moreLabel();
-    moreBtn.addEventListener('click', expandRooms);
+    moreBtn = makeMoreBtn(moreLabel(), expandRooms);
     if (roomCards[1].parentNode) roomCards[1].insertAdjacentElement('afterend', moreBtn);
+  }
+
+
+  /* ---------- photo gallery: first six, then the rest ---------- */
+  var photoBtn = null, photoItems = [];
+
+  function expandPhotos() {
+    [].slice.call(document.querySelectorAll('.hotel-gal .is-hide')).forEach(function (el) { el.classList.remove('is-hide'); });
+    if (photoBtn && photoBtn.parentNode) photoBtn.parentNode.removeChild(photoBtn);
+    photoBtn = null;
+  }
+
+  function setupGallery() {
+    var g = document.querySelector('.hotel-gal');
+    if (!g) return;
+    photoItems = [].slice.call(g.children).filter(function (el) { return el.tagName === 'BUTTON'; });
+    if (photoItems.length <= 6) return;
+    photoItems.slice(6).forEach(function (b) { b.classList.add('is-hide'); });
+    photoBtn = makeMoreBtn(L().morePhotos, expandPhotos);
+    photoItems[5].insertAdjacentElement('afterend', photoBtn);
+  }
+
+  /* ---------- room counter: first four types, then reveal the rest ---------- */
+  var counterBtn = null, counterRows = [];
+
+  function counterMoreLabel() { return L().moreRooms; }
+
+  function expandCounter() {
+    [].slice.call(document.querySelectorAll('.rc-row.is-hide')).forEach(function (el) { el.classList.remove('is-hide'); });
+    if (counterBtn && counterBtn.parentNode) counterBtn.parentNode.removeChild(counterBtn);
+    counterBtn = null;
+  }
+
+  function setupCounter() {
+    counterRows = [].slice.call(document.querySelectorAll('.rc-row'));
+    if (counterRows.length <= 2) return;
+    counterRows.slice(2).forEach(function (r) { r.classList.add('is-hide'); });
+    counterBtn = makeMoreBtn(counterMoreLabel(), expandCounter);
+    if (counterRows[1].parentNode) counterRows[1].insertAdjacentElement('afterend', counterBtn);
   }
 
   /* ---------- floating "see the rooms" button ---------- */
@@ -369,7 +426,9 @@
       if (v !== null) el.textContent = v;
     });
     renderAll();
-    if (moreBtn) moreBtn.textContent = moreLabel();
+    relabel(moreBtn, moreLabel());
+    relabel(counterBtn, counterMoreLabel());
+    relabel(photoBtn, L().morePhotos);
   });
 
   function boot() {
@@ -384,6 +443,8 @@
     initInputs();
     initModal();
     renderAll();
+    setupGallery();
+    setupCounter();
     setupRooms();
     setupGoRooms();
   }
