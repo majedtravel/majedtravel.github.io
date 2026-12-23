@@ -193,3 +193,7 @@ a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:inher
 /* in-card share is secondary to the unit's big button */
 .room .sh-wa{background:#fff;color:var(--navy);border-color:var(--line);box-shadow:none}
 .lang-switch button{min-width:30px;padding:5px 9px}
+
+/* digits stay Latin; keep the map pin icon aligned */
+body{font-feature-settings:"locl" 0;font-variant-numeric:lining-nums tabular-nums}
+.btn-map .pin{margin-inline-end:8px;opacity:.9}
