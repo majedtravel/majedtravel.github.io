@@ -82,42 +82,17 @@
     <p class="bp-note" id="nights"></p>
   </div>
 
-  <!-- 4) room counter -->
-  <h2 class="sec" id="counter"><span class="t" data-ar="عداد الغرف" data-en="Room counter" data-tr="Oda sayacı">عداد الغرف</span></h2>
-  <p class="rc-note" style="margin-top:0"><span class="t" data-ar="العداد بيعرف سعة كل نوع غرفة، وبيوقف الطلب إذا الغرف ما كفت عدد الضيوف. الحد الأدنى المطلوب بيتحسب تلقائياً." data-en="The counter knows each room type&#x27;s capacity and holds the request back if the rooms do not fit the party. The minimum number of rooms is worked out for you." data-tr="Sayaç her oda tipinin kapasitesini bilir ve odalar kişi sayısına yetmezse talebi durdurur. Gereken en az oda sayısı otomatik hesaplanır.">العداد بيعرف سعة كل نوع غرفة، وبيوقف الطلب إذا الغرف ما كفت عدد الضيوف. الحد الأدنى المطلوب بيتحسب تلقائياً.</span></p>
-  <div class="bp">
-    <div class="rc-sum none" id="rcsum"></div>
-    <div class="rc-rows">
-        <div class="rc-row" data-slug="1plus1" data-cap="2">
-          <div class="rc-name"><span class="nm t" data-ar="شقة 1+1 — غرفة نوم وصالة" data-en="1+1 One-Bedroom Apartment" data-tr="1+1 Bir Yatak Odalı Daire">شقة 1+1 — غرفة نوم وصالة</span><span class="cap"><span class="t" data-ar="حتى شخصين" data-en="2 guests" data-tr="2 kişi">حتى شخصين</span></span></div>
-          <div class="stp"><button type="button" data-step="-1" aria-label="-" disabled>−</button><output>0</output><button type="button" data-step="1" aria-label="+">+</button></div>
-        </div>
-        <div class="rc-row" data-slug="2plus1" data-cap="4">
-          <div class="rc-name"><span class="nm t" data-ar="شقة 2+1 — غرفتا نوم وصالة" data-en="2+1 Two-Bedroom Apartment" data-tr="2+1 İki Yatak Odalı Daire">شقة 2+1 — غرفتا نوم وصالة</span><span class="cap"><span class="t" data-ar="حتى 4 أشخاص" data-en="4 guests" data-tr="4 kişi">حتى 4 أشخاص</span></span></div>
-          <div class="stp"><button type="button" data-step="-1" aria-label="-" disabled>−</button><output>0</output><button type="button" data-step="1" aria-label="+">+</button></div>
-        </div>
-        <div class="rc-row" data-slug="3plus1-corner" data-cap="6">
-          <div class="rc-name"><span class="nm t" data-ar="شقة 3+1 كورنر — ثلاث غرف نوم" data-en="3+1 Corner Three-Bedroom Apartment" data-tr="3+1 Köşe Üç Yatak Odalı Daire">شقة 3+1 كورنر — ثلاث غرف نوم</span><span class="cap"><span class="t" data-ar="حتى 6 أشخاص" data-en="6 guests" data-tr="6 kişi">حتى 6 أشخاص</span></span></div>
-          <div class="stp"><button type="button" data-step="-1" aria-label="-" disabled>−</button><output>0</output><button type="button" data-step="1" aria-label="+">+</button></div>
-        </div>
-        <div class="rc-row" data-slug="3plus1-superior" data-cap="6">
-          <div class="rc-name"><span class="nm t" data-ar="شقة 3+1 سوبيريور — ثلاث غرف نوم" data-en="3+1 Superior Three-Bedroom Apartment" data-tr="3+1 Superior Üç Yatak Odalı Daire">شقة 3+1 سوبيريور — ثلاث غرف نوم</span><span class="cap"><span class="t" data-ar="حتى 6 أشخاص" data-en="6 guests" data-tr="6 kişi">حتى 6 أشخاص</span></span></div>
-          <div class="stp"><button type="button" data-step="-1" aria-label="-" disabled>−</button><output>0</output><button type="button" data-step="1" aria-label="+">+</button></div>
-        </div>
-    </div>
-    <p class="rc-note" id="rcnote"></p>
-  </div>
-
+  <!-- 4) room counter: the hotel publishes no occupancy, so the page carries no counter -->
   <!-- 5) rooms, lowest category first -->
   <h2 class="sec" id="rooms"><span class="t" data-ar="الغرف من الأقل فئة للأعلى" data-en="Rooms, from the lowest category up" data-tr="Odalar, en düşük kategoriden yukarı">الغرف من الأقل فئة للأعلى</span></h2>
-  <p class="rc-note" style="margin-top:0"><span class="t" data-ar="أنواع الشقق من صفحة الشقق على الموقع الرسمي (4 أنواع: 1+1، 2+1، 3+1 كورنر، 3+1 سوبيريور). المساحة والإشغال غير منشورين، والسعة تقديرية حسب عدد غرف النوم." data-en="Apartment types come from the apartments page on the official site (four types: 1+1, 2+1, 3+1 corner, 3+1 superior). Size and occupancy are not published; capacity is an estimate from the bedroom count." data-tr="Daire tipleri resmi sitedeki daireler sayfasından (dört tip: 1+1, 2+1, 3+1 köşe, 3+1 superior). Metrekare ve doluluk yayınlanmıyor; kapasite yatak odası sayısına göre tahminidir.">أنواع الشقق من صفحة الشقق على الموقع الرسمي (4 أنواع: 1+1، 2+1، 3+1 كورنر، 3+1 سوبيريور). المساحة والإشغال غير منشورين، والسعة تقديرية حسب عدد غرف النوم.</span></p>
+  <p class="rc-note" style="margin-top:0"><span class="t" data-ar="أنواع الشقق من صفحة الشقق على الموقع الرسمي (4 أنواع: 1+1، 2+1، 3+1 كورنر، 3+1 سوبيريور). المساحة والإشغال غير منشورين، فما كتبنا ولا رقم." data-en="Apartment types come from the apartments page on the official site (four types: 1+1, 2+1, 3+1 corner, 3+1 superior). Size and occupancy are not published, so no figure is shown." data-tr="Daire tipleri resmi sitedeki daireler sayfasından (dört tip: 1+1, 2+1, 3+1 köşe, 3+1 superior). Metrekare ve doluluk yayınlanmıyor; rakam yazılmadı.">أنواع الشقق من صفحة الشقق على الموقع الرسمي (4 أنواع: 1+1، 2+1، 3+1 كورنر، 3+1 سوبيريور). المساحة والإشغال غير منشورين، فما كتبنا ولا رقم.</span></p>
 
   <h2 class="sec" id="rooms"><span class="t" data-ar="الشقق" data-en="Apartments" data-tr="Daireler">الشقق</span></h2>
   <div class="rooms">
       <article class="room" id="1plus1">
         <h3><span class="t" data-ar="شقة 1+1 — غرفة نوم وصالة" data-en="1+1 One-Bedroom Apartment" data-tr="1+1 Bir Yatak Odalı Daire">شقة 1+1 — غرفة نوم وصالة</span></h3>
         <p class="ren" dir="ltr">1+1 One-Bedroom Apartment</p>
-        <p class="specs"><span class="t" data-ar="غرفة نوم وصالة ومطبخ · حتى 2 أشخاص (تقديري)" data-en="one bedroom, living room and kitchen · up to 2 guests (estimate)" data-tr="bir yatak odası, oturma odası ve mutfak · 2 kişiye kadar (tahmini)">غرفة نوم وصالة ومطبخ · حتى 2 أشخاص (تقديري)</span></p>
+        <p class="specs"><span class="t" data-ar="غرفة نوم وصالة ومطبخ · السعة غير معلنة" data-en="one bedroom, living room and kitchen · capacity not published" data-tr="bir yatak odası, oturma odası ve mutfak · kapasite yayınlanmıyor">غرفة نوم وصالة ومطبخ · السعة غير معلنة</span></p>
         <div class="gal room-photos">
           <button type="button" data-lb="../media/mayar/r01.webp"><img src="../media/mayar/r01.webp" alt="شقة 1+1 — غرفة نوم وصالة — 1" data-ar-alt="شقة 1+1 — غرفة نوم وصالة — صورة 1" data-en-alt="1+1 One-Bedroom Apartment — photo 1" data-tr-alt="1+1 Bir Yatak Odalı Daire — fotoğraf 1" loading="lazy"></button>
         </div>
@@ -127,7 +102,7 @@
       <article class="room" id="2plus1">
         <h3><span class="t" data-ar="شقة 2+1 — غرفتا نوم وصالة" data-en="2+1 Two-Bedroom Apartment" data-tr="2+1 İki Yatak Odalı Daire">شقة 2+1 — غرفتا نوم وصالة</span></h3>
         <p class="ren" dir="ltr">2+1 Two-Bedroom Apartment</p>
-        <p class="specs"><span class="t" data-ar="غرفتا نوم وصالة ومطبخ · حتى 4 أشخاص (تقديري)" data-en="two bedrooms, living room and kitchen · up to 4 guests (estimate)" data-tr="iki yatak odası, oturma odası ve mutfak · 4 kişiye kadar (tahmini)">غرفتا نوم وصالة ومطبخ · حتى 4 أشخاص (تقديري)</span></p>
+        <p class="specs"><span class="t" data-ar="غرفتا نوم وصالة ومطبخ · السعة غير معلنة" data-en="two bedrooms, living room and kitchen · capacity not published" data-tr="iki yatak odası, oturma odası ve mutfak · kapasite yayınlanmıyor">غرفتا نوم وصالة ومطبخ · السعة غير معلنة</span></p>
         <div class="gal room-photos">
           <button type="button" data-lb="../media/mayar/r02.webp"><img src="../media/mayar/r02.webp" alt="شقة 2+1 — غرفتا نوم وصالة — 1" data-ar-alt="شقة 2+1 — غرفتا نوم وصالة — صورة 1" data-en-alt="2+1 Two-Bedroom Apartment — photo 1" data-tr-alt="2+1 İki Yatak Odalı Daire — fotoğraf 1" loading="lazy"></button>
         </div>
@@ -137,7 +112,7 @@
       <article class="room" id="3plus1-corner">
         <h3><span class="t" data-ar="شقة 3+1 كورنر — ثلاث غرف نوم" data-en="3+1 Corner Three-Bedroom Apartment" data-tr="3+1 Köşe Üç Yatak Odalı Daire">شقة 3+1 كورنر — ثلاث غرف نوم</span></h3>
         <p class="ren" dir="ltr">3+1 Corner Three-Bedroom Apartment</p>
-        <p class="specs"><span class="t" data-ar="ثلاث غرف نوم وصالة ومطبخ · حتى 6 أشخاص (تقديري)" data-en="three bedrooms, living room and kitchen · up to 6 guests (estimate)" data-tr="üç yatak odası, oturma odası ve mutfak · 6 kişiye kadar (tahmini)">ثلاث غرف نوم وصالة ومطبخ · حتى 6 أشخاص (تقديري)</span></p>
+        <p class="specs"><span class="t" data-ar="ثلاث غرف نوم وصالة ومطبخ · السعة غير معلنة" data-en="three bedrooms, living room and kitchen · capacity not published" data-tr="üç yatak odası, oturma odası ve mutfak · kapasite yayınlanmıyor">ثلاث غرف نوم وصالة ومطبخ · السعة غير معلنة</span></p>
         <div class="gal room-photos">
           <button type="button" data-lb="../media/mayar/r03.webp"><img src="../media/mayar/r03.webp" alt="شقة 3+1 كورنر — ثلاث غرف نوم — 1" data-ar-alt="شقة 3+1 كورنر — ثلاث غرف نوم — صورة 1" data-en-alt="3+1 Corner Three-Bedroom Apartment — photo 1" data-tr-alt="3+1 Köşe Üç Yatak Odalı Daire — fotoğraf 1" loading="lazy"></button>
         </div>
@@ -147,7 +122,7 @@
       <article class="room" id="3plus1-superior">
         <h3><span class="t" data-ar="شقة 3+1 سوبيريور — ثلاث غرف نوم" data-en="3+1 Superior Three-Bedroom Apartment" data-tr="3+1 Superior Üç Yatak Odalı Daire">شقة 3+1 سوبيريور — ثلاث غرف نوم</span></h3>
         <p class="ren" dir="ltr">3+1 Superior Three-Bedroom Apartment</p>
-        <p class="specs"><span class="t" data-ar="ثلاث غرف نوم وصالة ومطبخ وبلكون · حتى 6 أشخاص (تقديري)" data-en="three bedrooms, living room, kitchen and a balcony · up to 6 guests (estimate)" data-tr="üç yatak odası, oturma odası, mutfak ve balkon · 6 kişiye kadar (tahmini)">ثلاث غرف نوم وصالة ومطبخ وبلكون · حتى 6 أشخاص (تقديري)</span></p>
+        <p class="specs"><span class="t" data-ar="ثلاث غرف نوم وصالة ومطبخ وبلكون · السعة غير معلنة" data-en="three bedrooms, living room, kitchen and a balcony · capacity not published" data-tr="üç yatak odası, oturma odası, mutfak ve balkon · kapasite yayınlanmıyor">ثلاث غرف نوم وصالة ومطبخ وبلكون · السعة غير معلنة</span></p>
         <div class="gal room-photos">
           <button type="button" data-lb="../media/mayar/r04.webp"><img src="../media/mayar/r04.webp" alt="شقة 3+1 سوبيريور — ثلاث غرف نوم — 1" data-ar-alt="شقة 3+1 سوبيريور — ثلاث غرف نوم — صورة 1" data-en-alt="3+1 Superior Three-Bedroom Apartment — photo 1" data-tr-alt="3+1 Superior Üç Yatak Odalı Daire — fotoğraf 1" loading="lazy"></button>
         </div>
@@ -173,16 +148,16 @@
     <ul class="pol-list">
         <li data-ar-html="أوقات الدخول والخروج مو معلنة على موقع الشقق — منأكدها معك وقت الحجز." data-en-html="Check-in and check-out times are not published on the residence&#x27;s site — we confirm them with you at booking." data-tr-html="Giriş ve çıkış saatleri rezidansın sitesinde belirtilmemiş — rezervasyonda sizinle teyit ediyoruz.">أوقات الدخول والخروج مو معلنة على موقع الشقق — منأكدها معك وقت الحجز.</li>
         <li data-ar-html="الإلغاء: حسب نوع السعر وشروط الحجز، ومكتوب في تأكيد الحجز." data-en-html="Cancellation: depends on the rate and the booking terms, and is stated on the booking confirmation." data-tr-html="İptal: fiyat tipine ve rezervasyon koşullarına bağlıdır, rezervasyon onayında yazar.">الإلغاء: حسب نوع السعر وشروط الحجز، ومكتوب في تأكيد الحجز.</li>
-        <li data-ar-html="الموقع الرسمي ما بينشر مساحة ولا إشغال لكل شقة — السعة المكتوبة تقديرية حسب عدد غرف النوم ومنأكدها مع الفندق قبل الحجز." data-en-html="The official site publishes neither size nor occupancy per apartment — the capacity shown is an estimate from the bedroom count and we confirm it with the hotel before booking." data-tr-html="Resmi site daire başına metrekare ve doluluk yayınlamıyor — yazılan kapasite yatak odası sayısına göre tahminidir, rezervasyondan önce otelle teyit ediyoruz.">الموقع الرسمي ما بينشر مساحة ولا إشغال لكل شقة — السعة المكتوبة تقديرية حسب عدد غرف النوم ومنأكدها مع الفندق قبل الحجز.</li>
+        <li data-ar-html="الموقع الرسمي ما بينشر مساحة ولا إشغال لكل شقة — فما كتبنا ولا رقم، والسعة منأكدها مع الفندق قبل الحجز." data-en-html="The official site publishes neither size nor occupancy per apartment, so no figure is shown; we confirm capacity with the hotel before booking." data-tr-html="Resmi site daire başına metrekare ve doluluk yayınlamıyor; bu yüzden rakam yazılmadı. Kapasiteyi rezervasyondan önce otelle teyit ediyoruz.">الموقع الرسمي ما بينشر مساحة ولا إشغال لكل شقة — فما كتبنا ولا رقم، والسعة منأكدها مع الفندق قبل الحجز.</li>
         <li data-ar-html="سياسة الأطفال: نأكدها مع الفندق حسب أعمار الأطفال ونوع الشقة." data-en-html="Children&#x27;s policy: we confirm it with the hotel based on the children&#x27;s ages and the apartment type." data-tr-html="Çocuk politikası: çocuk yaşlarına ve daire tipine göre otelle teyit ediyoruz.">سياسة الأطفال: نأكدها مع الفندق حسب أعمار الأطفال ونوع الشقة.</li>
     </ul>
-    <p class="pol-src"><span class="t" data-ar="المصدر: الموقع الرسمي mayarresidence.com — أنواع الشقق من صفحة الشقق وصفحاتها. الموقع ما بينشر مساحة ولا إشغال، فالسعة تقديرية حسب عدد غرف النوم. آخر مراجعة 24.12.2026." data-en="Source: the official mayarresidence.com — apartment types from the apartments page and their own pages. The site publishes no size or occupancy, so capacity is an estimate from the bedroom count. Last checked 24.12.2026." data-tr="Kaynak: resmi mayarresidence.com — daire tipleri daireler sayfası ve kendi sayfalarından. Site metrekare ve doluluk yayınlamıyor; kapasite yatak odası sayısına göre tahminidir. Son kontrol 24.12.2026.">المصدر: الموقع الرسمي mayarresidence.com — أنواع الشقق من صفحة الشقق وصفحاتها. الموقع ما بينشر مساحة ولا إشغال، فالسعة تقديرية حسب عدد غرف النوم. آخر مراجعة 24.12.2026.</span>
+    <p class="pol-src"><span class="t" data-ar="المصدر: الموقع الرسمي mayarresidence.com — أنواع الشقق من صفحة الشقق وصفحاتها. الموقع ما بينشر مساحة ولا إشغال، فما كتبنا ولا رقم. آخر مراجعة 24.12.2026." data-en="Source: the official mayarresidence.com — apartment types from the apartments page and their own pages. The site publishes no size or occupancy, so no figure is shown. Last checked 24.12.2026." data-tr="Kaynak: resmi mayarresidence.com — daire tipleri daireler sayfası ve kendi sayfalarından. Site metrekare ve doluluk yayınlamıyor; rakam yazılmadı. Son kontrol 24.12.2026.">المصدر: الموقع الرسمي mayarresidence.com — أنواع الشقق من صفحة الشقق وصفحاتها. الموقع ما بينشر مساحة ولا إشغال، فما كتبنا ولا رقم. آخر مراجعة 24.12.2026.</span>
     <a class="btn btn-wa pol-cta" href="#" data-wa="hotel" target="_blank" rel="noopener"><span class="t" data-ar="اسألنا على واتساب" data-en="Ask us on WhatsApp" data-tr="WhatsApp&#x27;tan sorun">اسألنا على واتساب</span></a>
   </div>
 </div>
 
 <div id="lb" class="lb"><button type="button" aria-label="إغلاق" data-ar-aria="إغلاق" data-en-aria="Close" data-tr-aria="Kapat">×</button><img alt=""></div>
-<script>window.MT_HOTEL={"ar": "ميار ريزيدنس", "en": "Mayar Residence", "tr": "Mayar Residence"};window.MT_ROOMS=[{"slug": "1plus1", "ar": "شقة 1+1 — غرفة نوم وصالة", "en": "1+1 One-Bedroom Apartment", "tr": "1+1 Bir Yatak Odalı Daire", "cap": 2}, {"slug": "2plus1", "ar": "شقة 2+1 — غرفتا نوم وصالة", "en": "2+1 Two-Bedroom Apartment", "tr": "2+1 İki Yatak Odalı Daire", "cap": 4}, {"slug": "3plus1-corner", "ar": "شقة 3+1 كورنر — ثلاث غرف نوم", "en": "3+1 Corner Three-Bedroom Apartment", "tr": "3+1 Köşe Üç Yatak Odalı Daire", "cap": 6}, {"slug": "3plus1-superior", "ar": "شقة 3+1 سوبيريور — ثلاث غرف نوم", "en": "3+1 Superior Three-Bedroom Apartment", "tr": "3+1 Superior Üç Yatak Odalı Daire", "cap": 6}];</script>
+<script>window.MT_HOTEL={"ar": "ميار ريزيدنس", "en": "Mayar Residence", "tr": "Mayar Residence"};window.MT_ROOMS=[];</script>
 <script src="../assets/app.js?v=4"></script>
 <script src="../assets/hotel.js?v=4"></script>
 </body>
