@@ -297,7 +297,14 @@ function applyDeepLink(){
     var cells=document.querySelectorAll('td[data-d="'+iso+'"]');
     for(var i=0;i<cells.length;i++){cells[i].classList.add("sel");}
     var t=document.querySelector(".tbl");
-    if(t){t.scrollLeft=Math.max(0,h.offsetLeft-120);}
+    if(t){
+      var jump=function(){
+        var r=h.getBoundingClientRect(), tr=t.getBoundingClientRect();
+        t.scrollLeft=Math.max(0,t.scrollLeft+(r.left-tr.left)-120);
+      };
+      jump();
+      setTimeout(jump,300);
+    }
   }
   openDay(iso);
 }
