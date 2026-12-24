@@ -300,7 +300,9 @@ function applyDeepLink(){
     if(t){
       var jump=function(){
         var r=h.getBoundingClientRect(), tr=t.getBoundingClientRect();
-        t.scrollLeft=Math.max(0,t.scrollLeft+(r.left-tr.left)-120);
+        var sh=document.querySelector("thead th");
+        var sw=sh?sh.getBoundingClientRect().width:0;
+        t.scrollLeft=Math.max(0,t.scrollLeft+(r.left-tr.left)-(sw+40));
       };
       jump();
       setTimeout(jump,300);
