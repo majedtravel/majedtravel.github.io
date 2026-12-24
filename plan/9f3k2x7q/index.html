@@ -434,7 +434,8 @@ function buildMsg(iso,label){
     L.push("");
   });
   L.push("Toplam: "+data.length+" müşteri");
-  L.push("Saat ve güzergâh bilgisi programda kayıtlı değil.");
+  var hasTime=data.some(function(it){return it.t||it.prog;});
+  if(!hasTime) L.push("Saat ve güzergâh bilgisi programda kayıtlı değil.");
   return L.join("\n");
 }
 function openMsg(iso,label,title){
