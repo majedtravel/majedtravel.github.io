@@ -223,5 +223,27 @@
 <script>window.MT_HOTEL={"ar": "بوردك هوتيل إسطنبول", "en": "Burdock Hotel Istanbul, Autograph Collection", "tr": "Burdock Hotel Istanbul, Autograph Collection"};window.MT_ROOMS=[{"slug": "burdock-king", "ar": "غرفة بوردك كينغ", "en": "Burdock King Room", "tr": "Burdock King Oda", "cap": 2}, {"slug": "burdock-twin", "ar": "غرفة بوردك توين", "en": "Burdock Twin Room", "tr": "Burdock Twin Oda", "cap": 2}, {"slug": "deluxe-king", "ar": "غرفة ديلوكس كينغ — إطلالة شارع", "en": "Deluxe King Room — street view", "tr": "Deluxe King Oda — cadde manzarası", "cap": 2}, {"slug": "deluxe-twin", "ar": "غرفة ديلوكس توين — إطلالة شارع", "en": "Deluxe Twin Room — street view", "tr": "Deluxe Twin Oda — cadde manzarası", "cap": 2}, {"slug": "grand-deluxe", "ar": "غرفة غراند ديلوكس", "en": "Grand Deluxe Room", "tr": "Grand Deluxe Oda", "cap": 2}, {"slug": "galata-suite", "ar": "سويت غالاتا", "en": "Burdock Galata Suite", "tr": "Burdock Galata Süit", "cap": 4}, {"slug": "king-suite", "ar": "سويت كينغ ديلوكس", "en": "Burdock King Deluxe Suite", "tr": "Burdock King Deluxe Süit", "cap": 4}];</script>
 <script src="../assets/app.js?v=4"></script>
 <script src="../assets/hotel.js?v=4"></script>
+
+<script>
+/* افتح بطاقة الغرفة المطلوبة من الرابط (#room-id) حتى لو كانت مخفية خلف "شاهد المزيد" */
+(function () {
+  function go() {
+    var h = location.hash;
+    if (!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if (!el || !el.classList) return;
+    if (el.classList.contains('is-hide')) {
+      var box = el.closest ? el.closest('.rooms') : null;
+      var b = box ? box.querySelector('.btn-more') : null;
+      if (b) { b.click(); } else { el.classList.remove('is-hide'); }
+    }
+    el.style.scrollMarginTop = '92px';
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 120);
+  }
+  if (document.readyState === 'complete') { go(); }
+  else { window.addEventListener('load', go); }
+  window.addEventListener('hashchange', go);
+})();
+</script>
 </body>
 </html>
