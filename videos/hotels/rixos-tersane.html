@@ -395,5 +395,27 @@
 <script>window.MT_HOTEL={"ar": "ريكسوس ترسانة إسطنبول", "en": "Rixos Tersane Istanbul", "tr": "Rixos Tersane İstanbul"};window.MT_ROOMS=[{"slug": "premium-king", "ar": "غرفة بريميوم كينغ", "en": "Premium Room King", "tr": "Premium Room King", "cap": 2}, {"slug": "premium-twin", "ar": "غرفة بريميوم توين", "en": "Premium Room Twin", "tr": "Premium Room Twin", "cap": 2}, {"slug": "premium-psv-king", "ar": "غرفة بريميوم كينغ — إطلالة بحر جزئية", "en": "Premium Room Partial Sea View King", "tr": "Premium Room Partial Sea View King", "cap": 2}, {"slug": "premium-psv-twin", "ar": "غرفة بريميوم توين — إطلالة بحر جزئية", "en": "Premium Room Partial Sea View Twin", "tr": "Premium Room Partial Sea View Twin", "cap": 2}, {"slug": "premium-sea-king", "ar": "غرفة بريميوم كينغ — إطلالة بحر", "en": "Premium Room Sea View King", "tr": "Premium Room Sea View King", "cap": 2}, {"slug": "premium-sea-twin", "ar": "غرفة بريميوم توين — إطلالة بحر", "en": "Premium Room Sea View Twin", "tr": "Premium Room Sea View Twin", "cap": 2}, {"slug": "family-2br", "ar": "غرفة عائلية بغرفتي نوم — إطلالة مدينة", "en": "Two Bedroom Family Premium Room", "tr": "İki Yatak Odalı Aile Odası", "cap": 4}, {"slug": "family-2br-psv", "ar": "غرفة عائلية بغرفتي نوم — إطلالة بحر جزئية", "en": "Two Bedroom Family Premium Room Partial Sea View", "tr": "İki Yatak Odalı Aile Odası — kısmi deniz", "cap": 4}, {"slug": "junior-suite-psv", "ar": "جونيور سويت — إطلالة بحر جزئية", "en": "Junior Suite Partial Sea View", "tr": "Junior Suite — kısmi deniz manzarası", "cap": 2}, {"slug": "1br-premium-psv-balcony", "ar": "سويت غرفة نوم واحدة بريميوم — بحر جزئي وبلكون", "en": "One Bedroom Premium Suite Partial Sea View with Balcony", "tr": "Bir Yatak Odalı Premium Süit — kısmi deniz ve balkon", "cap": 2}, {"slug": "1br-premium-sea-balcony", "ar": "سويت غرفة نوم واحدة بريميوم — إطلالة بحر وبلكون", "en": "One Bedroom Premium Suite Sea View with Balcony", "tr": "Bir Yatak Odalı Premium Süit — deniz manzarası ve balkon", "cap": 2}, {"slug": "1br-exec-terrace", "ar": "سويت تنفيذي بتراس — إطلالة بحر", "en": "One Bedroom Executive Terrace Suite Sea View", "tr": "Bir Yatak Odalı Executive Teras Süit — deniz", "cap": 2}, {"slug": "1br-corner-sea", "ar": "سويت زاوية بغرفة نوم — إطلالة بحر", "en": "One Bedroom Corner Suite with Sea View", "tr": "Bir Yatak Odalı Köşe Süit — deniz manzarası", "cap": 2}, {"slug": "1br-premium-terrace", "ar": "سويت بريميوم بتراس — إطلالة بحر", "en": "One Bedroom Premium Terrace Suite Sea View", "tr": "Bir Yatak Odalı Premium Teras Süit — deniz", "cap": 2}, {"slug": "1br-duplex-terrace", "ar": "سويت دوبلكس بتراس — إطلالة بحر", "en": "One Bedroom Duplex Terrace Suite with Sea View", "tr": "Bir Yatak Odalı Dubleks Teras Süit — deniz", "cap": 2}, {"slug": "presidential", "ar": "السويت الرئاسي", "en": "Presidential Suite", "tr": "Presidential Süit", "cap": 4}, {"slug": "2br-premium-psv", "ar": "سويت غرفتي نوم بريميوم — بحر جزئي وبلكون", "en": "Two Bedroom Premium Suite Partial Sea View with Balcony", "tr": "İki Yatak Odalı Premium Süit — kısmi deniz ve balkon", "cap": 4}, {"slug": "2br-premium-sea", "ar": "سويت غرفتي نوم بريميوم — إطلالة بحر وبلكون", "en": "Two Bedroom Premium Suite Sea View with Balcony", "tr": "İki Yatak Odalı Premium Süit — deniz manzarası ve balkon", "cap": 4}];</script>
 <script src="../assets/app.js?v=4"></script>
 <script src="../assets/hotel.js?v=4"></script>
+
+<script>
+/* افتح بطاقة الغرفة المطلوبة من الرابط (#room-id) حتى لو كانت مخفية خلف "شاهد المزيد" */
+(function () {
+  function go() {
+    var h = location.hash;
+    if (!h || h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if (!el || !el.classList) return;
+    if (el.classList.contains('is-hide')) {
+      var box = el.closest ? el.closest('.rooms') : null;
+      var b = box ? box.querySelector('.btn-more') : null;
+      if (b) { b.click(); } else { el.classList.remove('is-hide'); }
+    }
+    el.style.scrollMarginTop = '92px';
+    setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 120);
+  }
+  if (document.readyState === 'complete') { go(); }
+  else { window.addEventListener('load', go); }
+  window.addEventListener('hashchange', go);
+})();
+</script>
 </body>
 </html>
